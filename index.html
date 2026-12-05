@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c3f7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dewbrook">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Dewbrook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6d7a7;font-family:Fredoka,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{display:block}
+#hud{position:fixed;top:14px;left:16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
+#hud h1{margin:0;font-size:22px;font-weight:700;line-height:1.05}
+#hud p{margin:4px 0 0;font-size:14px;opacity:.8}
+#hud a{pointer-events:auto;color:#fff;font-size:13px;opacity:.85;margin-right:10px}
+#stick{position:fixed;left:24px;bottom:28px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.6);backdrop-filter:blur(4px)}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#jump{position:fixed;right:28px;bottom:44px;width:80px;height:80px;border-radius:50%;border:0;background:#e8553e;color:#fff;font:700 15px Fredoka,sans-serif;box-shadow:0 6px 0 #a9361f,0 10px 18px rgba(0,0,0,.25)}
+#jump:active{transform:translateY(4px);box-shadow:0 2px 0 #a9361f}
+#abtn{position:fixed;right:22px;bottom:150px;min-width:110px;height:54px;padding:0 20px;border-radius:27px;border:0;background:#5aa845;color:#fff;font:700 19px Fredoka,sans-serif;box-shadow:0 5px 0 #3d7a2e,0 8px 16px rgba(0,0,0,.25);display:none;animation:pop .2s ease;z-index:4}
+#abtn:active{transform:translateY(3px);box-shadow:0 2px 0 #3d7a2e}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+#topbtns{position:fixed;top:58px;right:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:5}
+#topbtns button{border:0;border-radius:18px;background:rgba(255,248,234,.92);color:#3b2a1a;font:700 14px Fredoka,sans-serif;padding:7px 14px;min-height:36px;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer}
+#fade{position:fixed;inset:0;background:#1a120d;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:30px;background:rgba(59,42,26,.85);color:#fff;font-size:22px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.show{animation:tt 1.8s ease forwards}@keyframes tt{0%{opacity:0;transform:translate(-50%,10px)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+#dlg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(700px,calc(100% - 24px));background:#fff8ea;border:4px solid #4a2d18;border-radius:18px;padding:16px 20px 18px;display:none;z-index:10;color:#3b2a1a;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+#dlgName{position:absolute;top:-16px;left:18px;background:#4a2d18;color:#f0cf86;font:700 15px Fredoka,sans-serif;padding:4px 12px;border-radius:12px}
+#dlgText{margin:0;font:500 19px/1.4 Fredoka,sans-serif;min-height:54px;white-space:pre-wrap}
+#dlgMore{position:absolute;right:16px;bottom:8px;font-size:14px;color:#7a4b2a;animation:bob .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+#dlgOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{flex:1 1 140px;min-height:46px;border:3px solid #4a2d18;border-radius:14px;background:#f3e3bd;color:#3b2a1a;font:700 17px Fredoka,sans-serif;cursor:pointer;padding:6px 10px}
+.opt:hover{background:#f0cf86}.opt:active{transform:translateY(2px)}
+#card{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,12,8,.45);z-index:9;padding:16px}
+#cardIn{position:relative;width:min(520px,100%);max-height:calc(100% - 24px);overflow-y:auto;background:#fff8ea;border:4px solid #4a2d18;border-radius:20px;padding:18px 22px;color:#3b2a1a;transform:translateZ(0)}
+#cardIn h2{margin:0 0 8px;font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#cardIn p{margin:8px 0;font-size:16px;line-height:1.45}#cardIn .meta{font-weight:600;color:#7a4b2a}
+.tag{font-size:13px;color:#fff;padding:3px 10px;border-radius:10px}
+#cardClose{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#4a2d18;color:#fff;font:700 18px Fredoka;cursor:pointer}
+#bat{display:none}
+.hpbox{position:fixed;background:#fff8ea;border:4px solid #4a2d18;border-radius:16px;padding:8px 14px 10px;width:min(250px,60vw);color:#3b2a1a;font:700 16px Fredoka,sans-serif;z-index:6;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.hpbox .row{display:flex;justify-content:space-between;gap:8px}
+#foeBox{top:16px;left:16px}#myBox{right:16px;bottom:min(230px,32vh)}
+.bar{height:11px;background:#d9cbb0;border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:100%;background:#4caf50;transition:width .45s,background .45s}
+.xp{height:5px;background:#e6dcc6;border-radius:3px;overflow:hidden;margin-top:5px}.xp i{display:block;height:100%;background:#3f9fd6;transition:width .45s}
+#dlgOpts .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.opt small{opacity:.55;font-size:12px}.opt .sub{display:block;font-size:12px;font-weight:600;color:#7a4b2a}
+.opt.dis{opacity:.45;cursor:not-allowed}.st{font-style:normal;font-size:11px;color:#fff;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
+table.mv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}table.mv td{padding:5px 4px;border-top:1px solid #e6d8b8}table.mv td.d{border-top:0;padding-top:0;color:#7a4b2a;font-size:13px}
+.tm{border:3px solid #e6d8b8;border-radius:14px;padding:8px 12px;margin:8px 0;cursor:pointer;background:#fffdf6}.tm:hover{border-color:#c9a56a}.tm .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.tm small{color:#7a4b2a;font-weight:600}
+.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cbtn{flex:1 1 140px;min-height:44px;border:3px solid #4a2d18;border-radius:14px;background:#f3e3bd;color:#3b2a1a;font:700 16px Fredoka,sans-serif;cursor:pointer}
+#myHpT{font-size:13px;font-weight:600;color:#7a4b2a;display:block;text-align:right;margin-top:3px}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:#3b2a1a}
+@media(hover:hover) and (pointer:fine){#stick,#jump{display:none}#abtn{bottom:28px;right:28px}}
+
+#title{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 35%,rgba(20,30,70,.25),rgba(12,16,40,.78));font-family:Fredoka,system-ui,sans-serif;color:#fff;text-align:center;padding:20px}
+#title h1{margin:0;font-size:clamp(44px,10vw,92px);letter-spacing:2px;color:#ffe8a8;text-shadow:0 4px 0 #2c3f7a,0 0 28px rgba(255,214,120,.55)}
+#title .sub{margin:4px 0 26px;font-size:clamp(14px,3.2vw,19px);opacity:.9}
+#title .tb{display:block;width:min(320px,80vw);margin:8px auto;padding:13px 16px;border:0;border-radius:16px;font:600 19px Fredoka,system-ui,sans-serif;cursor:pointer;
+  background:#f6ecd4;color:#2c3f7a;box-shadow:0 4px 0 #b9a77c;transition:transform .12s}
+#title .tb:hover,#title .tb.sel{transform:translateY(-2px);background:#fff6df}
+#title .tb.main{background:#ffd66b;box-shadow:0 4px 0 #b8902e}
+#title .tb small{display:block;font:500 13px Fredoka,system-ui,sans-serif;opacity:.75;margin-top:3px}
+#title .ask{font-size:18px;margin:4px 0 8px}
+#title .foot{position:absolute;bottom:14px;font-size:12px;opacity:.6}
+@media (max-height:500px){#title h1{font-size:44px}#title .sub{margin:0 0 10px;font-size:13px}#title .tb{padding:8px 14px;margin:5px auto;font-size:16px}#title .tb small{font-size:11px}#title .foot{display:none}}
+</style>
+</head>
+<body>
+<div id="hud"><h1>Dewbrook</h1><p id="hint">Joystick to walk · button to jump</p><a href="#" id="newGame">Menu</a></div>
+<div id="stick"><div id="knob"></div></div>
+<button id="jump" aria-label="Jump">JUMP</button>
+<button id="abtn"></button>
+<div id="topbtns"><button id="famBtn" style="display:none">Team</button><button id="codexBtn" style="display:none">Codex</button><button id="mapBtn" style="display:none">Map</button></div>
+<div id="bat">
+  <div class="hpbox" id="foeBox"><div class="row"><span id="foeName"></span><span id="foeLv"></span></div><div class="bar"><i id="foeHp"></i></div></div>
+  <div class="hpbox" id="myBox"><div class="row"><span id="myName"></span><span id="myLv"></span></div><div class="bar"><i id="myHp"></i></div><span id="myHpT"></span><div class="xp"><i id="myXp"></i></div></div>
+</div>
+<div id="card"><div id="cardIn"><button id="cardClose" aria-label="Close">×</button><div id="cardBody"></div></div></div>
+<div id="dlg"><span id="dlgName"></span><p id="dlgText"></p><div id="dlgOpts"></div><span id="dlgMore">▼</span></div>
+<div id="title"></div><div id="fade"></div><div id="toast"></div>
+<div id="err">The 3D engine didn't load. Try reopening the page.</div>
+<script>addEventListener('error',e=>{const d=document.getElementById('err');d.textContent='Error: '+e.message;d.style.display='grid'})</script>
+<script src="js/three.min.js"></script>
+<script src="js/styles.js"></script>
+<script src="js/base.js"></script>
+<script src="js/town.js"></script>
+<script src="js/story.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/lush.js"></script>
+<script src="js/anime.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));</script>
+</body>
+</html>
