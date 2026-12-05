@@ -2,10 +2,11 @@
 if(typeof THREE==='undefined'){document.getElementById('err').style.display='grid';throw new Error('three.js failed to load')}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.getElementById('hint').textContent='WASD / arrows to walk · E to interact · Space to jump';
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const LOWQ=(()=>{try{const o=JSON.parse(localStorage.getItem('db_opts')||'{}');return o.gfx?o.gfx==='low':matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+const renderer=new THREE.WebGLRenderer({antialias:!LOWQ,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=LOWQ?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 
 const scene=new THREE.Scene();
@@ -44,7 +45,7 @@ const capsule=(r,len)=>{const pts=[];
 const rbox=(w,h,d,b=0.08)=>{const sh=new THREE.Shape(),W=w/2-b,H=h/2-b,r=Math.min(W,H)*0.35;
   sh.moveTo(-W+r,-H);sh.lineTo(W-r,-H);sh.quadraticCurveTo(W,-H,W,-H+r);sh.lineTo(W,H-r);sh.quadraticCurveTo(W,H,W-r,H);
   sh.lineTo(-W+r,H);sh.quadraticCurveTo(-W,H,-W,H-r);sh.lineTo(-W,-H+r);sh.quadraticCurveTo(-W,-H,-W+r,-H);
-  const g=new THREE.ExtrudeGeometry(sh,{depth:Math.max(0.01,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:8});
+  const g=new THREE.ExtrudeGeometry(sh,{depth:Math.max(0.01,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:4});
   g.center();return g};
 const put=(g,m,x,y,z,ry=0,par=scene)=>{const o=mesh(g,m);o.position.set(x,y,z);o.rotation.y=ry;par.add(o);return o};
 const label=(txt)=>{const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');

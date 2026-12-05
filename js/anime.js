@@ -41,27 +41,27 @@ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(170,32,16),new THREE.Shade
    c=mix(c,cc,cl*0.92);gl_FragColor=vec4(c,1.);}`}));
 skyDome.frustumCulled=false;skyDome.renderOrder=-10;skyDome.visible=false;scene.add(skyDome);
 // grade: bright, saturated, soft bloom, light painterly haze at the top of the screen
-const ANIME_FRAG=`uniform sampler2D tDiffuse,tAO;uniform vec2 res,aoRes;uniform float useAO,time;varying vec2 vUv;
+const ANIME_FRAG=`uniform sampler2D tDiffuse,tAO;uniform vec2 res,aoRes;uniform float useAO,time,taps;varying vec2 vUv;
 float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){vec2 uv=vUv;vec3 c=texture2D(tDiffuse,uv).rgb;
  if(useAO>0.5){float ao=0.0,ws=0.0;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 o=vec2(float(x),float(y))*1.5/aoRes;ao+=texture2D(tAO,uv+o).r;ws+=1.0;}ao/=ws;c*=mix(1.0,ao,0.45);}
- vec2 px=1.0/res;vec3 bl=vec3(0.);for(int i=0;i<16;i++){float a=float(i)*0.3927+0.2;vec2 o=vec2(cos(a),sin(a));
+ vec2 px=1.0/res;vec3 bl=vec3(0.);for(int i=0;i<16;i++){if(float(i)>=taps)break;float a=float(i)*6.2832/taps+0.2;vec2 o=vec2(cos(a),sin(a));
   bl+=max(texture2D(tDiffuse,uv+o*px*8.0).rgb-0.8,0.0)+max(texture2D(tDiffuse,uv+o*px*22.0).rgb-0.8,0.0)*0.8;}
- c+=bl/16.0*0.55;
+ c+=bl/taps*0.55;
  c=c/(1.0+max(c-1.0,0.0)*0.6);float l=lum(c);c=mix(vec3(l),c,1.28);c=pow(max(c,0.0),vec3(0.96));
  c=mix(c,c*vec3(0.9,0.93,1.08),smoothstep(0.35,0.0,l)*0.4);
  c=mix(c,vec3(1.0,0.97,0.9),smoothstep(0.55,1.0,uv.y)*0.10);
  float v=length(uv-0.5);c*=1.0-smoothstep(0.5,0.9,v)*0.22;
  gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
 let animeMat=null,animeScene=null;
-function initAnimePost(){animeMat=new THREE.ShaderMaterial({uniforms:{tDiffuse:{value:null},tAO:{value:null},res:{value:new THREE.Vector2()},aoRes:{value:new THREE.Vector2()},useAO:{value:1},time:{value:0}},
+function initAnimePost(){animeMat=new THREE.ShaderMaterial({uniforms:{tDiffuse:{value:null},tAO:{value:null},res:{value:new THREE.Vector2()},aoRes:{value:new THREE.Vector2()},useAO:{value:1},time:{value:0},taps:{value:16}},
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',fragmentShader:ANIME_FRAG,depthTest:false,depthWrite:false});
   animeScene=new THREE.Scene();animeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),animeMat))}
 function setAnime(on){if(on===animeOn)return;animeOn=on;if(on&&!animeMat)initAnimePost();
   if(on){celScene(true)}else celScene(false);outlineStyle(on);
   scene.traverse(o=>{if(o.isMesh&&isOutline(o.material))o.visible=on||!lushOn});updateChunks()}
 {const _ss=setStyle;setStyle=function(i){const was=animeOn;if(was&&STYLE_LIST[(i+STYLE_LIST.length)%STYLE_LIST.length][0]!=='anime')setAnime(false);_ss(i);setAnime(STYLE_LIST[styleI][0]==='anime')}}
-{let ct=0;const _o=onTick;onTick=function(dt,t){_o(dt,t);
+{let ct=0,_cn=0;const _o=onTick;onTick=function(dt,t){_o(dt,t);
   const out=where==='out'||where==='bat';skyDome.visible=animeOn&&out;if(skyDome.visible){skyDome.position.copy(camera.position);skyDome.material.uniforms.time.value=t}
-  if(animeOn&&(ct-=dt)<=0){ct=0.5;celScene(true)}}}
+  if(animeOn&&((ct-=dt)<=0||scene.children.length!==_cn)){ct=2;celScene(true);_cn=scene.children.length}if(where==='out')cullChunks();}}
 if(STYLE_LIST[styleI][0]==='anime')setAnime(true);

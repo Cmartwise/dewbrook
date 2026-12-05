@@ -21,14 +21,21 @@ function inst(k,x,y,z,ry=0,sx=1,sy=sx,sz=sx,col=null,rx=0,rz=0){const g=IG[k];_e
   g.m.push(new THREE.Matrix4().compose(_v.set(x,y,z),_q,_s.set(sx,sy,sz)));g.c.push(col)}
 const CHUNKS=[];
 function buildInst(){for(const k in IG){const g=IG[k];if(!g.m.length)continue;const byC={};
-  g.m.forEach((m,i)=>{const key=Math.floor(m.elements[12]/48)+','+Math.floor(m.elements[14]/48);(byC[key]=byC[key]||[]).push(i)});
+  g.m.forEach((m,i)=>{const key=Math.floor(m.elements[12]/24)+','+Math.floor(m.elements[14]/24);(byC[key]=byC[key]||[]).push(i)});
   const anyC=g.c.some(c=>c!=null);
   for(const key in byC){const idx=byC[key],n=idx.length;const im=new THREE.InstancedMesh(g.geo,g.matl,n);im.castShadow=g.shadow;im.receiveShadow=true;im.frustumCulled=false;
     let cx=0,cz=0;idx.forEach((i,j)=>{im.setMatrixAt(j,g.m[i]);if(anyC)im.setColorAt(j,new THREE.Color(g.c[i]??0xffffff));cx+=g.m[i].elements[12];cz+=g.m[i].elements[14]});
-    if(im.instanceColor)im.instanceColor.needsUpdate=true;scene.add(im);const ch={im,cx:cx/n,cz:cz/n};
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;scene.add(im);const ch={im,cx:cx/n,cz:cz/n,shadow:g.shadow};
+    {let r=0;idx.forEach(i=>{const e=g.m[i].elements,sc=Math.hypot(e[0],e[1],e[2]);r=Math.max(r,Math.hypot(e[12]-ch.cx,e[14]-ch.cz)+sc*1.5)});ch.r=r;ch.sph=new THREE.Sphere(new THREE.Vector3(ch.cx,2,ch.cz),r+6)}
     if(g.ol){const om=new THREE.InstancedMesh(g.geo,g.olMat||olInst,n);if(g.olMat)g.olMat.uniforms.uTime=WIND;idx.forEach((i,j)=>om.setMatrixAt(j,g.m[i]));om.frustumCulled=false;scene.add(om);ch.om=om}
     CHUNKS.push(ch)}}}
-function updateChunks(){const hx=hero.position.x,hz=hero.position.z,out=where==='out';CHUNKS.forEach(c=>{const v=out&&Math.hypot(c.cx-hx,c.cz-hz)<80;c.im.visible=v;if(c.om)c.om.visible=v})}
+// chunk visibility: distance (every 0.3 s) + camera frustum (every frame); far chunks skip shadows and outlines
+const _fr=new THREE.Frustum(),_fm=new THREE.Matrix4();
+function updateChunks(){const hx=hero.position.x,hz=hero.position.z,out=where==='out',q=(typeof OPT!=='undefined'&&OPT.gfx)||'high';
+  const far=q==='low'?62:q==='medium'?72:80,shR=q==='low'?26:q==='medium'?34:42;
+  CHUNKS.forEach(c=>{const d=Math.hypot(c.cx-hx,c.cz-hz);c.near=out&&d<far+(c.r||0)*0.5;c.cast=d<shR+(c.r||0);c.olNear=q!=='low'||d<40+(c.r||0)});cullChunks()}
+function cullChunks(){camera.updateMatrixWorld();_fm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_fm);
+  CHUNKS.forEach(c=>{const v=!!c.near&&(!c.sph||_fr.intersectsSphere(c.sph));c.im.visible=v;c.im.castShadow=v&&c.cast&&c.shadow!==false;if(c.om)c.om.visible=v&&c.olNear})}
 
 // ---------- canvas signs & pictures ----------
 const redraws=[];
@@ -97,7 +104,7 @@ function updateWaves(t){const im=waves.im;waves.forEach((w,i)=>{const k=Math.max
   _e.set(0,0,0);_q.setFromEuler(_e);im.setMatrixAt(i,new THREE.Matrix4().compose(_v.set(w.x+Math.sin(t*0.3+w.p)*0.6,0.06,w.z),_q,_s.set(w.s*k,1,w.s*k)))});im.instanceMatrix.needsUpdate=true}
 
 // ---------- instanced groups ----------
-const trunkG=lathe([V(0.3,0),V(0.22,0.6),V(0.2,1.4),V(0.16,2)],10);
+const trunkG=new THREE.LatheGeometry(new THREE.SplineCurve([V(0.3,0),V(0.22,0.6),V(0.2,1.4),V(0.16,2)]).getPoints(8),9);
 const sph=new THREE.SphereGeometry(1,16,12);
 igroup('trunk',trunkG,mc(0x8a5634));igroup('crown',sph,mat(0xffffff));
 igroup('post',rbox(0.12,0.8,0.08,0.03),mc(0xfaf6ec));igroup('rail',new THREE.BoxGeometry(1,0.07,0.05),mc(0xfaf6ec),false);

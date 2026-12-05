@@ -171,11 +171,11 @@ function initLushPost(){const vs='varying vec2 vUv;void main(){vUv=uv;gl_Positio
   if(useAO){const bg=scene.background;scene.overrideMaterial=depthOnly;renderer.setRenderTarget(depthRT);renderer.render(scene,camera);scene.overrideMaterial=null;
     aoMat.uniforms.tDepth.value=depthRT.depthTexture;aoMat.uniforms.near.value=camera.near;aoMat.uniforms.far.value=camera.far;aoMat.uniforms.p11.value=camera.projectionMatrix.elements[5];
     renderer.setRenderTarget(aoRT);renderer.render(lushScene.ao,postCam)}
-  const PM=(animeOn&&typeof animeMat!=='undefined'&&animeMat)?animeMat:lushMat;if(PM!==lushMat){PM.uniforms.tDiffuse.value=postRT.texture;PM.uniforms.tAO.value=aoRT.texture;PM.uniforms.useAO.value=useAO?1:0;PM.uniforms.time.value=performance.now()/1000%100;PM.uniforms.res.value.copy(lushMat.uniforms.res.value);PM.uniforms.aoRes.value.copy(lushMat.uniforms.aoRes.value);renderer.setRenderTarget(null);renderer.render(animeScene,postCam);return}
+  const PM=(animeOn&&typeof animeMat!=='undefined'&&animeMat)?animeMat:lushMat;if(PM!==lushMat){PM.uniforms.tDiffuse.value=postRT.texture;PM.uniforms.tAO.value=aoRT.texture;PM.uniforms.useAO.value=useAO?1:0;PM.uniforms.taps.value=OPT.gfx==='low'?6:OPT.gfx==='medium'?10:16;PM.uniforms.time.value=performance.now()/1000%100;PM.uniforms.res.value.copy(lushMat.uniforms.res.value);PM.uniforms.aoRes.value.copy(lushMat.uniforms.aoRes.value);renderer.setRenderTarget(null);renderer.render(animeScene,postCam);return}
   lushMat.uniforms.tDiffuse.value=postRT.texture;lushMat.uniforms.tAO.value=aoRT.texture;lushMat.uniforms.useAO.value=useAO?1:0;lushMat.uniforms.time.value=performance.now()/1000%100;
   renderer.setRenderTarget(null);renderer.render(lushScene.out,postCam)}}
 // ---------- lumpy foliage (swapped in for crowns and bushes) ----------
-const LUMPY=(()=>{const g=new THREE.SphereGeometry(1,28,20),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+const LUMPY=(()=>{const lo=OPT.gfx==='low',g=new THREE.SphereGeometry(1,lo?14:20,lo?10:14),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
   const d=1+0.11*Math.sin(5*x+1)*Math.sin(5*y+2)*Math.sin(5*z+3)+0.07*Math.sin(11*x+y*7)*Math.sin(9*z+2)+0.05*Math.sin(17*y+3*x)*Math.cos(15*z);p.setXYZ(i,x*d,y*d,z*d)}g.computeVertexNormals();return g})();
 CHUNKS.forEach(c=>{if(IG.crown&&c.im.geometry===IG.crown.geo&&(c.im.material===IG.crown.matl||c.im.material===IG.bush.matl))c.foliage=true});
 function swapFoliage(on){CHUNKS.forEach(c=>{if(!c.foliage)return;c.im.geometry=on?LUMPY:IG.crown.geo;if(c.om)c.om.geometry=c.im.geometry})}
@@ -184,8 +184,8 @@ function setLush(on){if(on===lushOn)return;lushOn=on;if(on&&!propsBuilt){buildPr
   convertScene(on);setLights(on);swapFoliage(on);if(groundMesh){if(on){groundMesh.userData.toonMat=groundMesh.userData.toonMat||groundMesh.material;groundMesh.material=groundStd}else if(groundMesh.userData.toonMat)groundMesh.material=groundMesh.userData.toonMat}
   pathMeshes.forEach(p=>p.visible=!on);CHUNKS.forEach(c=>{if(c.om&&on&&!animeOn)c.om.visible=false});updateChunks();propT=0}
 {const _ss=setStyle;setStyle=function(i){_ss(i);setLush(isLush())}}
-{let convT=0,lastQ=OPT.gfx;const _o=onTick;onTick=function(dt,t){_o(dt,t);if(OPT.gfx!==lastQ){lastQ=OPT.gfx;applyQuality()}
-  if(lushOn&&(convT-=dt)<=0){convT=0.5;convertScene(true)}updateProps(dt)}}
+{let convT=0,_cn=0,lastQ=OPT.gfx;const _o=onTick;onTick=function(dt,t){_o(dt,t);if(OPT.gfx!==lastQ){lastQ=OPT.gfx;applyQuality()}
+  if(lushOn&&((convT-=dt)<=0||scene.children.length!==_cn)){convT=2;convertScene(true);_cn=scene.children.length}updateProps(dt)}}
 // graphics quality in Options
 {const _oh=optionsHTML;optionsHTML=function(){return _oh().replace('<div class="orow"><b>Art style</b>',`<div class="orow"><b>Graphics</b><div class="seg">${[['low','Low'],['medium','Medium'],['high','High']].map(([v,l])=>`<button class="mi sg${OPT.gfx===v?' on':''}" data-k="gfx" data-v="${v}">${l}</button>`).join('')}</div><small>High adds soft shadows in corners and dense grass. Use Low on slower computers and phones.</small></div><div class="orow"><b>Art style</b>`)}}
 applyQuality();setLush(isLush());
