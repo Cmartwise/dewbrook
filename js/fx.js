@@ -146,7 +146,7 @@ function birdStep(dt,t){for(const B2 of BIRDS){const g=B2.g,u=g.userData;if(wher
 // ---------- familiar cries: one per evolution family, deeper for later stages ----------
 const CRY_ROOT={};{for(const k in SP){let r=k,st=0;for(let g=0;g<3;g++){const p=Object.keys(SP).find(q=>SP[q].evo&&SP[q].evo.to===r);if(!p)break;r=p;st++}CRY_ROOT[k]={root:r,stage:st}}}
 const SP_BY_NAME={};for(const k in SP)SP_BY_NAME[SP[k].name]=k;
-function cry(sp,faint){if(!AU.ctx||!OPT.sfx||!SP[sp])return;const {root,stage}=CRY_ROOT[sp];let seed=SP[root].dex*7919+13;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function cry(sp,faint){if(!AU.ctx||!OPT.sfx||!SP[sp])return;const {root,stage}=CRY_ROOT[sp];let seed=(SP[root].cdex||SP[root].dex)*7919+13;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const d=AU.fx,t0=AU.ctx.currentTime+0.02,pitch=[1,0.84,0.7][stage]*(faint?0.75:1),len=faint?1.5:1;let t=t0;const nseg=2+Math.floor(r()*2),waves=['sq12','sq25','sq50'];
   for(let i=0;i<nseg;i++){const dur=(0.07+r()*0.15)*len*(1+stage*0.15),f=(260+r()*900)*pitch,sl=0.45+r()*1.4,w=waves[Math.floor(r()*3)];
     tone(d,t,dur,f,{wave:w,vol:0.075,slide:faint?sl*0.6:sl,att:0.004,rel:0.03});if(r()<0.35)noiseHit(d,t,dur*0.8,{vol:0.03,hp:1500+r()*3000});t+=dur*(0.75+r()*0.3)}}
