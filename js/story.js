@@ -101,7 +101,7 @@ const MOVES={
   dreameater:{name:'Dream Eater',el:'mind',pow:100,acc:100,pp:15,drain:'dream',desc:'Only works on a sleeping foe; restores HP.'},
   struggle:{name:'Struggle',el:'typeless',pow:50,acc:100,pp:1,recoil:true}};
 const COUNTER={crestling:'glasseel',glasseel:'fawnlet',fawnlet:'crestling'};
-const GROW={ms:n=>n<=1?0:Math.max(0,Math.floor(1.2*n**3-15*n*n+100*n-140)),mf:n=>n**3};
+const GROW={ms:n=>n<=1?0:Math.max(0,Math.floor(1.2*n**3-15*n*n+100*n-140)),mf:n=>n**3,f:n=>Math.floor(4*n**3/5),s:n=>Math.floor(5*n**3/4)};
 const expAt=(sp,lv)=>GROW[SP[sp].grow](lv);
 const STATN=['hp','atk','def','spc','spd'];
 function calcMon(m){const b=SP[m.sp].base,dv=m.dv||(m.dv=[8,8,8,8,8]);
@@ -643,7 +643,7 @@ const isSpecial=el=>SPECIAL_EL.has(el);
 function effStat(m,k){let v=m[k]*stageMul(m.st[k]);if(k==='atk'&&S.badges&&S.badges.includes('crag')&&S.party.includes(m))v*=1.125;if(k==='spd'&&m.status==='par')v*=0.25;if(k==='atk'&&m.status==='brn')v*=0.5;return Math.max(1,v)}
 function calcDamage(att,def,M){const sp=isSpecial(M.el);
   const critP=Math.min(0.99,SP[att.sp].base[4]/512*(M.hiCrit?8:1)*(att.focus?4:1)),crit=M.pow&&Math.random()<critP;
-  const A=crit?att[sp?'spc':'atk']:effStat(att,sp?'spc':'atk'),D0=crit?def[sp?'spc':'def']:effStat(def,sp?'spc':'def'),D=M.boom?Math.max(1,Math.floor(D0/2)):D0;
+  const A=crit?att[sp?'spc':'atk']:effStat(att,sp?'spc':'atk'),D0=crit?def[sp?'spc':'def']:effStat(def,sp?'spc':'def'),D=(M.boom?Math.max(1,Math.floor(D0/2)):D0)*(sp&&def.screen&&!crit?2:1);
   const L=crit?att.lv*2:att.lv,e=M.el==='typeless'?1:effOf(M.el,SP[def.sp].types),stab=SP[att.sp].types.includes(M.el)?1.5:1;
   if(e===0)return{dmg:0,e,crit:false};
   let d=Math.floor(Math.floor(Math.floor(2*L/5+2)*M.pow*A/D)/50)+2;d=Math.floor(d*stab*e);d=Math.max(1,Math.floor(d*((217+Math.random()*39)|0)/255));return{dmg:d,e,crit}}
@@ -657,6 +657,7 @@ async function inflict(tgt,st,primary){const T=SP[tgt.sp].types;
   if(st==='conf'){if(tgt.conf){if(primary)await bsay('But it failed!');return}tgt.conf=2+((Math.random()*4)|0);await bsay(`${nm(tgt)} became confused!`);return}
   if(st==='flinch'){tgt.flinch=true;return}
   if(st==='spd-'){if(tgt.st.spd>-6){tgt.st.spd--;await bsay(`${nm(tgt)}'s Speed fell!`)}return}
+  if(st==='def-'){if(tgt.st.def>-6){tgt.st.def--;await bsay(`${nm(tgt)}'s Defence fell!`)}return}
   if(tgt.status||(st==='psn'&&T.includes('venom'))||(st==='brn'&&T.includes('fire'))){if(primary)await bsay('But it failed!');return}
   tgt.status=st;if(st==='slp')tgt.sleep=1+((Math.random()*7)|0);updBars(B.me,B.foe);
   await bsay({brn:`${nm(tgt)} was burned!`,psn:`${nm(tgt)} was poisoned!`,slp:`${nm(tgt)} fell asleep!`,par:`${nm(tgt)} is paralysed! It may not be able to move!`}[st])}
@@ -664,6 +665,7 @@ async function inflict(tgt,st,primary){const T=SP[tgt.sp].types;
 async function act(att,def,aM,dM,mid,first){
   if(att.hp<=0)return;
   if(att.status==='slp'){att.sleep--;if(att.sleep<=0){att.status=null;updBars(B.me,B.foe);await bsay(`${nm(att)} woke up!`)}else await bsay(`${nm(att)} is fast asleep.`);return}
+  if(att.recharge){att.recharge=false;await bsay(`${nm(att)} must recharge!`);return}
   if(att.trappedBy){await bsay(`${nm(att)} can't move!`);return}
   if(att.flinch){att.flinch=false;await bsay(`${nm(att)} flinched!`);return}
   if(att.status==='par'&&Math.random()<0.25){await bsay(`${nm(att)} is fully paralysed!`);return}
@@ -675,10 +677,13 @@ async function act(att,def,aM,dM,mid,first){
   // trapping continues automatically
   if(att.trapping){const t=att.trapping,TM=MOVES[t.mid||'firewheel'];t.n--;await bsay(`${nm(att)}'s ${TM.name} continues!`);if(TM.el==='normal')await lunge(aM,dM);else await projFx(aM,dM,TM.el);{const h0=def.hp;def.hp=Math.max(0,def.hp-t.dmg);if(def.bide)def.bide.acc+=h0-def.hp}hitFx(dM);updBars(B.me,B.foe);await wait(350);
     if(t.n<=0||def.hp<=0){att.trapping=null;def.trappedBy=false}return}
+  if(att.disabled){if(--att.disabled.n<=0){const dn=MOVES[att.disabled.id].name;att.disabled=null;await bsay(`${nm(att)}'s ${dn} is no longer disabled!`)}else if(att.disabled.id===mid&&!att.charging){await bsay(`${nm(att)}'s ${MOVES[mid].name} is disabled!`);return}}
   let M=MOVES[mid];const slot=att.moves.find(x=>x.id===mid);
   if(att.charging){mid=att.charging;M=MOVES[mid];att.charging=null;att.under=false}
   else{if(slot&&!att.rageOn&&!(att.thrashN>0))slot.pp=Math.max(0,slot.pp-1);
     if(M.charge){await bsay(`${nm(att)} used ${M.name}!`);att.charging=mid;if(M.under)att.under=true;await statFx(aM,true);await bsay(`${nm(att)} ${M.charge}!`);return}}
+  if(M.metro){await bsay(`${nm(att)} used ${M.name}!`);await statFx(aM,true);const pool=Object.keys(MOVES).filter(k=>!MOVES[k].metro&&k!=='struggle'&&!MOVES[k].mirror);mid=pool[(Math.random()*pool.length)|0];M=MOVES[mid];
+    if(M.charge){att.charging=mid;if(M.under)att.under=true;await bsay(`${nm(att)} used ${M.name}!`);await bsay(`${nm(att)} ${M.charge}!`);return}}
   if(M.mirror){const lm=def.last;await bsay(`${nm(att)} used ${M.name}!`);if(!lm||MOVES[lm].mirror){await bsay('But it failed!');return}M=MOVES[lm];mid=lm}
   await bsay(`${nm(att)} used ${M.name}!`);att.last=mid;
   if(M.bide){att.bide={n:2+((Math.random()*2)|0),acc:0};await statFx(aM,true);return}
@@ -691,6 +696,11 @@ async function act(att,def,aM,dM,mid,first){
   if(M.roar){if(!B.wild){await bsay('But it failed!');return}if(!hits(att,def,M)){await bsay(`${nm(att)}'s attack missed!`);return}await lunge(aM,dM);await bsay(`${nm(def)} was blown away!`);return 'end'}
   if(M.drain==='dream'&&def.status!=='slp'){await bsay(`${nm(def)} isn't sleeping! Nothing happened.`);return}
   if(!M.pow&&!M.fixed){ // status move
+    if(M.splash){await statFx(aM,true);await bsay('But nothing happened!');return}
+    if(M.rest){if(att.hp>=att.mhp){await bsay('But it failed!');return}att.hp=att.mhp;att.status='slp';att.sleep=2;await statFx(aM,true);updBars(B.me,B.foe);await bsay(`${nm(att)} started sleeping!`);await bsay(`${nm(att)} regained health!`);return}
+    if(M.screen){if(att.screen){await bsay('But it failed!');return}att.screen=true;await statFx(aM,true);await bsay(`${nm(att)} is protected against special attacks!`);return}
+    if(M.haze){[att,def].forEach(x=>{x.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};x.conf=0;x.seeded=false;x.focus=false;x.screen=false;x.disabled=null});if(def.status){def.status=null;delete def.sleep;updBars(B.me,B.foe)}await statFx(aM,true);await bsay('All status changes were eliminated!');return}
+    if(M.disable){if(def.disabled||!hits(att,def,M)){await bsay('But it failed!');return}const ok=def.moves.filter(x=>x.pp>0);if(!ok.length){await bsay('But it failed!');return}const pk=ok[(Math.random()*ok.length)|0];def.disabled={id:pk.id,n:1+((Math.random()*8)|0)};await projFx(aM,dM,'mind');await bsay(`${nm(def)}'s ${MOVES[pk.id].name} was disabled!`);return}
     if(M.stat&&M.stat.who==='self'){await changeStat(att,aM,M.stat.s,M.stat.n);return}
     if(!hits(att,def,M)){await bsay(`${nm(att)}'s move missed!`);return}
     if(M.status&&M.el!=='normal'&&effOf(M.el,SP[def.sp].types)===0){await bsay(`It doesn't affect ${nm(def)}…`);return}
@@ -699,7 +709,7 @@ async function act(att,def,aM,dM,mid,first){
   if(M.boom){att.hp=0;hitFx(aM);updBars(B.me,B.foe)}
   if(!hits(att,def,M)){await bsay(`${nm(att)}'s attack missed!`);return}
   let r;
-  if(M.fixed){const e=effOf(M.el,SP[def.sp].types);r={dmg:e===0?0:M.fixed==='level'?att.lv:Math.max(1,Math.floor(def.hp/2)),e:e===0?0:1,crit:false}}
+  if(M.fixed){const e=effOf(M.el,SP[def.sp].types);r={dmg:e===0?0:typeof M.fixed==='number'?M.fixed:M.fixed==='level'?att.lv:Math.max(1,Math.floor(def.hp/2)),e:e===0?0:1,crit:false}}
   else r=calcDamage(att,def,M);
   if(r.e===0){await bsay(`It doesn't affect ${nm(def)}…`);return}
   if(M.el==='normal'||M.el==='typeless'||M.el==='sky')await lunge(aM,dM);else await projFx(aM,dM,M.el);
@@ -710,22 +720,24 @@ async function act(att,def,aM,dM,mid,first){
   if(r.crit)await bsay('A critical hit!');if(r.e>1)await bsay("It's super effective!");if(r.e<1)await bsay("It's not very effective…");
   if(def.rageOn&&def.hp>0&&def.st.atk<6){def.st.atk++;await bsay(`${nm(def)}'s rage is building!`)}
   if(M.drain==='dream'){const h=Math.max(1,Math.floor(r.dmg/2));att.hp=Math.min(att.mhp,att.hp+h);updBars(B.me,B.foe);await bsay(`${nm(def)}'s dream was eaten!`)}
-  if(M.recoil){const h=Math.max(1,Math.floor(r.dmg/2));att.hp=Math.max(0,att.hp-h);updBars(B.me,B.foe);await bsay(`${nm(att)} is hit with recoil!`)}
+  if(M.drain==='half'){const dealt=r.dmg*hitN,h=Math.max(1,Math.floor(dealt/2));att.hp=Math.min(att.mhp,att.hp+h);updBars(B.me,B.foe);await bsay(`Sucked health from ${nm(def)}!`)}
+  if(M.recharge&&def.hp>0)att.recharge=true;
+  if(M.recoil){const h=Math.max(1,Math.floor(r.dmg/(M.recoil===4?4:2)));att.hp=Math.max(0,att.hp-h);updBars(B.me,B.foe);await bsay(`${nm(att)} is hit with recoil!`)}
   if(M.trap&&def.hp>0){att.trapping={n:1+((Math.random()*4)|0),dmg:r.dmg,mid};def.trappedBy=true}
   if(!M.hits&&M.chance&&def.hp>0&&Math.random()<M.chance.p&&!(M.chance.st==='flinch'&&!first))await inflict(def,M.chance.st,false);
   await thrashTick()}
 async function endOfTurn(m,o,mM,oM){if(m.hp<=0)return;
   if(m.status==='brn'||m.status==='psn'){const d=Math.max(1,Math.floor(m.mhp/16));m.hp=Math.max(0,m.hp-d);hitFx(mM);updBars(B.me,B.foe);await bsay(`${nm(m)} is hurt by its ${m.status==='brn'?'burn':'poison'}!`)}
   if(m.seeded&&m.hp>0&&o.hp>0){const d=Math.max(1,Math.floor(m.mhp/16));m.hp=Math.max(0,m.hp-d);o.hp=Math.min(o.mhp,o.hp+d);hitFx(mM);updBars(B.me,B.foe);await bsay(`The seed drains ${nm(m)}'s health!`)}}
-function aiMove(foe){if(foe.rageOn)return foe.rageMove||'furypeck';const ok=foe.moves.filter(x=>x.pp>0);if(!ok.length)return 'struggle';return ok[(Math.random()*ok.length)|0].id}
+function aiMove(foe){if(foe.rageOn)return foe.rageMove||'furypeck';const ok=foe.moves.filter(x=>x.pp>0&&!(foe.disabled&&foe.disabled.id===x.id));if(!ok.length)return 'struggle';return ok[(Math.random()*ok.length)|0].id}
 async function learnMoves(m,mM){for(const [l,id] of SP[m.sp].learn){if(l!==m.lv||m.moves.some(x=>x.id===id))continue;const mv=MOVES[id];
   if(m.moves.length<4){m.moves.push({id,pp:mv.pp});await bsay(`${SP[m.sp].name} learned ${mv.name}!`);continue}
   const c=await ask('',`${SP[m.sp].name} wants to learn ${mv.name}, but it already knows 4 moves. Forget one to make room?`,[...m.moves.map(x=>({t:MOVES[x.id].name,sub:EL[MOVES[x.id].el]?EL[MOVES[x.id].el][0]:''})),{t:`Don't learn ${mv.name}`}]);
   if(c<4){const old=MOVES[m.moves[c].id].name;m.moves[c]={id,pp:mv.pp};await bsay(`1, 2 and… poof! ${SP[m.sp].name} forgot ${old} and learned ${mv.name}!`)}
   else await bsay(`${SP[m.sp].name} did not learn ${mv.name}.`)}}
 let B=null;
-const BKEYS=['bide','under','st','label','seeded','conf','flinch','trapping','trappedBy','charging','rageOn','rageMove','thrashN','thrashMove','focus','last','wild'];
-const freshB=m=>{m.bide=null;m.under=false;m.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};m.seeded=false;m.conf=0;m.flinch=false;m.trapping=null;m.trappedBy=false;m.charging=null;m.rageOn=false;m.focus=false;m.last=null};
+const BKEYS=['disabled','screen','recharge','bide','under','st','label','seeded','conf','flinch','trapping','trappedBy','charging','rageOn','rageMove','thrashN','thrashMove','focus','last','wild'];
+const freshB=m=>{m.disabled=null;m.screen=false;m.recharge=false;m.bide=null;m.under=false;m.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};m.seeded=false;m.conf=0;m.flinch=false;m.trapping=null;m.trappedBy=false;m.charging=null;m.rageOn=false;m.focus=false;m.last=null};
 const cleanB=m=>{BKEYS.forEach(k=>delete m[k]);if(m.status!=='slp')delete m.sleep};
 // Gen 1 catch formula (plain orb = Poké Ball, ball factor 12)
 function tryCatch(foe){const rate=SP[foe.sp].catch||255,R1=(Math.random()*256)|0,stB=foe.status==='slp'?25:foe.status?12:0;
@@ -755,7 +767,7 @@ function recoverFrom(e,snap){showToast('Oops, something went wrong. Recovered!')
   scene.children.filter(o=>o.userData&&o.userData.b&&Math.abs(o.position.x-AR.cx)<14).forEach(o=>scene.remove(o));
   if(snap){where=snap.where;setWorldQuiet(where);hero.position.set(snap.x,0,snap.z);hero.rotation.y=snap.ry;if(corwin.room==='bat'){corwin.hold=false;moveNPC(corwin,snap.cw.room,snap.cw.x,snap.cw.z)}}
   npcs.forEach(n=>{if(n.room==='bat'&&n.home){n.hold=false;moveNPC(n,n.home.room,n.home.x,n.home.z,n.home.ry)}});
-  FTRAINERS.forEach(t=>{if(t.npc.room==='bat')moveNPC(t.npc,'out',tp('forest',t.tx,t.ty).x,tp('forest',t.tx,t.ty).z)});hero.visible=true;camera.position.copy(hero.position).add(camOff())}
+  FTRAINERS.forEach(t=>{if(t.npc.room==='bat'){const q=tp(t.map||'forest',t.tx,t.ty);moveNPC(t.npc,'out',q.x,q.z)}});hero.visible=true;camera.position.copy(hero.position).add(camOff())}
 async function battleInner(opts){const rival=opts.rival;let tr=opts.trainer||null;
   if(rival&&!tr)tr={name:'Corwin',npc:corwin,party:[opts.foe],base:35,isRival:true,win:"What?! But I picked the strong one! …Fine. I'll get stronger, you'll see.",lose:'Ha! Yes! Am I amazing or what?'};
   const foes=tr?tr.party:[opts.foe];let fi=0,foe=foes[0];
@@ -803,7 +815,7 @@ async function battleInner(opts){const rival=opts.rival;let tr=opts.trainer||nul
         const k=await ask('','Choose a move:',[...me.moves.map(x=>{const M=MOVES[x.id];return{t:M.name,sub:`${EL[M.el]?EL[M.el][0]:''} · PP ${x.pp}/${M.pp}`,col:EL[M.el]?EL[M.el][1]:null,dis:x.pp<=0}}),{t:'Back'}]);
         if(k<me.moves.length)a={type:'move',mv:me.moves[k].id}}
       else if(c===1){if(alive().length<2){await bsay('There is no one else who can fight!');continue}const m=await pickMon('Switch to which familiar?',true);if(m)a={type:'switch',m}}
-      else if(c===2){const keys=Object.keys(ITEMS).filter(k=>S.items[k]>0&&ITEMS[k].use!==false&&!ITEMS[k].stone&&!ITEMS[k].tm&&!ITEMS[k].escape);const k=await ask('','Items:',[{t:'Spirit Orb',sub:`x${S.orbs}`,dis:!S.orbs},...keys.map(id=>({t:ITEMS[id].name,sub:`x${S.items[id]}`})),{t:'Back'}]);
+      else if(c===2){const keys=Object.keys(ITEMS).filter(k=>S.items[k]>0&&ITEMS[k].use!==false&&!ITEMS[k].stone&&!ITEMS[k].tm&&!ITEMS[k].escape&&!ITEMS[k].candy);const k=await ask('','Items:',[{t:'Spirit Orb',sub:`x${S.orbs}`,dis:!S.orbs},...keys.map(id=>({t:ITEMS[id].name,sub:`x${S.items[id]}`})),{t:'Back'}]);
         if(k>0&&k<=keys.length){const id=keys[k-1];const m=await pickMon(`Use the ${ITEMS[id].name} on which familiar?`,true,true);if(m){const why=itemBlock(id,m);if(why)await bsay(why);else a={type:'item',id,m}}}
         if(k===0){if(tr){await say(tr.name,"Hey! You can't take my familiar!");await bsay("Another keeper's familiar can't be befriended.")}else a={type:'orb'}}}
       else{if(tr)await bsay("You can't run from a keeper's challenge!");else a={type:'run'}}}
@@ -878,7 +890,7 @@ async function rivalEvent(){hero.position.z-=0.7;
   await walkTo(corwin,LB.mat.x,LB.mat.z,4);setHidden(corwin,true);S.battled=true;saveGame();
   await say('Master Hollin','Ika, the Mistwood Path is open to you now. It leads north to Juniper Vale. If your familiar gets tired, go home and see your mum.')}
 async function blackout(){const lost=Math.floor(S.money/2);S.money-=lost;await say('',`Ika has no familiars left who can fight! Ika dropped ${lost} coins in the panic and hurried away…`);
-  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH}[S.lastHeal];
+  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH,hall3:typeof HH3!=='undefined'?HH3:HH}[S.lastHeal];
   if(HL){await teleport(HL.id,HL.cx,HL.cz+1.2,Math.PI);faceHero(HL.healer);await say('Healer','Oh dear, you all look exhausted. Let me take care of them.');await healFam();await say('Healer','Your familiars are fully rested. Please be careful out there!');return}
   await teleport('h1',H1.mum.p.position.x+0.2,H1.mum.p.position.z+1.4,Math.PI);
   faceHero(H1.mum);await say('Mum','Oh, Ika! You both look exhausted. Sit down for a moment.');await healFam();await say('Mum',"There, all better! Don't push yourselves so hard.")}
@@ -945,7 +957,7 @@ addInter('lab',P(LB.cx+5.0,LB.cz+1.2),'Check',sayLine('','SPIRITS: 3. AURA: CALM
 //  Items, shop, healing hall, vault, codex, parcel errand (Gen 1 timings)
 // =====================================================================
 const ITEMS={tonic:{name:'Healing Tonic',price:300,heal:20},antidote:{name:'Antidote',price:100,cure:'psn'},stunsalve:{name:'Stun Salve',price:200,cure:'par'},burnsalve:{name:'Burn Salve',price:250,cure:'brn'}};
-function itemBlock(id,m){const I=ITEMS[id];if(I.stone)return SP[m.sp].stone&&SP[m.sp].stone.item===id?null:"It won't have any effect.";if(m.hp<=0)return "It won't have any effect on a fainted familiar.";
+function itemBlock(id,m){const I=ITEMS[id];if(I.candy)return m.lv>=100?"It won't have any effect.":null;if(I.stone)return SP[m.sp].stone&&SP[m.sp].stone.item===id?null:"It won't have any effect.";if(m.hp<=0)return "It won't have any effect on a fainted familiar.";
   if(I.heal&&m.hp>=m.mhp)return `${SP[m.sp].name} is already at full health.`;if(I.cure&&m.status!==I.cure)return "It won't have any effect.";return null}
 function applyItem(id,m){const I=ITEMS[id];S.items[id]--;if(I.heal){const h=Math.min(I.heal,m.mhp-m.hp);m.hp+=h;return `${SP[m.sp].name} recovered ${h} HP!`}
   m.status=null;delete m.sleep;return `${SP[m.sp].name} was cured!`}
@@ -955,6 +967,7 @@ async function useItemOutside(pre){let id=pre;if(!id){const keys=Object.keys(ITE
   const i=await ask('',`Use the ${ITEMS[id].name} on which familiar?`,[...S.party.map(m=>({t:`${SP[m.sp].name} · Lv ${m.lv}`,sub:`HP ${m.hp}/${m.mhp}${m.status?' · '+STTAG[m.status][0]:''}`})),{t:'Back'}]);
   if(i>=S.party.length)return;const m=S.party[i];
   if(ITEMS[id].tm){await teachMove(m,id);return}const why=itemBlock(id,m);if(why){await say('',why);return}
+  if(ITEMS[id].candy){await useCandy(m);return}
   if(ITEMS[id].stone){S.items[id]--;await stoneEvolve(m,SP[m.sp].stone.to);return}await say('',applyItem(id,m))}
 async function stoneEvolve(m,to){const back={where,x:hero.position.x,z:hero.position.z,ry:hero.rotation.y};inBattle=true;await fadeTo(1,'#fff');
   where='bat';scene.background.set(0xbfe3f0);scene.fog.color.set(0xbfe3f0);scene.fog.near=30;scene.fog.far=80;uiShow(false);hero.position.set(AR.cx-3.5,0,AR.cz-0.5);battleCam(0);await fadeTo(0);
@@ -1067,10 +1080,10 @@ function trainerSees(t){if(S.beat[t.id]||where!=='out')return false;const n=t.np
   if(t.dir==='left')return Math.abs(dz)<0.8&&dx<0&&-dx<=R;if(t.dir==='right')return Math.abs(dz)<0.8&&dx>0&&dx<=R;if(t.dir==='down')return Math.abs(dx)<0.8&&dz>0&&dz<=R;return Math.abs(dx)<0.8&&dz<0&&-dz<=R}
 async function trainerEvent(t){HV.x=HV.z=0;await bang(t.npc);const n=t.npc,dx=hero.position.x-n.p.position.x,dz=hero.position.z-n.p.position.z,d=Math.hypot(dx,dz);
   if(d>1.3)await walkTo(n,n.p.position.x+dx/d*(d-1.2),n.p.position.z+dz/d*(d-1.2),3.4);faceHero(n);heroFace(n.p.position.x,n.p.position.z);
-  await say('Bug keeper',TR_TEXT[t.id][0]);
-  const r=await battle({trainer:{name:'Bug keeper',npc:n,party:t.party.map(([sp,lv])=>mkMon(sp,lv)),base:10,win:TR_TEXT[t.id][1]}});
+  const TX=t.text||TR_TEXT[t.id],CL=t.cls||'Bug keeper';await say(CL,TX[0]);
+  const r=await battle({trainer:{name:CL,npc:n,party:t.party.map(([sp,lv])=>mkMon(sp,lv)),base:t.base||10,win:TX[1]}});
   if(r==='win'){S.beat[t.id]=true;saveGame()}else if(r==='lose')await blackout()}
-FTRAINERS.forEach(t=>talk(t.npc,async()=>{if(!S.beat[t.id]){await trainerEvent(t);return}await say('Bug keeper',TR_TEXT[t.id][2])}));
+FTRAINERS.forEach(t=>talk(t.npc,async()=>{if(!S.beat[t.id]){await trainerEvent(t);return}await say(t.cls||'Bug keeper',(t.text||TR_TEXT[t.id])[2])}));
 // Corwin's second battle, on Keeper's Way (the Route 22 rival)
 async function r22Event(){HV.x=HV.z=0;const p=tp('route22',25,5);setHidden(corwin,false);moveNPC(corwin,'out',p.x,p.z,0);corwin.hold=false;
   await say('Corwin','Hey! Ika!');await walkTo(corwin,hero.position.x+(hero.position.x>p.x?-1.3:1.3),hero.position.z,3.6);faceHero(corwin);heroFace(corwin.p.position.x,corwin.p.position.z);
@@ -1144,9 +1157,9 @@ async function teachMove(m,id){const mv=ITEMS[id].tm,M=MOVES[mv];
   if(c>=4){await say('',`${SP[m.sp].name} did not learn ${M.name}.`);return}
   const old=MOVES[m.moves[c].id].name;m.moves[c]={id:mv,pp:M.pp};S.items[id]--;await say('',`1, 2 and… poof! ${SP[m.sp].name} forgot ${old} and learned ${M.name}!`)}
 async function escapeCord(){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);
-  if(!m||m.id!=='forest'){await say('',"Ika can't use that here. An Escape Cord only helps in forests and caves.");return}
-  S.items.escape--;await say('','Ika tied the Escape Cord to a tree and followed it back out!');
-  const d=S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
+  if(!m||(m.id!=='forest'&&!m.cave)){await say('',"Ika can't use that here. An Escape Cord only helps in forests and caves.");return}
+  S.items.escape--;await say('',m.cave?'Ika followed the Escape Cord back up to the surface!':'Ika tied the Escape Cord to a tree and followed it back out!');
+  const d=S.lastHeal==='hall3'?pcH.door:S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
 // generic shop and healing hall
 const SHOP_CRAG=[['orb','Spirit Orb',200],['tonic','Healing Tonic',300],['escape','Escape Cord',550],['antidote','Antidote',100],['burnsalve','Burn Salve',250],['wakebell','Wake Bell',200],['stunsalve','Stun Salve',200]];
 async function shopMenu(clerk,list){faceHero(clerk);
@@ -1270,7 +1283,7 @@ function onTick(dt,t){updateTweens(dt);
     else if(S.hasFam&&moved<0.5){const tk=Math.floor(hx/T)+','+Math.floor(hz/T);
       if(tk!==lastTile){lastTile=tk;const m=mapAt(hx,hz);
         if(typeof worldStep==='function'&&worldStep(hx,hz,m)){}
-        else if(tileAt(hx,hz)==='G'&&m&&WILD[m.id]&&S.party.some(f=>f.hp>0)&&Math.random()*256<WILD[m.id].rate){const [lv,sp]=rollWild(m.id);
+        else if((tileAt(hx,hz)==='G'||(m&&m.cave&&'cusH'.includes(tileAt(hx,hz))))&&m&&WILD[m.id]&&S.party.some(f=>f.hp>0)&&Math.random()*256<WILD[m.id].rate){const [lv,sp]=rollWild(m.id);
           run(async()=>{const r=await battle({foe:mkMon(sp,lv,true)});if(r==='lose')await blackout()})}}}}
   if(where!=='out'&&where!=='bat'&&!storyFrozen())roomStep();
   animCragFams(t);updateStaff(t);

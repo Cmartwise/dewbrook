@@ -68,18 +68,18 @@ let hpShown=null,hpMon=null,hpAnim=0;
   const st=()=>{if(id!==hpAnim)return;const k=Math.min(1,(performance.now()-t0)/dur);hpShown=Math.round(from+(to-from)*k);myHpT.textContent=hpShown+' / '+me.mhp;if(k<1)requestAnimationFrame(st)};myHpT.textContent=from+' / '+me.mhp;st()}}
 // ---------- the valley map ----------
 const MAP_VOFF={forest:{x:-69-130,z:-232+260}};   // Ashwood Forest is drawn beside Juniper Trail, where it lies
-const MAP_COL={T:'#3f7a3a',C:'#2f5a2f','.':'#a8d77f',G:'#6fb24a',P:'#ead6a0',W:'#5bb0e0',L:'#8f9b5a',F:'#b58a5a',f:'#c9e39a',K:'#4a3a2a',R:'#8a97a8',X:'#3f7a3a'};
-const MAP_LBL={pallet:['Dewbrook',1],viridian:['Juniper Vale',1],crag:['Bluestone Crag',1],route:['Mistwood Path',0],route22:["Keeper's Way",0],route2:['Juniper Trail',0],forest:['Ashwood Forest',0]};
-function mapVirt(x,z){const m=mapAt(x,z),o=m&&MAP_VOFF[m.id];return o?{x:x+o.x,z:z+o.z}:{x,z}}
+const MAP_COL={T:'#3f7a3a',C:'#2f5a2f','.':'#a8d77f',G:'#6fb24a',P:'#ead6a0',W:'#5bb0e0',L:'#8f9b5a',F:'#b58a5a',f:'#c9e39a',K:'#4a3a2a',R:'#8a97a8',X:'#3f7a3a',M:'#a8916c',S:'#ead6a0',B:'#e9e4da',Y:'#d96a86','<':'#8f9b5a','>':'#8f9b5a'};
+const MAP_LBL={pallet:['Dewbrook',1],viridian:['Juniper Vale',1],crag:['Bluestone Crag',1],route:['Mistwood Path',0],route22:["Keeper's Way",0],route2:['Juniper Trail',0],forest:['Ashwood Forest',0],route3:['Stonestep Road',0],route4:['Moonfoot Trail',0]};
+function mapVirt(x,z){const m=mapAt(x,z);if(m&&m.cave&&typeof R4_CAVE!=='undefined')return{x:R4_CAVE.x,z:R4_CAVE.z};const o=m&&MAP_VOFF[m.id];return o?{x:x+o.x,z:z+o.z}:{x,z}}
 function heroOutPos(){if(where==='out')return {x:hero.position.x,z:hero.position.z};let r=where;
   for(let d=0;d<4;d++){const p=portals.find(q=>q.room===r&&q.to&&q.to.room==='out');if(p)return {x:p.to.x,z:p.to.z};const q=portals.find(q=>q.room===r&&q.to&&q.to.room!==r);if(!q)break;r=q.to.room}
   return S.pos&&S.pos.room==='out'?{x:S.pos.x,z:S.pos.z}:{x:0,z:0}}
 mapHTML=function(){const p=heroOutPos(),m=mapAt(p.x,p.z);return `<h2>Map of the Valley</h2><p class="meta">${m?m.name:''}</p><div id="mapWrap" style="position:relative;margin:0 auto;width:fit-content"><canvas id="mapCv" style="display:block;border-radius:12px;max-width:100%"></canvas><div id="mapYou"></div></div>`};
 drawMap=function(){const c=byId('mapCv');if(!c)return;let X0=1e9,X1=-1e9,Z0=1e9,Z1=-1e9;
-  MAPS.forEach(m=>{const o=MAP_VOFF[m.id]||{x:0,z:0};X0=Math.min(X0,m.x0+o.x);X1=Math.max(X1,m.x0+o.x+m.w*T);Z0=Math.min(Z0,m.z0+o.z);Z1=Math.max(Z1,m.z0+o.z+m.h*T)});
+  MAPS.forEach(m=>{if(m.cave)return;const o=MAP_VOFF[m.id]||{x:0,z:0};X0=Math.min(X0,m.x0+o.x);X1=Math.max(X1,m.x0+o.x+m.w*T);Z0=Math.min(Z0,m.z0+o.z);Z1=Math.max(Z1,m.z0+o.z+m.h*T)});
   const pad=10,sc=Math.min(420/(X1-X0),640/(Z1-Z0));c.width=Math.ceil((X1-X0)*sc+pad*2);c.height=Math.ceil((Z1-Z0)*sc+pad*2);const x=c.getContext('2d');
   x.fillStyle='#e9dcb8';x.fillRect(0,0,c.width,c.height);const px=v=>pad+(v-X0)*sc,pz=v=>pad+(v-Z0)*sc,ts=T*sc;
-  MAPS.forEach(m=>{const o=MAP_VOFF[m.id]||{x:0,z:0};for(let ty=0;ty<m.h;ty++)for(let tx=0;tx<m.w;tx++){const ch=m.rows[ty][tx];x.fillStyle=MAP_COL[ch]||'#a8d77f';x.fillRect(px(m.x0+o.x+tx*T),pz(m.z0+o.z+ty*T),ts+0.6,ts+0.6)}});
+  MAPS.forEach(m=>{if(m.cave)return;const o=MAP_VOFF[m.id]||{x:0,z:0};for(let ty=0;ty<m.h;ty++)for(let tx=0;tx<m.w;tx++){const ch=m.rows[ty][tx];x.fillStyle=MAP_COL[ch]||'#a8d77f';x.fillRect(px(m.x0+o.x+tx*T),pz(m.z0+o.z+ty*T),ts+0.6,ts+0.6)}});
   solids.filter(s=>s.room==='out'&&(s.x1-s.x0)>2.5).forEach(s=>{const a=mapVirt((s.x0+s.x1)/2,(s.z0+s.z1)/2),w=s.x1-s.x0,d=s.z1-s.z0;x.fillStyle='#c46b4a';x.strokeStyle='#5a2d18';x.lineWidth=1.2;
     x.fillRect(px(a.x-w/2),pz(a.z-d/2),w*sc,d*sc);x.strokeRect(px(a.x-w/2),pz(a.z-d/2),w*sc,d*sc)});
   // gate passages between Juniper Trail and the forest
@@ -87,6 +87,7 @@ drawMap=function(){const c=byId('mapCv');if(!c)return;let X0=1e9,X1=-1e9,Z0=1e9,
   MAPS.forEach(m=>{const L=MAP_LBL[m.id];if(!L)return;const o=MAP_VOFF[m.id]||{x:0,z:0},cx=px(m.x0+o.x+m.w*T/2),cz=pz(m.z0+o.z+m.h*T/2);
     x.font=L[1]?'700 15px Fredoka,sans-serif':'italic 600 12px Fredoka,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='rgba(255,250,235,.95)';x.fillStyle=L[1]?'#3b2a1a':'#5a4a3a';
     x.strokeText(L[0],cx,cz);x.fillText(L[0],cx,cz)});
+  if(typeof R4_CAVE!=='undefined'){const cx=px(R4_CAVE.x),cz=pz(R4_CAVE.z)-10;x.font='700 13px Fredoka,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='rgba(255,250,235,.95)';x.fillStyle='#3b2a1a';x.strokeText('Moonfall Mt.',cx,cz);x.fillText('Moonfall Mt.',cx,cz)}
   const p=heroOutPos(),v=mapVirt(p.x,p.z),you=byId('mapYou');if(you){you.style.left=(px(v.x)/c.width*100)+'%';you.style.top=(pz(v.z)/c.height*100)+'%'}};
 // ---------- world life: wandering folk, footstep dust, birds ----------
 [valeKid,valeKid2,valeWalker,routeKid,cragGirl,cragMan,cragGardener].forEach(n=>{if(!n)return;n.beh='idle';n.wander={hx:n.p.position.x,hz:n.p.position.z,next:1+Math.random()*3}});

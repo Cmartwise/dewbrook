@@ -65,6 +65,9 @@ const circs=[],solids=[],portals=[];
 const solid=(room,x,z,w,d)=>solids.push({room,x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});
 const MAPDATA={"pallet": ["TTTTTTTTTTPPTTTTTTTT", "TT........P.......TT", "TT........P.......TT", "TT........P.......TT", "TT........P.......TT", "TT........P.......TT", "TT...PPPPPPPPP....TT", "TT......PPPP......TT", "TT.ffff.PP........TT", "TT.ffff.PP........TT", "TT......PP........TT", "TT......PP........TT", "TT......PPPPPP....TT", "TTFFFFFF..........TT", "TT..WWWW....ffff..TT", "TT..WWWW....ffff..TT", "TTTTWWWWTTTTTTTTTTTT", "TTTTWWWWTTTTTTTTTTTT"], "route": ["TTTTTTTTTTPPTTTTTTTT", "TT........PP......TT", "TT..GGGG..PP..GGGGTT", "TT..GGGG..PP..GGGGTT", "TT..GGGG..PP..GGGGTT", "TTLLLLLLLLPPLLLLLLTT", "TT........PP......TT", "TT..TT....PP..TT..TT", "TT..TT..GGGGG.TT..TT", "TT......GGGGG.....TT", "TT......GGGGG.....TT", "TTLLLLLL..PP.LLLLLTT", "TT........PP......TT", "TT..GGGG..PP......TT", "TT..GGGG..PP......TT", "TT..GGGG..PP..TT..TT", "TT........PP..TT..TT", "TTLLLLLLLLPPLLLLLLTT", "TT........PP......TT", "TT..TT....PPGGGGG.TT", "TT..TT....PPGGGGG.TT", "TT........PPGGGGG.TT", "TT........PP......TT", "TTGGGG....PP..TT..TT", "TTGGG.....PP..TT..TT", "TTGGGG....PP......TT", "TTLLLLLLLLPPLLLLLLTT", "TT........PP......TT", "TT........PP..GGGGTT", "TT..TT....PP..GGGGTT", "TT..TT....PP..GGGGTT", "TT........PP......TT", "TTGGGG....PP......TT", "TTGGGG....PP..TT..TT", "TT........PP..TT..TT", "TTTTTTTTTTPPTTTTTTTT"], "viridian": ["TTTTTTTTTTTTTTTTTPPPTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTPPPTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTT.PP.....TTTT..........TT", "TTTTTTTTTTTTTTTT.PP.....TTTT..........TT", "TTTTT........TTT.PP.....TTTT..........TT", "TTTTT.ffffff.TTT.PP...................TT", "TTTTT........TTT.PP...................TT", "TTTTTTTTTTTTTTTT.PP...................TT", "TTTTTTTTTTTTTTTT.PP...................TT", "TT..............TPPT..................TT", "TT...............PPPPP..ffff..........TT", "TTLLLLLLLLLLLLLL.PPP....ffff..........TT", "TT...............PPP..................TT", "TT........TTT....PPP............ffff..TT", "TT........TTT....PPP............ffff..TT", "TT........TTT....PPP..................TT", "PPPPPPPPPPPPPPPPPPPPPP................TT", "PPPPPPPPPPPPPPPPPPPP..................TT", "TT...............PPP..................TT", "TT...............PPP..................TT", "TT..........PPPPPPPPPPPPPPPPPPP.......TT", "TT..................PP................TT", "TT..................PP......LLLLLLLLLLTT", "TT..................PP................TT", "TT.WWWWWWW..........PP................TT", "TT.WWWWWWW..........PP................TT", "TT.WWWWWWW..fff.....PPPP..............TT", "TT.WWWWWWW..fff.....PP................TT", "TT.WWWWWWW..fff.....PP...........TTTTTTT", "TT.WWWWWWW..........PP...TTTTT...TTTTTTT", "TT.WWWWWWW..........PP...TTTTT...TTTTTTT", "TTTTTTTTT...........PP...TTTTT...TTTTTTT", "TTTTTTTTT...........PP...........TTTTTTT", "TTTTTTTTT...........PP...........TTTTTTT", "TTTTTTTTTTTTTTTTTTTTPPTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTPPTTTTTTTTTTTTTTTTTT"], "route22": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTT......TT..............GGGGGGGG..TT", "TTTTTT......TT..............GGGGGGGG..TT", "TTTTTT......TT..........PPP.GGGGGGGG..TT", "TTTTTT......TT..........PPP.GGGGGGGG..TT", "TT......PP..............PPP.GGGGGGGG..TT", "TT......PP..............PPP...........TT", "TT......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP", "TT......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP", "TT.............GGGGGGGG...............TT", "TT.............GGGGGGGG.LLLLLLLLLLLLL.TT", "TTWWWWW........GGGGGGGG.......GGGGGGG.TT", "TTWWWWW........GGGGGGGG.......GGGGGGG.TT", "TTWWWWW........GGGGGGGG.......GGGGGGG.TT", "TTWWWWW.......................GGGGGGG.TT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "route2": ["TTTTTTTPPTTTTTTTTTTT", "TTTTTTTPPTTTTTTTTTTT", "TT.....PP.GGGGGGG.TT", "TT.....PP.GGGGGGG.TT", "TT.....PP.GGGGGGG.TT", "TT.....PP.GGGGGGG.TT", "TT.....PP.GGGGGGG.TT", "TT.....PP.........TT", "TT.....PP...K.....TT", "TT.....PP...K.....TT", "TT.....PP.........TT", "TT.....PP.........TT", "TTTPPPPPPPPPPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPPPP..TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPPGGGGTT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTPP....TT", "TTTTTTTTTTTTTT....TT", "TTTTTTTTTTTTTT....TT", "TTTTTTTTTTTTTT....TT", "TTTTTTTTTTTTTT....TT", "TTTTTTTTTTTTTT....TT", "TT........C.......TT", "TT........C.......TT", "TT........C.......TT", "TT........C.......TT", "TT.PPPPPPPC.......TT", "TT.....PPPC.......TT", "TT.....PPPC.......TT", "TT.....PPPC.......TT", "TT.....PPPC.......TT", "TT.....PPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPC.......TT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTG...GPPPCGGGGGGGTT", "TTG...GPPPCGGGGGGGTT", "TTG...GPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TTGGGGGPPPCGGGGGGGTT", "TT.....PPPCGGGGGGGTT", "TT.....PPPCGGGGGGGTT", "TT.....PPPC.......TT", "TTTTTTTPPPTTTTTTTTTT", "TTTTTTTPPPTTTTTTTTTT"], "forest": ["TPPTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TPPPGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TPPPGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TGGGGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGGGGPGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTPPTGGGGT", "TGPPGTTTTTTTTTTTTTGGGGTTTTPPTGGGGT", "TGPPGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGPPGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGGGGGGGGGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGPPTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGPPTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGPPTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTTTTTTTTTTGGGGTTTTTTTGGGGT", "TGGGGTTTTGGGGGGGGGGGGGTTTTTTTGGGGT", "TGGGGTTTTGGGPGGGGGGGGGTTTTTTTGGGGT", "TGGGGTTTTGGGGGGGGGGGGGTTTTTTTGGGGT", "TGGGGGGGGGGGGPPPPPTTTTTTTTTTTGGGGT", "TGGGGGGGGGGGGPPPPPTTTTTTPPPPPGGGGT", "TGGGGGGGGGGGGPPPPPTTTTTTPPPPPGGGGT", "TGGGGGGGGGGGGTTTTTTTTTTTPPPPPGGGGT", "TGGGGGGGGGGGGTTTTTTTTTTTTTTTTGGGGT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGGT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGGT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTGGGGT", "TTTTTTTTTTTTTTTTTTTTTTTTPPTPPGGGGT", "TTTGGGGGGGGGGGPPPPPPGGGGPPGPPGGGGT", "TTTGGGGGGGGGGGPPPPPPGGGGGGGGGGGGGT", "TTTGGGGGGGGGGGPPPPPPGGGGGGGGGGGGGT", "TTTGGGGGGGGGGGPPPPPPGGGGGGGGGGGGGT", "TTTTTTTTTTTTTTTPPPPPTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTPPPPPTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTPPPPTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTPPPPTTTTTTTTTTTTTTT"]};
 MAPDATA.crag=["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTT..............TTTTTTTTTTTTTTTTTT", "TTTTTTTT..............TTTTTTTTTTTTTTTTTT", "TTTTTTTT..............TTTTTTTTTTTTTTTTTT", "TTTTTTTT..............T..........TTTTTTT", "TTTTTTTT..............T..........TTTTTTT", "TT................FCFFT..........TTTTTTT", "TT.......PPPPPPPPPPPPPPPPPP...........TT", "TT.RR....PP..............PP....R......TT", "TT.......PP...........R..PP......R....TT", "TT.......PP..............PP...........TT", "TT....R..PP..............PP........R..TT", "TT.......PP..............PP...........TT", "TT.......PP..............PPPPP......R.TT", "TT.......PP..............PP...........TT", "TT...R...PP..............PP...........TT", "TT.......PP..............PP...........TT", "TTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP", "TTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP", "TT...............PP...................TT", "TT...............PP..........R........TT", "TTLLLLLLL........PP.............TTTTTTTT", "TT...............PP..R..........TTTTTTTT", "TT...............PP........fffffTTTTTTTT", "TT...............PP....R...fffffTTTTTTTT", "TT...........PPPPPP........fffffTTTTTTTT", "TT...............PP........fffff......TT", "TT...............PP...............R...TT", "TT...............PP.LLLLLLLLL.........TT", "TT.....PPPPPPPPPPPP..............TTTTTTT", "TTTTT............PP..............TTTTTTT", "TTTTT............PP.TTTTTTTTTTTT.TTTTTTT", "TTTTT....R.......PP.TTTTTTTTTTTT.TTTTTTT", "TTTTTTTTTTTTTTTTTPPTTTTTTTTTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTPPTTTTTTTTTTTTTTTTTTTTT"];
+// Stonestep Road (Route 3), Moonfoot Trail (Route 4) and Moonfall Mountain, decoded from the Gen 1 maps
+// M mountain · S sign · B bollard · Y building · < > side ledges · Q cave wall · c cave floor · u upper cave floor · s cave steps · H ladder
+Object.assign(MAPDATA,{"route3": ["MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMTP......<M", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMTP......<M", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMPP......<M", "MMMMMMMMMMLLLLLLLLLLLLLLLLLLMMMMMMLLLLLLLLLLLLLLLLMMMMMMPP......<M", "MMMMMMMMMMPPPPPPPPPPPPPPPPPP<MMMMMPPPPPPPPPPPPPPPP<MMMMMPP..MMMMMM", "MMMMMMMMMMPPPPPPPPPPPPPPPPPP<MMMMMPPPPPPPPPPPPPPPP<MMMMMPP..<MMMMM", "MMMMMMMMMMPPPPPPPTPPPPPTPPPP<MMMMMPPPPMMMMMMPPPPPP<MMMMMPPPP<MMMMM", "LLLLMLLLLLL.LLLLLTLLLLLTLLL.LLLLLLLLL.<MMMMMLLLLL.<MMMMMLLL.LLLLLL", "..PPBPPPPPPPPPPPPTPPPPPTPPPPPPPPPPPPPP<MMMMMPPPPPP<MMMMMPP..GGGGGG", "..PPPPPPPPPPPPPPPTPPPPPTPPPPPPPPPPPPPP<MMMMMPPPPPPLLLLLLPPSSGGGGGG", "..PPPPPPPTPPPPPPPTPPPPPTGGGGGGGGGGGGGG<MMMMMPPPPPPPPPPPPPPGGGGGGGG", "..PPBPPPPTLLLLL.LTLLLLLTGGGGGGGGGGGGGG<MMMMMPPPPPPPPPPPPPPGGGGGGGG", "MMMMMMMMMMPPPPPPPPPPPPPTGGGGGGGGGGGGGG<MMMMMPPPPPPPPPPPPPPGGGGGGGG", "MMMMMMMMMMPPPPPPPPPPPPPTGGGGGGGGGGGGGG<MMMMMPPPPPPPPPPPPPPGGGGGGGG", "MMMMMMMMMMMMMMMMMMMMMMMMMMTTTTTTTTTTTTMMMMMMMMMMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMMMMMMMMTTTTTTTTTTTTMMMMMMMMMMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMMMMMMMMTTTTTTTTTTTTMMMMMMMMMMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMMMMMMMMTTTTTTTTTTTTMMMMMMMMMMMMMMMMMMMMMMMMMMMM"], "route4": ["MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLMLLLLMLMLLLLMLLLMLLLLLMLLLLLLLLLLLLLLLLLLLMMMMMMMMMM", "MMMMMMMMMMYYYYMMMMMMMMMMMMMMMMMMMMMMPP<PPPP>P>PPPP<PPP<PPPPP<PPPPPPPPPPP........<MMMMMMMMM", "MMMMLLLLLLYYYYLLMMMMMMMMMMMMMMMMMMMMPP<PPPP>P>PPPP<PPP<PPPPP<PPPPPPPPPPP........LLLLLLLLLL", "MMMM......YYYY..<MMMMMMMMMMMMMMMMMMMPP<PPPP>P>PPPP<PPP<PPPPP<PPPPPPPPPPP..................", "MMMM......YYYY..LL.LMMMM.LLLLLLLLLLLPPLLL.LLP>PPPP<PPP<PPPPPLLLLLLLLLLLLLLLLLLLLBBBBBBBBBB", "MMMM................<MMM......PPPPPPPPPPPPPPP>PPPP<PPP<PPPPPPPPPPPPPPPPP........BWWWWWWWWW", "MMMMLLLL.........S..<MMM...S..PPPPPPPPPPPPPPP>PPPP<PPPLLL.LLLLLLLLLLLLLLLLLLLLLLBWWWWWWWWW", "MMMM................<MMMPPPPPPPPPPPPPPPPPPPPP>PPPP<PPPPPPPPPPPPPPPPPPPPP........BWWWWWWWWW", "MMMM..........LLLLLLMMMMLLLLLLLLLLL.LLLLLLLLLLPPPPLLLLLLLLLLL.TTLLLLLLLLLLTTLLLLBBBBBBBBBB", "MMMM................<MMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPTPGGGGGGGGGGPT..............", "MMMMLLLLLLLL........<MMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPTPGGGGGGGGGGPT..............", "MMMM................<MMMMMMMMMMMMMMMMMMMMMPPPPPPPPPPPPPPPPPPPPTPGGGGGGGGGGPTPPPPBBBBBBBBBB", "MMMM..........LLLLLLMMMMMMMMMMMMMMMMMMMMMML.LLLLLLLLL.LLLLLLLLTPGGGGGGGGGGPTL.LLBPPPPPPPPP", "MMMMMM..............<MMMMMMMMMMMMMMMMMMMMMPPPPPPPPPPPPPPPPPPPPTPGGGGGGGGGGPPPPPPBPPPPPPPPP", "MMMMMMLLLL..........<MMMMMMMMMMMMMMMMMMMMMPPPPPPPPPPPPPPPPPPPPTPGGGGGGGGGGPPPPPPBPPPPPPPPP", "MMMMMM........MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMPPPP", "MMMMMM......MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMPPPP"], "moon1": ["QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQccccccccccQQccccccccccccccccccccccccQQ", "QQccccccccccQQccccccccccccccccccccccccQQ", "QQccccccccccQQccccccccccccccccccccccccQQ", "QQcccHccccccQQccccccccccccccccccccccccQQ", "QQccccccccccQQccccccccccccccccccccccccQQ", "QQccccccccccQQccccccccccccccccccccccccQQ", "QQccccccccccQQccccQQQQQQQQQQQQccccccccQQ", "QQccccccccccQQccccQQQQQQQQQQQQccccccccQQ", "QQccccccccccQQccccQQccccccccccccccccccQQ", "QQccccccccccQQcccHQQccccccccccccccccccQQ", "QQccccccccccQQccccQQccccccccccccQQccccQQ", "QQccccccccccQQccccQQccccccccccccQQccccQQ", "QQccccccccccQQccccQQccccccccccccQQccccQQ", "QQccccccccccQQccccQQcccccHccccccQQccccQQ", "QQccccccccccccccccQQccQQccccccccQQccccQQ", "QQccccccccccccccccQQccQQccccccccQQccccQQ", "QQQQQQQQQQccccccccQQccQQccccccccQQccccQQ", "QQQQQQQQQQccccccccQQccQQccccccccQQccccQQ", "QQccccccQQQQQQQQQQQQccQQccccccccQQccccQQ", "QQccccccQQQQQQQQQQQQccQQccccccccQQccccQQ", "QQccccccQQccccccccccccQQccccccccQQccccQQ", "QQccccccQQcccccQccccccQQccccccccQQccccQQ", "QQccccccccccccccccccccQQccccccccQQccccQQ", "QQccccccccccccccccccccQQccccccccQQccccQQ", "QQccccccccccccccQQQQQQQQccQQQQccQQccccQQ", "QQccccccccccccccQQQQQQQQccQQQQccQQccccQQ", "QQccccccccccccccQQQQccccccQQQQccccccccQQ", "QQccccccccccccccQQQQccccccQQQQccccccccQQ", "QQccccccccQQQQccQQQQccccccQQQQccccccccQQ", "QQccccccccQQQQccQQQQccccccQQQQccccccccQQ", "QQccccccccQQQQccQQQQccccccccccccccccccQQ", "QQccccccccQQQQccQQQQccccccccccccccccccQQ", "QQQQQQQQQQQQQQccQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQccQQQQQQQQQQQQQQQQQQQQQQQQ"], "moonb1": ["QQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQuuuuuuuu", "QQQQQQQQQQQQQQQQQQQQuuuHuuuH", "QQQQuuuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuHuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuuuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuuuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuuuuQQQQQQuuuuuuuuuuuuQQ", "QQQQuuuuQQQQQQuuuuuuuuuuuHQQ", "QQQQuuuuQQQQQQuuuuuuuuuuuuQQ", "QQQQuuuuQQQQQQuuuHuuuuuuuuQQ", "QQQQuuuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuuuuQQQQQQQQQQQQQQQQQQQQ", "QQQQuuuuQQQQQQQQQQQQQQQQuuuu", "QQQQuuuuQQQQQQQQQQQQQQQQuHuu", "QQQQuuuuuuuuuuuuuuuuuuQQuuuu", "QQQQuuuuuuuuuuuuuuuuuHQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQQQQQQQQQQQQQQQuuuu", "QQQQQQQQQQuuuuuuuuuuuuuuuuuu", "QQQQQQQQQQuuuHuuuuuuuuuuuuuu"], "moonb2": ["QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQuuuuuuuuuuuuuuQQQQQQQQQQQQQQQQQQQQQQQ", "QQQuuuuuuuuuuuuuuQQQQQQQQQQQQQQQQQQQQQQQ", "QQQuuuuuuuuuuuuuuQQQQQQQQQQQQQQQQQQQQQQQ", "QQQsQQQQQQQQuuQQQQQQuuuQQQQuuuuQQQQQQQQQ", "QQuuuuuuQuuuuuuuuQQQuuuQccQuuuuQccccQQQQ", "QQuuuHuuQuuuuuuuuQQQuuuQccQQssQQccccQQQQ", "QQuuuuuuQuuuuuuuuQQQuuuQccccccccccccQQQQ", "QQQQQQQQQQQQssQuuQQQuuuQcHcccccccQccQQQQ", "QQQQQQQQuuuuuuQuuQQQuuuQccccccccccccQQQQ", "QQQQQQQQuuuuuuQQQQQQuuuQccccccccccccQQQQ", "QQQQQQQQuuuuuuuuuuQQuuuuuuuuuQQuuuuuuuuQ", "QQQQQQQQQQQQuuQQQQQQuuuuuuuuuQQuuuuuuuuQ", "QQQQQQQQQQQQuuQQQQQQuuuuuuuuuQQuuuuuuuuQ", "QQQQQQQQQQQQuuQQQQQQuuuuQQssQQQQssQQuuuQ", "QQQQQQQuuuuuuuuuuuQQuuuuQccccccccccQuuuQ", "QQQQQQQuuuuuuuuuuuQQuHuuQccccccccccQuuuQ", "QQQQQQQuuuuuuuuuuuQQuuuuQccccccccccQuuuQ", "QQQQQQQuuuuuQQQQQQQQQQQQQQQQQQQQQQQQuuuQ", "QQQQQQQuuuuuQQQQQQQQQQQQQQQQQQQQQQQQuuuQ", "QQQQQQQuuuuuQQQQQQQQQQQuuuuQQQQQQQQQuuuQ", "QQQQQQQuuuuuQQuuuuuuuuQuuuuQuuQQuuuuuuuQ", "QQQQQQQuuuuuQQuuuuuuuuQQssQQuuQQuuuuuuuQ", "QQQQQQQuuuuuQQuuuuuuuuuuuuuuuuQQuuuuuuuQ", "QQQQQQQuuuuuQQuuuuuuuuuuuuuuuuQQuuuQQQQQ", "QQQQQQQuuuuuQQuuuuuuuuuuuuuuuuQQuuuQQQQQ", "QQQQQQQuuuuuQQuHuuuuuuuuuuuuuuQQuuuQQQQQ", "QQQQQQQuuuuuQQQQQQQQQQQQQQQQQQQQuuuQQQQQ", "QQQQQQQuuuuuQQQQQQQQQQQQQQQQQQQQuuuQQQQQ", "QQQQQQQuuuuuQQQQQQQQQQQQQQQQQQQQuuuQQQQQ", "QQQQQQQuuuuuuuuuuuuuuuuuuuuuuuuuuuuQQQQQ", "QQQQQQQuuuuuuuuuuuuuuuuuuuuuuuuuuuuQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"]});
 const T=1.5;
 const MAPS=[{id:'pallet',name:'Dewbrook',x0:-15,z0:-19.5,w:20,h:18,rows:MAPDATA.pallet},
             {id:'route',name:'Mistwood Path',x0:-15,z0:-73.5,w:20,h:36,rows:MAPDATA.route},
@@ -72,12 +75,20 @@ const MAPS=[{id:'pallet',name:'Dewbrook',x0:-15,z0:-19.5,w:20,h:18,rows:MAPDATA.
             {id:'route22',name:"Keeper's Way",x0:-90,z0:-115.5,w:40,h:18,rows:MAPDATA.route22},
             {id:'route2',name:'Juniper Trail',x0:-15,z0:-235.5,w:20,h:72,rows:MAPDATA.route2},
             {id:'forest',name:'Ashwood Forest',x0:130,z0:-260,w:34,h:48,rows:MAPDATA.forest},
-            {id:'crag',name:'Bluestone Crag',x0:-30,z0:-289.5,w:40,h:36,rows:MAPDATA.crag}];
+            {id:'crag',name:'Bluestone Crag',x0:-30,z0:-289.5,w:40,h:36,rows:MAPDATA.crag},
+            {id:'route3',name:'Stonestep Road',x0:30,z0:-277.5,w:66,h:18,rows:MAPDATA.route3},
+            {id:'route4',name:'Moonfoot Trail',x0:105,z0:-304.5,w:90,h:18,rows:MAPDATA.route4},
+            {id:'moon1',name:'Moonfall Mountain 1F',x0:330,z0:-220,w:40,h:36,rows:MAPDATA.moon1,cave:true},
+            {id:'moonb1',name:'Moonfall Mountain B1F',x0:400,z0:-220,w:28,h:28,rows:MAPDATA.moonb1,cave:true},
+            {id:'moonb2',name:'Moonfall Mountain B2F',x0:450,z0:-220,w:40,h:36,rows:MAPDATA.moonb2,cave:true}];
 const MP={};MAPS.forEach(m=>MP[m.id]=m);
 function mapAt(x,z){for(const m of MAPS)if(x>=m.x0&&x<m.x0+m.w*T&&z>=m.z0&&z<m.z0+m.h*T)return m;return null}
 function tileAt(x,z){const m=mapAt(x,z);if(!m)return 'X';const tx=Math.floor((x-m.x0)/T),ty=Math.floor((z-m.z0)/T);return m.rows[ty][tx]}
 const tp=(id,tx,ty)=>{const m=MP[id];return{x:m.x0+(tx+0.5)*T,z:m.z0+(ty+0.5)*T}};
-const BLOCK=new Set(['T','W','F','X','L','C','K','R']);
+const BLOCK=new Set(['T','W','F','X','L','C','K','R','M','S','B','Y','<','>','Q']);
+// cave floors on two levels: you can't step straight between the upper (u) and lower (c) floor, only via steps
+const pairBlk=(ax,az,bx,bz)=>{const a=tileAt(ax,az);if(a!=='u'&&a!=='c')return false;const o=a==='u'?'c':'u';return[[-0.3,-0.3],[0.3,-0.3],[-0.3,0.3],[0.3,0.3]].some(([p,q])=>tileAt(bx+p,bz+q)===o)};
+const stepOK=(ax,az,bx,bz)=>walkable(bx,bz)&&!pairBlk(ax,az,bx,bz);
 const walkable=(x,z)=>[[-0.3,-0.3],[0.3,-0.3],[-0.3,0.3],[0.3,0.3]].every(([a,b])=>!BLOCK.has(tileAt(x+a,z+b)));
 const inRect=(r,x,z)=>x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3];
 function eachTile(fn){MAPS.forEach(m=>m.rows.forEach((row,ty)=>{for(let tx=0;tx<row.length;tx++)fn(row[tx],m.x0+(tx+0.5)*T,m.z0+(ty+0.5)*T,m,tx,ty)}))}
@@ -210,7 +221,7 @@ eachTile((c,x,z)=>{
   else if(c==='f'){for(let i=0;i<5;i++)flower(x+rr(-0.6,0.6),z+rr(-0.6,0.6))}
   else if(c==='.'&&rnd()<0.18){for(let k=0;k<3;k++)inst('tuft',x+rr(-0.5,0.5),0,z+rr(-0.5,0.5),rr(0,6),1,rr(0.7,1.3),1,LEAF[(rnd()*4)|0],rr(-0.25,0.25),rr(-0.25,0.25))}});
 // forest beyond the map edges (the sea continues south of Dewbrook)
-{const done=new Set();MAPS.forEach(m=>{for(let tx=-6;tx<m.w+6;tx++)for(let ty=-6;ty<m.h+6;ty++){const x=m.x0+(tx+0.5)*T,z=m.z0+(ty+0.5)*T;
+{const done=new Set();MAPS.forEach(m=>{if(m.cave)return;for(let tx=-6;tx<m.w+6;tx++)for(let ty=-6;ty<m.h+6;ty++){const x=m.x0+(tx+0.5)*T,z=m.z0+(ty+0.5)*T;
   if(z>6.75&&m.id==='pallet')continue;const k=Math.round(x/T)+','+Math.round(z/T);if(done.has(k)||mapAt(x,z))continue;done.add(k);tileTree(x+rr(-0.2,0.2),z+rr(-0.2,0.2))}})}
 stripTiles('G',(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mc(0x4c8a3a),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,0.02,(z0+z1)/2);scene.add(o)});
 
@@ -228,7 +239,7 @@ function updateGrass(dt,t){const im=blades.im,hx=hero.position.x,hz=hero.positio
 
 // ---------- people ----------
 function makePerson(o){const g=new THREE.Group(),r=new THREE.Group();g.add(r);
-  const sk=mc(o.skin||0xf1c6a0),sh=mc(o.shirt||0x8a6db0),pa=mc(o.pants||0x3b3b48),hm=mc(o.hair||0x5a3a22),coat=o.coat?mc(0xf7f7f2):sh;
+  const sk=mc(o.skin||0xf1c6a0),sh=mc(o.shirt||0x8a6db0),pa=mc(o.pants||0x3b3b48),hm=mc(o.hair||0x5a3a22),coat=o.coat?mc(typeof o.coat==="number"?o.coat:0xf7f7f2):sh;
   const bd=mesh(lathe([V(0.001,0),V(0.3,0.04),V(0.44,0.25),V(0.42,0.5),V(0.3,0.72),V(0.001,0.8)]),sh);bd.position.y=0.55;
   const hd=mesh(new THREE.SphereGeometry(0.42,28,20),sk);hd.position.y=1.68;hd.scale.set(1,0.95,0.97);
   const e1=eye(-0.14),e2=eye(0.14);r.add(bd,hd,e1,e2,cheek(-0.25),cheek(0.25));
@@ -481,7 +492,7 @@ const FSIGNS=[[24,40,['KEEPER TIPS'],'KEEPER TIPS — If you want to avoid battl
 const FTRAINERS=[{id:'bug1',tx:30,ty:33,dir:'left',party:[['stingrub',6],['silkling',6]],look:{shirt:0x5aa845,hair:0x2b1d14,style:'short',pants:0x3b3b48}},
   {id:'bug2',tx:30,ty:19,dir:'left',party:[['stingrub',7],['waxwrap',7],['stingrub',7]],look:{shirt:0x9bb83a,hair:0x6b4226,style:'spiky',pants:0x3b3b48}},
   {id:'bug3',tx:2,ty:18,dir:'down',party:[['stingrub',9]],look:{shirt:0xe8a33d,hair:0x3a2418,style:'short',pants:0x3b3b48}}];
-FTRAINERS.forEach(t=>{const p=tp('forest',t.tx,t.ty);t.npc=addNPC('out',p.x,p.z,t.dir==='left'?-Math.PI/2:t.dir==='down'?0:Math.PI,t.look);t.npc.ry0=t.npc.p.rotation.y;t.npc.hold=true});
+FTRAINERS.forEach(t=>{const p=tp(t.map||'forest',t.tx,t.ty);t.npc=addNPC('out',p.x,p.z,t.dir==='left'?-Math.PI/2:t.dir==='down'?0:Math.PI,t.look);t.npc.ry0=t.npc.p.rotation.y;t.npc.hold=true});
 const forestKid1=(()=>{const p=tp('forest',16,43);return addNPC('out',p.x,p.z,0,{shirt:0xd0583f,hair:0x2b1d14,style:'spiky',pants:0x3b3b48})})();
 const forestKid2=(()=>{const p=tp('forest',27,40);return addNPC('out',p.x,p.z,0,{shirt:0x6fb4ea,hair:0x6b4226,style:'short',pants:0x3b3b48})})();
 // =====================================================================
@@ -627,6 +638,131 @@ function updateFlies(t){flies.forEach(f=>{const a=t*0.6+f.ph;f.g.position.set(f.
 
 // ---------- finish building ----------
 scene.add(hero);
+// =====================================================================
+//  Stonestep Road (Route 3), Moonfoot Trail (Route 4), Moonfall Mountain (Mt. Moon)
+// =====================================================================
+const CLIFF=[0x9a8a72,0x8c7d68,0xa39478,0x857660],CWALL=[0x5b5048,0x51473f,0x665a50,0x4a4139];
+// lumpy rock blocks (a subdivided box pushed around by smooth noise)
+function rockBlock(seed,amp){const g=new THREE.BoxGeometry(T,1,T,3,3,3),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  const n=Math.sin(x*4.1+seed)*Math.cos(z*3.7+seed*1.3)+Math.sin(y*5.3+x*2.1+seed*0.7)*0.6;const k=1+n*amp;p.setXYZ(i,x*k,y+(y>0.4?n*amp*0.6:0),z*k)}
+  g.computeVertexNormals();return g}
+igroup('cliff',rockBlock(1.3,0.07),mat(0xffffff));igroup('cwall',rockBlock(2.7,0.09),mat(0xffffff));
+igroup('bollard',(()=>{const g=new THREE.CylinderGeometry(0.16,0.2,0.7,10);g.translate(0,0.35,0);return g})(),mc(0xe9e4da));
+igroup('stalag',(()=>{const g=new THREE.ConeGeometry(0.2,1,6);g.translate(0,0.5,0);return g})(),mat(0xffffff),false);
+igroup('rim',rbox(1,0.3,0.24,0.06),mc(0x7d6e5f),false);
+igroup('mcrys',(()=>{const g=new THREE.OctahedronGeometry(0.16,0);g.scale(0.6,1.6,0.6);return g})(),glowM(0xc8dcff),false,false);
+// mountains: cliff blocks along the edges, a rocky plateau behind them
+MAPS.forEach(m=>{if(m.id!=='route3'&&m.id!=='route4')return;m.rows.forEach((row,ty)=>{for(let tx=0;tx<row.length;tx++){if(row[tx]!=='M')continue;const x=m.x0+(tx+0.5)*T,z=m.z0+(ty+0.5)*T;
+  const edge=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]].some(([a,b])=>{const q=m.rows[ty+b]&&m.rows[ty+b][tx+a];return q&&q!=='M'&&q!=='Y'&&q!=='T'});
+  if(edge){const h=rr(1.8,2.5);inst('cliff',x,h/2,z,((rnd()*4)|0)*Math.PI/2,1.02,h,1.02,CLIFF[(rnd()*4)|0]);if(rnd()<0.22)inst('boulder',x+rr(-0.3,0.3),h+0.08,z+rr(-0.3,0.3),rr(0,6),0.42,0.32,0.42,0x9a8a72)}
+  else if(rnd()<0.05)inst('boulder',x,2.15,z,rr(0,6),0.6,0.45,0.6,0x8c7d68)}})});
+stripTiles('M',(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0+0.02),mc(0x8a7b64),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,2.05,(z0+z1)/2);scene.add(o)});
+eachTile((c,x,z)=>{
+  if(c==='B')inst('bollard',x,0,z);
+  else if(c==='<'){inst('ledge',x-T/2+0.2,0.31,z,Math.PI/2);inst('ledgeTop',x-T/2+0.24,0.64,z,Math.PI/2)}
+  else if(c==='>'){inst('ledge',x+T/2-0.2,0.31,z,Math.PI/2);inst('ledgeTop',x+T/2-0.24,0.64,z,Math.PI/2)}});
+// caves: two floor levels, rock walls, moon crystals in the walls
+const CAVEF={c:0x4d433a,u:0x6b5d4f,s:0x857462,H:0x4d433a};
+for(const ch in CAVEF)stripTiles(ch,(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0+0.02),mc(CAVEF[ch]),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,0.012,(z0+z1)/2);o.userData.cave=1;scene.add(o)});
+stripTiles('Q',(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0+0.02),mc(0x2c2621),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,2.75,(z0+z1)/2);scene.add(o)});
+MAPS.forEach(m=>{if(!m.cave)return;const at=(tx,ty)=>(m.rows[ty]&&m.rows[ty][tx])||'Q';
+  m.rows.forEach((row,ty)=>{for(let tx=0;tx<row.length;tx++){const c=row[tx],x=m.x0+(tx+0.5)*T,z=m.z0+(ty+0.5)*T;
+    if(c==='Q'){const nb=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]].filter(([a,b])=>at(tx+a,ty+b)!=='Q');if(!nb.length)continue;
+      const h=rr(2.4,2.95);inst('cwall',x,h/2,z,((rnd()*4)|0)*Math.PI/2,1.03,h,1.03,CWALL[(rnd()*4)|0]);
+      const f=nb.find(([a,b])=>!a||!b)||nb[0];
+      if(rnd()<0.09)for(let k=0;k<3;k++)inst('mcrys',x+f[0]*0.62+rr(-0.25,0.25),rr(0.5,1.8),z+f[1]*0.62+rr(-0.25,0.25),rr(0,6),rr(0.7,1.2),rr(0.7,1.3),rr(0.7,1.2),null,rr(-0.5,0.5),rr(-0.5,0.5));
+      else if(rnd()<0.18)inst('stalag',x+f[0]*0.55+rr(-0.3,0.3),0,z+f[1]*0.55+rr(-0.3,0.3),0,rr(0.9,1.4),rr(0.5,1.1),rr(0.9,1.4),CWALL[(rnd()*4)|0])}
+    else if(c==='u'){[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(at(tx+a,ty+b)!=='c')return;
+      if(b)inst('rim',x,0.15,z+b*(T/2-0.12),0,T,1,1);else inst('rim',x+a*(T/2-0.12),0.15,z,Math.PI/2,T,1,1)})}
+    else if(c==='s'){for(let k=0;k<3;k++)bx(T*0.92,0.05,0.22,0x9a8874,x,0.03+k*0.04,z-0.45+k*0.45,scene,0,false)}
+    else if(c==='c'&&rnd()<0.035)inst('boulder',x+rr(-0.4,0.4),0.08,z+rr(-0.4,0.4),rr(0,6),0.16,0.1,0.14,0x6a5d50)}})});
+// ladders: a hole with a ladder going down, or a ladder up a shaft of light
+const LADDER_UP=new Set(['moonb1:5,5','moonb1:25,9','moonb1:25,15','moonb1:27,3','moonb2:25,9','moonb2:21,17','moonb2:15,27','moonb2:5,7']);
+const shaftM=new THREE.MeshBasicMaterial({color:0xfff4d8,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide});
+function ladderAt(map,tx,ty){const p=tp(map,tx,ty),up=LADDER_UP.has(map+':'+tx+','+ty),g=new THREE.Group();g.position.set(p.x,0,p.z);scene.add(g);
+  const wood=0x9a6a3c;
+  if(up){[-1,1].forEach(q=>{const r=cyl(0.045,0.045,2.6,wood,q*0.3,1.25,-0.25,g,6);r.rotation.x=-0.22});for(let i=0;i<6;i++){const y=0.25+i*0.4;bx(0.62,0.05,0.07,wood,0,y,-0.25-Math.sin(0.22)*(y-1.25)+0.0,g,0,false)}
+    const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.9,6,14,1,true),shaftM);sh.position.set(0,3,-0.1);g.add(sh)}
+  else{const h=new THREE.Mesh(new THREE.CircleGeometry(0.6,20),new THREE.MeshBasicMaterial({color:0x0b0806}));h.rotation.x=-Math.PI/2;h.position.y=0.02;g.add(h);
+    const lip=mesh(new THREE.TorusGeometry(0.62,0.07,6,20),mc(0x6a5a4a),false);lip.rotation.x=-Math.PI/2;lip.position.y=0.04;g.add(lip);
+    [-1,1].forEach(q=>cyl(0.04,0.04,0.7,wood,q*0.28,0.2,-0.3,g,6));bx(0.6,0.05,0.07,wood,0,0.46,-0.3,g,0,false)}
+  return g}
+// portals between floors (any direction) and to the outside
+function adjFree(map,tx,ty){const m=MP[map];for(const [a,b] of [[0,1],[0,-1],[-1,0],[1,0]]){const c=m.rows[ty+b]&&m.rows[ty+b][tx+a];if(c&&!BLOCK.has(c)&&c!=='H')return[tx+a,ty+b]}return[tx,ty+1]}
+function ladderPortal(map,tx,ty){ladderAt(map,tx,ty);const p=tp(map,tx,ty),[ax,ay]=adjFree(map,tx,ty),a=tp(map,ax,ay);
+  const o={room:'out',x:p.x,z:p.z,r:0.62,need:0,any:true,ax:a.x,az:a.z,face:Math.atan2(a.x-p.x,a.z-p.z)};portals.push(o);return o}
+[[['moon1',5,5],['moonb1',5,5]],[['moon1',17,11],['moonb1',25,9]],[['moon1',25,15],['moonb1',25,15]],[['moonb1',17,11],['moonb2',25,9]],
+ [['moonb1',21,17],['moonb2',21,17]],[['moonb1',13,27],['moonb2',15,27]],[['moonb1',23,3],['moonb2',5,7]]].forEach(([a,b])=>link(ladderPortal(...a),ladderPortal(...b)));
+// cave mouths on Moonfoot Trail
+function caveMouth(tx,ty){const p=tp('route4',tx,ty),g=new THREE.Group();g.position.set(p.x,0,p.z+T*0.52);scene.add(g);
+  const h=new THREE.Mesh(new THREE.CircleGeometry(0.78,20,0,Math.PI),new THREE.MeshBasicMaterial({color:0x0b0806}));h.position.set(0,0,0.02);g.add(h);
+  const ar=mesh(new THREE.TorusGeometry(0.82,0.14,8,20,Math.PI),mc(0x7a6c5a));ar.position.z=0.04;g.add(ar);return g}
+caveMouth(18,4);caveMouth(24,4);
+const R4_CAVE=(()=>{const p=tp('route4',18,5),a=tp('route4',18,6);const o={room:'out',x:p.x,z:p.z,r:0.85,need:Math.PI,ax:a.x,az:a.z,face:0};portals.push(o);return o})();
+const R4_EXIT=(()=>{const p=tp('route4',24,5),a=tp('route4',24,6);const o={room:'out',x:p.x,z:p.z,r:0.85,need:Math.PI,ax:a.x,az:a.z,face:0};portals.push(o);return o})();
+const M1_MOUTH=(()=>{const p=tp('moon1',14,35),a=tp('moon1',14,33);const o={room:'out',x:p.x+0.75,z:p.z,r:1.1,need:0,ax:a.x+0.75,az:a.z,face:Math.PI};portals.push(o);return o})();
+link(R4_CAVE,M1_MOUTH);link(R4_EXIT,ladderPortal('moonb1',27,3));
+// the Healing Hall at the foot of the mountain
+const pcH=bld('route4',10,2,4,4,11,{wall:0xfbf6ee,roof:0xd96a86,ridge:0xb04f6a,doorW:1.5,wins:[1.6],chimney:false,door:0xd96a86});wallSign(pcH,'HEALING HALL','#b04f6a',2.2);
+const HH3=mkRoom('hh3',1320,10,8,0xe9e2d8,0xfdf1f4,'Healing Hall');
+{const c=HH3.cx,z=HH3.cz,bz=z-HH3.d/2;bx(4.2,1.0,0.8,0xd96a86,c,0.5,bz+1.6);bx(4.3,0.08,0.9,0xfaf3e6,c,1.04,bz+1.6);solid('hh3',c,bz+1.3,4.3,1.6);
+  for(let i=0;i<6;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8),glowM(0xf0cf86));s.position.set(c+1.2+(i%3)*0.22,1.12,bz+1.5+Math.floor(i/3)*0.2);scene.add(s)}
+  wallWin(HH3,c-2.8);wallWin(HH3,c+2.8);plant('hh3',c-4.4,bz+0.45,1.1);rug(c,z+1.0,3.6,2.6,0xd96a86);
+  [[-3.4,1.6],[3.4,1.6]].forEach(([x,zz])=>{bx(1.6,0.45,0.6,0x8a5634,c+x,0.3,z+zz);solid('hh3',c+x,z+zz,1.6,0.6)});
+  bx(0.8,1.4,0.6,0x8aa0b8,c-4.3,0.7,z-0.6);bx(0.6,0.45,0.08,0x2b3a44,c-4.3,1.15,z-0.29);solid('hh3',c-4.3,z-0.6,0.8,0.6);HH3.vault={x:c-4.3,z:z-0.6};
+  bx(0.5,0.04,0.7,0xfaf3e6,c+1.2,1.09,bz+1.9);HH3.clip={x:c+1.2,z:bz+2.3};
+  HH3.healer=addNPC('hh3',c,bz+0.55,0,{shirt:0x5aa845,hair:0xd9a441,style:'bun',pants:0x3f6b3a,skin:0xf6cdb8});
+  HH3.boy=addNPC('hh3',c-1.4,z-0.2,Math.PI,{shirt:0x3f7cc4,hair:0x2b1d14,style:'spiky',pants:0x3b3b48});
+  HH3.gent=addNPC('hh3',c+3.4,z-0.4,-Math.PI/2,{shirt:0x2f363d,hair:0x9a9a9a,style:'short',pants:0x2b2b33,glasses:0x444444});
+  HH3.seller=addNPC('hh3',c+2.0,z+2.2,Math.PI,{shirt:0x8a7a5a,hair:0x3a2418,style:'bald',pants:0x4a4a55,skin:0xe8b48e},'walk',{R:1.2,ang:0,cx:c+2.0,cz:z+2.2});
+  HH3.courier=addNPC('hh3',c+4.3,bz+1.4,-Math.PI/2,{shirt:0xd96a86,hair:0x8b5a2b,style:'bun',pants:0x4a4a62});bx(0.9,0.9,0.6,0xd96a86,c+3.6,0.45,bz+1.4);solid('hh3',c+3.6,bz+1.4,0.9,0.6)}
+link(pcH.door,HH3.mat);
+// signs
+const SIGN_R3=(()=>{const p=tp('route3',59,9);return signBoard(p.x,p.z,['STONESTEP ROAD','Moonfall Mountain ahead'],{w:1.7,h:0.9})})();
+const SIGN_MOON=(()=>{const p=tp('route4',17,7);return signBoard(p.x,p.z,['MOONFALL MOUNTAIN','Tunnel entrance'],{w:1.7,h:0.9})})();
+const SIGN_R4=(()=>{const p=tp('route4',27,7);return signBoard(p.x,p.z,['MOONFOOT TRAIL','Moonfall Mt. – Azurmere'],{w:1.7,h:0.9})})();
+const SIGN_ZUBAT=(()=>{const p=tp('moon1',15,23);return signBoard(p.x,p.z+0.95,['BEWARE!'],{w:1.2,h:0.6})})();
+// trainers (Gen 1 positions and parties)
+const TLOOK={young:c=>({shirt:c,hair:0x2b1d14,style:'spiky',pants:0x3b5a8a}),bug:c=>({shirt:c,hair:0x6b4226,style:'short',pants:0x3b3b48}),
+  lass:c=>({shirt:c,hair:0x8b5a2b,style:'long',pants:0x4a5a7a}),hiker:()=>({shirt:0x8a5634,hair:0x3a2418,style:'bald',pants:0x5a4a3a,skin:0xd9a07a}),
+  nerd:c=>({shirt:c,hair:0x3a2418,style:'short',pants:0x3b3b48,glasses:0x444444}),cloak:()=>({shirt:0x2b2440,hair:0x1d1d24,style:'short',pants:0x1d1d24,coat:0x2e2648})};
+const TDIR={left:-Math.PI/2,right:Math.PI/2,down:0,up:Math.PI};
+function addTrainer(id,map,tx,ty,dir,cls,base,party,look,text){const t={id,map,tx,ty,dir,cls,base,party,look,text};const p=tp(map,tx,ty);
+  t.npc=addNPC('out',p.x,p.z,TDIR[dir],look);t.npc.ry0=t.npc.p.rotation.y;t.npc.hold=true;FTRAINERS.push(t);return t}
+addTrainer('r3a','route3',10,6,'right','Bug keeper',10,[['silkling',10],['stingrub',10],['silkling',10]],TLOOK.bug(0x9bb83a),["Hey! I know you! We met in Ashwood Forest!","You beat me again!","There are other kinds of familiars than the ones in the forest!"]);
+addTrainer('r3b','route3',14,4,'down','Youngster',15,[['tessling',11],['nagling',11]],TLOOK.young(0xe8a33d),["Hi! I like shorts! They're comfy and easy to wear!","I don't believe it!","Are you keeping familiars in the vault? Each shelf holds twenty orbs!"]);
+addTrainer('r3c','route3',16,9,'left','Lass',15,[['wrenkin',9],['wrenkin',9]],TLOOK.lass(0xd96f8a),["You looked at me, didn't you?","You're mean!","Quit staring if you don't want to battle!"]);
+addTrainer('r3d','route3',19,5,'down','Bug keeper',10,[['stingrub',9],['waxwrap',9],['silkling',9],['silkshell',9]],TLOOK.bug(0x5aa845),["Are you a keeper? Let's battle!","If I had new familiars I would've won!","If a vault shelf gets full, just switch to another shelf!"]);
+addTrainer('r3e','route3',23,4,'left','Lass',15,[['tessling',10],['hornhare',10]],TLOOK.lass(0x7a5ab0),["That look you gave me… it's so intriguing!","Be nice!","Avoid battles by not letting people see you!"]);
+addTrainer('r3f','route3',22,9,'left','Youngster',15,[['shrikit',14]],TLOOK.young(0x3f7cc4),["Hey! You're not wearing shorts!","Lost! Lost! Lost!","I always wear shorts, even in winter!"]);
+addTrainer('r3g','route3',24,6,'right','Bug keeper',10,[['silkling',11],['silkshell',11]],TLOOK.bug(0xe8a33d),["You can battle my new familiars!","Done like dinner!","Trained familiars are stronger than wild ones!"]);
+addTrainer('r3h','route3',33,10,'up','Lass',15,[['hushpuff',14]],TLOOK.lass(0x5aa8c8),["Eek! Did you just bump into me?","That's it?","Moonfoot Trail is at the foot of Moonfall Mountain."]);
+addTrainer('m1a','moon1',5,6,'down','Hiker',35,[['stonetoad',10],['stonetoad',10],['cragwyrm',10]],TLOOK.hiker(),["Whoa! You gave me a fright! Oh, you're just a kid!","Wow! Shocked again!","Kids like you shouldn't be down here!"]);
+addTrainer('m1b','moon1',12,16,'right','Youngster',15,[['tessling',10],['tessling',10],['strixling',10]],TLOOK.young(0xd0583f),["Did you come to explore too?","Losing stinks!","I came down here to show off to girls."]);
+addTrainer('m1c','moon1',30,4,'down','Lass',15,[['mandrakin',11],['vinesprite',11]],TLOOK.lass(0xe8c33d),["Wow! It's way bigger in here than I thought!","Oh! I lost it!","How do you get out of here?"]);
+addTrainer('m1d','moon1',24,31,'up','Scholar',25,[['lodelet',11],['blitzling',11]],TLOOK.nerd(0x7a5ab0),["What! Don't sneak up on me!","My familiars won't do!","I have to find stronger familiars."]);
+addTrainer('m1e','moon1',16,23,'down','Lass',15,[['moonkin',14]],TLOOK.lass(0xf0a0c0),["What? I'm waiting for my friends to find me here.","I lost?","I heard there are some very rare fossils down here."]);
+addTrainer('m1f','moon1',7,22,'down','Bug keeper',10,[['stingrub',11],['waxwrap',11]],TLOOK.bug(0x6fb4ea),["There are suspicious people in this cave. What about you?","You got me!","I saw them! I'm sure they're Nightcloaks!"]);
+addTrainer('m1g','moon1',30,27,'right','Bug keeper',10,[['silkling',10],['silkshell',10],['silkling',10]],TLOOK.bug(0xc06a3a),["Go through this cave to get to Azurmere!","I lost.","Strixling is tough! But it can be useful if you befriend one."]);
+addTrainer('b2a','moonb2',11,16,'down','Nightcloak',30,[['tessling',13],['strixling',13]],TLOOK.cloak(),["The Nightcloaks will find the fossils, wake them and sell them for coin!","Urgh! Now I'm mad!","You made me mad! The Nightcloaks will remember your face!"]);
+addTrainer('b2b','moonb2',15,22,'down','Nightcloak',30,[['pangolet',11],['tessling',11],['strixling',11]],TLOOK.cloak(),["We are the Nightcloaks, the familiar thieves!","I blew it!","Darn it all! My associates won't stand for this!"]);
+addTrainer('b2c','moonb2',29,11,'up','Nightcloak',30,[['strixling',12],['nagling',12]],TLOOK.cloak(),["We're pulling a big job here! Get lost, kid!","So, you are good.","If you find a fossil, hand it over and scram!"]);
+addTrainer('b2d','moonb2',29,17,'left','Nightcloak',30,[['tessfang',16]],TLOOK.cloak(),["Little kids should leave grown-ups alone!","I'm steamed!","Familiars lived in this mountain long before people came."]);
+addTrainer('r4a','route4',63,3,'right','Lass',15,[['ringcap',31],['ringcap',31],['ringhusk',31]],TLOOK.lass(0xd96f8a),["I came to get my mushroom familiars!","Oh! My cute mushroom familiars!","There might not be any more mushrooms here. I think I picked them all."]);
+// people
+const r3Nerd=NPCAT('route3',57,11,-Math.PI/2,TLOOK.nerd(0x5aa845));
+const r4Woman=NPCAT('route4',9,8,0,{shirt:0xd96f8a,hair:0x8b5a2b,style:'bob',pants:0x4a5a7a},'walk',{R:1.2,ang:1});
+const moonNerd=NPCAT('moonb2',12,8,Math.PI/2,TLOOK.nerd(0x3f7cc4));moonNerd.hold=true;
+const FOSSILS=['dome','helix'].map((k,i)=>{const p=tp('moonb2',12+i,6),g=new THREE.Group();g.position.set(p.x,0,p.z);scene.add(g);
+  ell(0xb8a888,0.3,0.14,0.26,0,0.12,0,g);if(k==='dome'){ell(0x7a5a3a,0.2,0.14,0.2,0,0.24,0,g);ell(0x5a4028,0.05,0.03,0.05,-0.07,0.33,0.08,g);ell(0x5a4028,0.05,0.03,0.05,0.07,0.33,0.08,g)}
+  else{for(let j=0;j<8;j++){const a=j*0.8,r=0.04+j*0.022;ell(0x9a7a5a,0.05,0.05,0.05,Math.cos(a)*r,0.27,Math.sin(a)*r,g)}}
+  const gl=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,6),glowM(0xfff2c0));gl.position.set(0.2,0.3,0.12);g.add(gl);
+  const it={k,g,c:{room:'out',x:p.x,z:p.z,r:0.36}};circs.push(it.c);return it});
+// items
+pouch('r4_tm04','route4',57,3,'tm04');
+pouch('m1_tonic1','moon1',2,20,'tonic');pouch('m1_moon','moon1',2,2,'moonstone');pouch('m1_candy','moon1',35,31,'candy');
+pouch('m1_escape','moon1',36,23,'escape');pouch('m1_tonic2','moon1',20,33,'tonic');pouch('m1_tm12','moon1',5,32,'tm12');
+pouch('b2_hpup','moonb2',25,21,'hpup');pouch('b2_tm01','moonb2',29,5,'tm01');
 buildInst();
 const outlined=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&(o.castShadow||o.userData.ol))outlined.push(o)});
 outlined.forEach(o=>o.add(new THREE.Mesh(o.geometry,outlineMat)));
@@ -673,23 +809,26 @@ function loop(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
   const tvx=mag>0.08?ix/il*5*mag:0,tvz=mag>0.08?iz/il*5*mag:0,ka=1-Math.exp(-dt*(mag>0.08?8:11));HV.x+=(tvx-HV.x)*ka;HV.z+=(tvz-HV.z)*ka;
   if(frozen){HV.x*=Math.exp(-dt*14);HV.z*=Math.exp(-dt*14)}
   const spd=Math.hypot(HV.x,HV.z);
-  if(HOP){HOP.t+=dt/0.5;const k=Math.min(1,HOP.t);hero.position.z=HOP.z0+(HOP.z1-HOP.z0)*k;hero.position.y=Math.sin(k*Math.PI)*0.9;HV.x=0;HV.z=3;phase+=dt*6;
+  if(HOP){HOP.t+=dt/0.5;const k=Math.min(1,HOP.t);hero.position.z=HOP.z0+(HOP.z1-HOP.z0)*k;if(HOP.x1!=null)hero.position.x=HOP.x0+(HOP.x1-HOP.x0)*k;hero.position.y=Math.sin(k*Math.PI)*0.9;HV.x=HOP.x1!=null?Math.sign(HOP.x1-HOP.x0)*3:0;HV.z=HOP.x1!=null?0:3;phase+=dt*6;
     if(k>=1){HOP=null;hero.position.y=0;vy=0;grounded=true;sq=-0.32;sqv=0}}
   else if(spd>0.04){const hx=hero.position.x,hz=hero.position.z,a=mag>0.08?Math.atan2(ix,iz):Math.atan2(HV.x,HV.z);
     if(where==='out'&&!frozen&&grounded&&iz>0.4&&tileAt(hx,hz+0.8)==='L'){const m=mapAt(hx,hz+0.8),ty=Math.floor((hz+0.8-m.z0)/T),z1=m.z0+(ty+1.5)*T;
       if(walkable(hx,z1)){HOP={t:0,z0:hz,z1};typeof sfx==='function'&&sfx('hop');hero.rotation.y=0}}
+    else if(where==='out'&&!frozen&&grounded&&Math.abs(ix)>0.4&&Math.abs(iz)<0.5){const dir=ix<0?-1:1,ch=tileAt(hx+dir*0.8,hz);
+      if((dir<0&&ch==='<')||(dir>0&&ch==='>')){const m=mapAt(hx+dir*0.8,hz),tx=Math.floor((hx+dir*0.8-m.x0)/T),x1=m.x0+(tx+0.5+dir)*T,ty=Math.floor((hz-m.z0)/T),zc=m.z0+(ty+0.5)*T;
+        if(walkable(x1,zc)){HOP={t:0,z0:hz,z1:zc,x0:hx,x1};typeof sfx==='function'&&sfx('hop');hero.rotation.y=dir*Math.PI/2}}}
     let nx=hx+HV.x*dt,nz=hz+HV.z*dt;const wx=nx,wz=nz;
     for(const o of circs)if(o.room===where){const dx=nx-o.x,dz=nz-o.z,d=Math.hypot(dx,dz),m=o.r+HR;if(d<m&&d>0){nx=o.x+dx/d*m;nz=o.z+dz/d*m}}
     for(const s of solids)if(s.room===where){const x0=s.x0-HR,x1=s.x1+HR,z0=s.z0-HR,z1=s.z1+HR;
       if(nx>x0&&nx<x1&&nz>z0&&nz<z1){const l=nx-x0,r=x1-nx,tt=nz-z0,b=z1-nz,m=Math.min(l,r,tt,b);if(m===l)nx=x0;else if(m===r)nx=x1;else if(m===tt)nz=z0;else nz=z1}}
-    if(where==='out'&&walkable(hx,hz)){if(!walkable(nx,nz)){if(walkable(nx,hz))nz=hz;else if(walkable(hx,nz))nx=hx;else{nx=hx;nz=hz}}}
+    if(where==='out'&&walkable(hx,hz)){if(!stepOK(hx,hz,nx,nz)){if(stepOK(hx,hz,nx,hz))nz=hz;else if(stepOK(hx,hz,hx,nz))nx=hx;else{nx=hx;nz=hz}}}
     else if(where!=='out'&&rooms[where]){const rm=rooms[where];nx=Math.max(rm.cx-rm.w/2+HR,Math.min(rm.cx+rm.w/2-HR,nx));nz=Math.max(rm.cz-rm.d/2+HR,Math.min(rm.cz+rm.d/2-0.3,nz))}
     if(Math.abs(nx-wx)>1e-4)HV.x*=0.6;if(Math.abs(nz-wz)>1e-4)HV.z*=0.6;
     hero.position.x=nx;hero.position.z=nz;
     let diff=a-hero.rotation.y;diff=Math.atan2(Math.sin(diff),Math.cos(diff));hero.rotation.y+=diff*Math.min(1,dt*10);
     phase+=dt*spd*2.3;
     if(lock&&Math.hypot(nx-lock.x,nz-lock.z)>1.5)lock=null;
-    if(!frozen&&mag>0.08)for(const p of portals)if(p.room===where&&p!==lock&&p.to&&Math.hypot(nx-p.x,nz-p.z)<p.r&&Math.cos(a-p.need)>0.4){if(typeof portalGuard==='function'&&!portalGuard(p))break;go(p);break}
+    if(!frozen&&mag>0.08)for(const p of portals)if(p.room===where&&p!==lock&&p.to&&Math.hypot(nx-p.x,nz-p.z)<p.r&&(p.any||Math.cos(a-p.need)>0.4)){if(typeof portalGuard==='function'&&!portalGuard(p))break;go(p);break}
   }else{phase+=(Math.round(phase/Math.PI)*Math.PI-phase)*Math.min(1,dt*8)}
   // fluid walk cycle: weight shift, lean, lagging arms, breathing, blinking
   const w=Math.min(1,spd/5),sw=Math.sin(phase)*0.75*w;
@@ -705,7 +844,7 @@ function loop(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
   {const gy=gY(hero.position.x,hero.position.z);if(hero.position.y<=gy){if(!grounded){sq=-0.35*Math.min(1,-vy/8);sqv=0}hero.position.y=gy;vy=0;grounded=true}else if(grounded&&hero.position.y-gy<0.3)hero.position.y=gy}}
   // zone toasts outdoors
   if(where==='out'&&!frozen){const mz=mapAt(hero.position.x,hero.position.z),z=mz?mz.name:zone;if(zone&&z!==zone)showToast(z);zone=z;
-    {const cg=MP.crag,top=mz&&mz.id==='crag'&&hero.position.x>cg.x0+38.3*T;if(top&&!loop.endT){loop.endT=1;showToast("The road east to Moonfall Mountain isn't open yet…")}if(!top)loop.endT=0}}
+    {const r4=MP.route4,top=mz&&mz.id==='route4'&&hero.position.x>r4.x0+88.3*T;if(top&&!loop.endT){loop.endT=1;showToast("The road east to Azurmere isn't open yet…")}if(!top)loop.endT=0}}
   if(where==='bat'&&typeof battleCam==='function')battleCam(dt);else{camPos.copy(hero.position).add(camOff());camPos.x+=HV.x*0.3;camPos.z+=HV.z*0.3;
   if(camera.position.distanceTo(camPos)>12)camera.position.copy(camPos);else camera.position.lerp(camPos,1-Math.exp(-dt*4.5));
   const lt=new THREE.Vector3(hero.position.x+HV.x*0.22,hero.position.y+1,hero.position.z+HV.z*0.22);if(look.distanceTo(lt)>8)look.copy(lt);else look.lerp(lt,1-Math.exp(-dt*7));camera.lookAt(look);WIND.value=t;}
