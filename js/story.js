@@ -1304,7 +1304,8 @@ function applyState(){applyWorldState();codexBooks.forEach(b=>b.visible=!S.deliv
   if(S.pos&&S.pos.room==='out'&&!walkable(S.pos.x,S.pos.z)){S.pos.x=myHouse.door.ax;S.pos.z=myHouse.door.az}
   if(S.pos&&rooms[S.pos.room]||S.pos&&S.pos.room==='out'){where=S.pos.room;setWorldQuiet(where);hero.position.set(S.pos.x,0,S.pos.z);camera.position.copy(hero.position).add(camOff());showToast(where==='out'?'Dewbrook':rooms[where].name)}
   if(S.hasFam)spawnFollower();refreshHeroOrbs();refreshButtons()}
-applyState();
+// familiars and places added by later scripts may not exist yet: if restoring fails here, the last script retries
+let _restored=false;try{applyState();_restored=true}catch(e){console.warn('restore deferred',e)}
 // =====================================================================
 //  Title screen: Continue · New game · Art style
 // =====================================================================

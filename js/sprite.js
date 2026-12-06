@@ -39,3 +39,5 @@ function sprAct(g,kind,d){if(g&&g.userData&&g.userData.sprite)g.userData.act={ki
 {const _l=lunge;lunge=async function(m,target){sprAct(m,'atk',0.4);return _l(m,target)}}
 {const _h=hitFx;hitFx=async function(m){sprAct(m,'hit',0.5);return _h(m)}}
 {const _p=projFx;projFx=async function(a,d,el){sprAct(a,'atk',0.35);return _p.apply(this,arguments)}}
+// finish restoring a save that needed the later scripts (new familiars, items, places)
+if(!_restored){try{applyState();_restored=true}catch(e){console.error('restore failed',e)}}
