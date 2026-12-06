@@ -277,18 +277,32 @@ FOSSILS.forEach(f=>addInter('out',P(f.c.x,f.c.z),'Look',async()=>{
 {const _aw=applyWorldState;applyWorldState=function(){_aw();hideFossils()}}
 hideFossils();
 // ---------- cave atmosphere: dark, close fog, a glowing staff ----------
-const caveLight=new THREE.PointLight(0xffe2b0,0,9,1.6);scene.add(caveLight);
+const caveLight=new THREE.PointLight(0xffe2b0,0,9,1.6);if(!LOWQ)scene.add(caveLight);
 {let inCave=false;const _o=onTick;onTick=function(dt,t){_o(dt,t);
-  const m=where==='out'&&mapAt(hero.position.x,hero.position.z),cv=!!(m&&m.cave);
-  if(cv!==inCave){inCave=cv;if(!cv&&where==='out'){setWorldQuiet('out')}}
+  const m=where==='out'&&mapAt(hero.position.x,hero.position.z),cv=!!(m&&m.cave)||(caveBattle&&where==='bat');
+  if(cv!==inCave){inCave=cv;if(!cv&&(where==='out'||where==='bat'))setWorldQuiet('out')}
   if(cv){scene.background.set(0x0d0a09);scene.fog.color.set(0x0d0a09);scene.fog.near=9;scene.fog.far=26;if(typeof skyDome!=='undefined')skyDome.visible=false;
-    caveLight.position.set(hero.position.x,2.4,hero.position.z+0.6);caveLight.intensity=1.5+Math.sin(t*3)*0.08}
+    if(where==='bat')caveLight.position.set(AR.cx,3,AR.cz+1.5);else caveLight.position.set(hero.position.x,2.4,hero.position.z+0.6);caveLight.intensity=1.5+Math.sin(t*3)*0.08}
   else caveLight.intensity=0;
 }}
+// battles started underground use a cave arena
+let caveBattle=false;
+const ARENA_MEADOW=[];scene.children.forEach(o=>{if(o.isMesh&&Math.hypot(o.position.x-AR.cx,o.position.z-AR.cz)<10)ARENA_MEADOW.push(o)});
+const CAVE_ARENA=(()=>{const g=new THREE.Group();g.visible=false;scene.add(g);
+  const d=mesh(new THREE.CylinderGeometry(9,9,0.3,48),mc(0x4d433a),false);d.position.set(AR.cx,-0.15,AR.cz);g.add(d);
+  [[-1.7,1.3],[1.7,-0.6]].forEach(([x,z])=>{const p=mesh(new THREE.CylinderGeometry(1.0,1.05,0.06,32),mc(0x6b5d4f),false);p.position.set(AR.cx+x,0.02,AR.cz+z);p.scale.z=0.75;g.add(p)});
+  const rg=rockBlock(4.1,0.1);
+  for(let i=0;i<26;i++){const a=Math.PI*0.95+i/25*Math.PI*1.1,r=rr(6.5,8.5),x=AR.cx+Math.cos(a)*r,z=AR.cz+Math.sin(a)*r*0.8-1,h=rr(2.6,4.2);
+    const w=mesh(rg,mc(CWALL[i%4]));w.position.set(x,h/2,z);w.scale.set(rr(1.1,1.6),h,rr(1.1,1.6));w.rotation.y=rr(0,6);g.add(w);
+    if(i%3===0)for(let k=0;k<3;k++){const c=new THREE.Mesh(new THREE.OctahedronGeometry(0.16,0),glowM(0xc8dcff));c.scale.set(0.6,1.6,0.6);c.position.set(x+rr(-0.5,0.5)-Math.cos(a)*0.9,rr(0.4,1.6),z+rr(-0.4,0.4)-Math.sin(a)*0.7);c.rotation.set(rr(-0.4,0.4),rr(0,6),rr(-0.4,0.4));g.add(c)}}
+  for(let i=0;i<14;i++){const x=AR.cx+rr(-6,6),z=AR.cz+rr(-4.5,-1.5);const st=mesh(new THREE.ConeGeometry(rr(0.15,0.3),rr(0.5,1.2),6),mc(CWALL[i%4]));st.position.set(x,0.3,z);g.add(st)}
+  addOutlines(g);return g})();
+function setCaveArena(on){caveBattle=on;CAVE_ARENA.visible=on;ARENA_MEADOW.forEach(o=>o.visible=!on)}
+{const _b=battle;battle=async function(o){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);setCaveArena(!!(m&&m.cave));try{return await _b(o)}finally{setCaveArena(false)}}}
 // cave lighting: dim the sky light underground
-{const _rf=renderFrame;renderFrame=function(){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);if(!(m&&m.cave))return _rf();
+{const _rf=renderFrame;renderFrame=function(){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);if(!(m&&m.cave)&&!(caveBattle&&where==='bat'))return _rf();
   if(!renderFrame.L||(renderFrame.lt=(renderFrame.lt||0)+1)%120===0){renderFrame.L=[];scene.traverse(o=>{if(o.isLight&&o!==caveLight)renderFrame.L.push(o)})}
-  const L=renderFrame.L.map(o=>[o,o.intensity]);L.forEach(([o])=>o.intensity*=o.isHemisphereLight?0.4:0.25);_rf();L.forEach(([o,i])=>o.intensity=i)}}
+  const L=renderFrame.L.map(o=>[o,o.intensity]);const lo=!caveLight.parent;L.forEach(([o])=>o.intensity*=o.isHemisphereLight?(lo?0.62:0.4):(lo?0.42:0.25));_rf();L.forEach(([o,i])=>o.intensity=i)}}
 // ---------- music ----------
 SONGS.route3={bpm:138,chords:'C G Am F C G F G',bass:'walk',arp:'none',drum:'march',harm:true,
   mel:'E5/2 G5/2 C6/4 B5/2 A5/2 G5/4 D5/2 G5/2 B5/4 A5/2 G5/2 D5/4 C5/2 E5/2 A5/4 G5/2 E5/2 C5/4 F5/4 A5/2 G5/2 F5/4 E5/4 G5/2 E5/2 C5/2 E5/2 G5/4 C6/4 B5/2 A5/2 G5/2 B5/2 D6/8 C6/2 A5/2 F5/2 A5/2 C6/4 D6/4 B5/4 G5/4 D5/4 G5/4'};

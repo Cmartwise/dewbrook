@@ -1283,7 +1283,7 @@ function onTick(dt,t){updateTweens(dt);
     else if(S.hasFam&&moved<0.5){const tk=Math.floor(hx/T)+','+Math.floor(hz/T);
       if(tk!==lastTile){lastTile=tk;const m=mapAt(hx,hz);
         if(typeof worldStep==='function'&&worldStep(hx,hz,m)){}
-        else if((tileAt(hx,hz)==='G'||(m&&m.cave&&'cusH'.includes(tileAt(hx,hz))))&&m&&WILD[m.id]&&S.party.some(f=>f.hp>0)&&Math.random()*256<WILD[m.id].rate){const [lv,sp]=rollWild(m.id);
+        else if((tileAt(hx,hz)==='G'||(m&&m.cave&&'cus'.includes(tileAt(hx,hz))))&&m&&WILD[m.id]&&S.party.some(f=>f.hp>0)&&Math.random()*256<WILD[m.id].rate){const [lv,sp]=rollWild(m.id);
           run(async()=>{const r=await battle({foe:mkMon(sp,lv,true)});if(r==='lose')await blackout()})}}}}
   if(where!=='out'&&where!=='bat'&&!storyFrozen())roomStep();
   animCragFams(t);updateStaff(t);

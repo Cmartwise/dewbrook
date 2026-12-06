@@ -713,8 +713,8 @@ const HH3=mkRoom('hh3',1320,10,8,0xe9e2d8,0xfdf1f4,'Healing Hall');
   bx(0.5,0.04,0.7,0xfaf3e6,c+1.2,1.09,bz+1.9);HH3.clip={x:c+1.2,z:bz+2.3};
   HH3.healer=addNPC('hh3',c,bz+0.55,0,{shirt:0x5aa845,hair:0xd9a441,style:'bun',pants:0x3f6b3a,skin:0xf6cdb8});
   HH3.boy=addNPC('hh3',c-1.4,z-0.2,Math.PI,{shirt:0x3f7cc4,hair:0x2b1d14,style:'spiky',pants:0x3b3b48});
-  HH3.gent=addNPC('hh3',c+3.4,z-0.4,-Math.PI/2,{shirt:0x2f363d,hair:0x9a9a9a,style:'short',pants:0x2b2b33,glasses:0x444444});
-  HH3.seller=addNPC('hh3',c+2.0,z+2.2,Math.PI,{shirt:0x8a7a5a,hair:0x3a2418,style:'bald',pants:0x4a4a55,skin:0xe8b48e},'walk',{R:1.2,ang:0,cx:c+2.0,cz:z+2.2});
+  HH3.gent=addNPC('hh3',c+2.5,z-0.7,-Math.PI/2,{shirt:0x2f363d,hair:0x9a9a9a,style:'short',pants:0x2b2b33,glasses:0x444444});
+  HH3.seller=addNPC('hh3',c+1.6,z+2.7,Math.PI,{shirt:0x8a7a5a,hair:0x3a2418,style:'bald',pants:0x4a4a55,skin:0xe8b48e},'walk',{R:0.7,ang:0,cx:c+1.6,cz:z+2.7});
   HH3.courier=addNPC('hh3',c+4.3,bz+1.4,-Math.PI/2,{shirt:0xd96a86,hair:0x8b5a2b,style:'bun',pants:0x4a4a62});bx(0.9,0.9,0.6,0xd96a86,c+3.6,0.45,bz+1.4);solid('hh3',c+3.6,bz+1.4,0.9,0.6)}
 link(pcH.door,HH3.mat);
 // signs
@@ -791,7 +791,7 @@ const SKY=0xf6d7a7;
 function setWorld(w){where=w;const indoor=w!=='out',c=indoor?0x2a1d16:SKY;scene.background.set(c);scene.fog.color.set(c);scene.fog.near=indoor?20:26;scene.fog.far=indoor?45:62;
   zone='';if(w!=='bat')showToast(indoor?rooms[w].name:'Dewbrook')}
 function swingDoor(pv,open){if(!pv)return;const a0=pv.rotation.y,a1=open?1.6:0,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/220);pv.rotation.y=a0+(a1-a0)*k;if(k<1)requestAnimationFrame(st)};st()}
-function go(p){busy=true;typeof sfx==='function'&&sfx('door');swingDoor(p.piv,true);const dl=p.piv?200:0;setTimeout(()=>fade.style.opacity=1,dl);
+function go(p){busy=true;typeof sfx==='function'&&sfx(p.any?'hop':'door');swingDoor(p.piv,true);const dl=p.piv?200:0;setTimeout(()=>fade.style.opacity=1,dl);
   setTimeout(()=>{if(p.piv)p.piv.rotation.y=0;if(p.to.piv){p.to.piv.rotation.y=1.6;setTimeout(()=>swingDoor(p.to.piv,false),650)}const t=p.to;hero.position.set(t.ax,0,t.az);hero.rotation.y=t.face;vy=0;grounded=true;setWorld(t.room);lock=t;
     camera.position.copy(hero.position).add(camOff());fade.style.opacity=0;setTimeout(()=>busy=false,250)},280+dl)}
 const camOut=new THREE.Vector3(0,9.5,8.6),camIn=new THREE.Vector3(0,8.2,8.2);
