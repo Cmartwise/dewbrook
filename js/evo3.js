@@ -7,13 +7,13 @@ function inheritLearn(prev,evoLv,extra){const out=[];for(const [l,id] of SP[prev
   (extra||[]).forEach(e=>out.push(e));out.sort((a,b)=>a[0]-b[0]);const seen=new Set();return out.filter(([l,id])=>{if(seen.has(id))return false;seen.add(id);return true})}
 const NEW3=[
  // [id, name, from, how, types, base [HP,Atk,Def,Spc,Spd], catch, bexp, extra moves, lore]
- ['sparkvolt','Sparkvolt','glimmervolt',{lv:22},['storm'],[60,90,55,90,100],75,122,[[1,'stunbolt']],'Its tail ends in a lightning bolt. When it is angry it stores so much charge that the fur on its cheeks crackles and glows.'],
+ ['sparkvolt','Sparkvolt','glimmervolt',{stone:'stormstone'},['storm'],[60,90,55,90,100],75,122,[[1,'stunbolt']],'Its tail ends in a lightning bolt. When it is angry it stores so much charge that the fur on its cheeks crackles and glows.'],
  ['raiju','Raiju','sparkvolt',{lv:40},['storm'],[85,105,70,110,130],45,210,[[48,'thunderfall']],'The thunder beast of Japanese legend, said to fall to earth in a bolt of lightning and curl up in people\'s belly buttons to sleep.'],
  ['hauntwisp','Hauntwisp','wisplet',{lv:25},['spirit','venom'],[45,50,45,115,95],90,126,[],'Its floating hands slip through walls. Travellers who feel a cold touch on their shoulder at night say a Hauntwisp has found them.'],
  ['doppelgeist','Doppelgeist','hauntwisp',{trade:true},['spirit','venom'],[60,65,60,130,110],45,190,[],'German folk tales warn of the doppelgänger, a ghostly double of a living person. It hides in your shadow and copies your every move.'],
  ['stonegolem','Stonegolem','clayborn',{trade:true},['stone','earth'],[80,110,130,55,45],45,177,[],'A creature of living stone. In Jewish legend, a golem was shaped from clay and woken with a sacred word to protect its people.'],
- ['mandraqueen','Mandraqueen','mandragore',{stone:'moonstone'},['grass','venom'],[75,80,85,100,50],45,184,[[1,'stunspore'],[1,'dreampollen'],[1,'acid'],[1,'petaldance']],'Its great flower only opens under the full moon. Old herbalists dug up mandrakes at midnight for their strongest magic.'],
- ['vinemaw','Vinemaw','vinebell',{lv:36},['grass','venom'],[80,105,65,100,70],45,191,[[50,'sunbeam']],'It lures prey with a sweet smell, then swallows it whole. It lives deep in jungles where no path has ever been cut.'],
+ ['mandraqueen','Mandraqueen','mandragore',{stone:'leafstone'},['grass','venom'],[75,80,85,100,50],45,184,[[1,'stunspore'],[1,'dreampollen'],[1,'acid'],[1,'petaldance']],'Its great flower opens wider than an umbrella. Old herbalists believed a mandrake\'s flower held the strongest magic of all.'],
+ ['vinemaw','Vinemaw','vinebell',{stone:'leafstone'},['grass','venom'],[80,105,65,100,70],45,191,[[50,'sunbeam']],'It lures prey with a sweet smell, then swallows it whole. It lives deep in jungles where no path has ever been cut.'],
  ['ironwyrm','Ironwyrm','cragwyrm',{lv:30},['stone','earth'],[75,85,200,55,30],45,196,[[40,'earthquake']],'Pressure deep underground has turned its body harder than iron. It tunnels through solid rock as easily as a fish swims.'],
  ['jormungand','Jörmungand','ironwyrm',{lv:50},['stone','earth'],[100,115,180,75,50],45,240,[[58,'horndrill']],'The world serpent of Norse myth, so long it circles the whole earth and bites its own tail. When it lets go, they say the world will end.'],
  ['strixwraith','Strixwraith','strixmaw',{lv:40},['venom','sky'],[85,90,80,75,130],45,204,[[50,'drillpeck']],'Its four wings make no sound at all. It flies through the night so fast that only its shadow is ever seen.'],
@@ -30,12 +30,15 @@ const NEW3=[
  ['fulgorb','Fulgorb','kugelblitz',{lv:45},['storm'],[75,65,85,105,160],45,207,[[55,'thunderfall']],'Named after Fulgora, the Roman goddess of lightning. Sparks orbit it like little moons, and it bursts with a clap of thunder.'],
  ['nebelwraith','Nebelwraith','miasmaw',{lv:48},['venom'],[85,105,140,105,65],45,212,[[58,'sludge']],'A wandering fog from the old mines. Its name is German for "mist spirit"; lamps go out wherever it drifts.'],
  ['ryujin','Ryujin','ryumon',{lv:45},['water','sky'],[105,140,95,110,90],45,250,[[55,'hyperbeam']],'Ryūjin, the dragon king of the sea in Japanese legend. He lives in a coral palace and rules the tides with magic jewels.']];
+// the element stones (Gen 1: Fire, Water, Thunder, Leaf, Moon). They will be sold later on, as in Gen 1
+Object.assign(ITEMS,{firestone:{name:'Fire Stone',stone:true},waterstone:{name:'Water Stone',stone:true},stormstone:{name:'Storm Stone',stone:true},leafstone:{name:'Leaf Stone',stone:true}});
 // original numbers are kept for the cries; the Codex is renumbered line by line
 for(const k in SP)if(SP[k].cdex==null)SP[k].cdex=SP[k].dex;
 NEW3.forEach(([id,name,from,how,types,base,cat,bexp,extra,lore])=>{const fromLv=SP[from].evo&&SP[from].evo.lv||0;
   SP[id]={dex:0,cdex:SP[from].cdex,name,types,base,grow:SP[from].grow,bexp,catch:cat,learn:inheritLearn(from,how.lv||fromLv||1,extra),lore};
   if(how.lv)SP[from].evo={lv:how.lv,to:id};else if(how.stone)SP[from].stone={item:how.stone,to:id};else if(how.trade)SP[from].evo={trade:true,to:id}});
-SP.mandraqueen.learn=[[1,'stunspore'],[1,'dreampollen'],[1,'acid'],[1,'petaldance']];
+SP.mandraqueen.learn=[[1,'stunspore'],[1,'dreampollen'],[1,'acid'],[1,'petaldance']];SP.vinemaw.learn=[[1,'dreampollen'],[1,'stunspore'],[1,'acid'],[1,'cutleaves']];
+SP.sparkvolt.learn=[[1,'zap'],[1,'chirp'],[1,'stunbolt']];SP.raiju.learn=inheritLearn('glimmervolt',22,[[48,'thunderfall']]);
 {const pre={};for(const k in SP){const e=SP[k].evo,st=SP[k].stone;if(e)pre[e.to]=k;if(st)pre[st.to]=k}
   const roots=Object.keys(SP).filter(k=>!pre[k]).sort((a,b)=>SP[a].cdex-SP[b].cdex);let n=0;
   roots.forEach(r=>{let c=r,g=0;while(c&&g++<5){SP[c].dex=++n;const e=SP[c].evo,st=SP[c].stone;c=e?e.to:st?st.to:null}})}

@@ -87,7 +87,7 @@ function openBackup(){showCard(`<h2>Backup</h2><p class="meta">Your progress is 
   <button class="mi big" id="bkImp">Load save file<small>Restore progress from a backup</small></button>`);
   byId('bkExp').onclick=exportSave;byId('bkImp').onclick=pickSaveFile;menuNav()}
 // title screen: add "Load save file"
-{const _th=titleHTML;titleHTML=function(){return _th().replace('<button class="tb" data-a="style">','<button class="tb" data-a="load">Load save file<small>Restore a backup</small></button><button class="tb" data-a="style">')+'<div style="position:absolute;right:10px;bottom:8px;font:11px sans-serif;color:#fff;opacity:.55">v0.11 · 5 Dec</div>'};
+{const _th=titleHTML;titleHTML=function(){return _th().replace('<button class="tb" data-a="style">','<button class="tb" data-a="load">Load save file<small>Restore a backup</small></button><button class="tb" data-a="style">')+'<div style="position:absolute;right:10px;bottom:8px;font:11px sans-serif;color:#fff;opacity:.55">v0.12 · 6 Dec</div>'};
  const _ta=titleAct;titleAct=function(a){if(a==='load'){pickSaveFile();return}if(a==='doLoad'){doLoad();return}return _ta(a)};
  if(titleOpen){titleEl.innerHTML=titleHTML();bindTitle()}}
 // ---------- Start menu ----------
