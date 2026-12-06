@@ -1143,7 +1143,7 @@ const CRYSTALS={crag:{name:'Crag Crystal',col:0x7fb0e8,i:0}};
 function crystalMesh(col,r=0.06){return new THREE.Mesh(new THREE.OctahedronGeometry(r,0),new THREE.MeshToonMaterial({color:col,gradientMap:gm,emissive:col,emissiveIntensity:0.45}))}
 function applyCrystals(){const own=S.badges||[];OUTFIT.gems.forEach(g=>g.parent.remove(g));OUTFIT.gems.length=0;
   own.forEach(id=>{const C=CRYSTALS[id];if(!C)return;const a=C.i/8*Math.PI*2,g=crystalMesh(C.col,0.05);g.position.set(Math.sin(a)*0.13,Math.cos(a)*0.13,0);OUTFIT.staffHead.add(g);OUTFIT.gems.push(g)});
-  OUTFIT.socket.material.color.setHex(own.length?CRYSTALS[own[own.length-1]].col:0x8a8f9a);OUTFIT.socket.material.opacity=own.length?0.9:0.55;
+  {const kn=own.filter(b=>CRYSTALS[b]);OUTFIT.socket.material.color.setHex(kn.length?CRYSTALS[kn[kn.length-1]].col:0x8a8f9a);OUTFIT.socket.material.opacity=kn.length?0.9:0.55}
   // Crag: a bluestone clasp and a stone-blue hat band
   const crag=own.includes('crag');OUTFIT.clasp.material=crag?crystalMesh(0x7fb0e8).material:mat(0xe8c15a);OUTFIT.clasp.scale.setScalar(crag?1.25:1);
   OUTFIT.hatBand.material=mat(crag?0x6f93c4:0xe8c15a)}

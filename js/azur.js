@@ -361,3 +361,4 @@ Object.assign(MAP_LBL,{azur:['Azurmere',1],route24:['Goldspan Bridge',0],route25
 // Low graphics: small details (window frames, NPC fingers, ornaments) stop casting shadows; it halves the shadow pass in towns
 if(LOWQ){const _v=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.castShadow||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(_v);
   if(o.geometry.boundingSphere.radius*Math.max(_v.x,_v.y,_v.z)<0.45)o.castShadow=false})}
+try{applyCrystals()}catch(e){console.warn(e)}
