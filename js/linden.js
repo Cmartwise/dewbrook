@@ -109,3 +109,6 @@ async function tobinLinden(){if(S.items.lindenkey){await say('Tobin','Been throu
 {const _pc=tobinPC;tobinPC=async function(){const was=!!S.tobin;await _pc();if(!was&&S.tobin)await tobinLinden()};const it=inters.find(i=>i.fn===_pc);if(it)it.fn=tobinPC}
 {const it=inters.find(i=>i.room==='tb'&&i.label==='Talk'&&typeof i.pos==='function'&&i.pos()===TB.bill.p.position);if(it)it.fn=async()=>{faceHero(TB.bill);await tobinLinden()}}
 {const _g=grimoireHTML;grimoireHTML=function(){return _g().replace(' crystals</p>',` crystals · ${WORLDS[S.world].name} world</p>`)}}
+// some of the new final stages only appear after a journey between worlds
+const LINDEN_EVOS=['lukoje','strixwraith','wukong','yumebaku','nebelwraith','polaris','jormungand'];
+LINDEN_EVOS.forEach(to=>{for(const k in SP){const e=SP[k].evo;if(e&&e.to===to&&!e.trade){SP[k].evo={trade:true,to,was:e.lv}}}});

@@ -71,8 +71,8 @@ const RITES=[['cut','Rite of the Blade','Cuts down small trees that block the wa
 const CRYSTAL_SLOTS8=['crag','tide','c3','c4','c5','c6','c7','c8'];
 const CRY_INFO={crag:['Bluestone Crag','Bram','Familiars hit a little harder. Its light can brighten dark places.'],tide:['Azurmere','Nerissa','Said to calm wilful familiars. One day its power will let you cut down small trees.']};
 function elChip(el){const E=EL[el]||[el,'#888'];return `<span class="tag" style="background:${E[1]}">${E[0]}</span>`}
-function chainOf(sp){const pre={};for(const k in SP){const e=SP[k].evo,s=SP[k].stone;if(e)pre[e.to]=[k,e.trade?'Trade':'Lv '+e.lv];if(s)pre[s.to]=[k,ITEMS[s.item]?ITEMS[s.item].name:s.item]}
-  let r=sp;while(pre[r])r=pre[r][0];const out=[[r,null]];let c=r;for(let i=0;i<5;i++){const e=SP[c].evo,s=SP[c].stone,n=e?e.to:s?s.to:null;if(!n)break;out.push([n,e?(e.trade?'Trade':'Lv '+e.lv):(ITEMS[s.item]?ITEMS[s.item].name:s.item)]);c=n}return out}
+function chainOf(sp){const pre={};for(const k in SP){const e=SP[k].evo,s=SP[k].stone;if(e)pre[e.to]=[k,e.trade?'Linden':'Lv '+e.lv];if(s)pre[s.to]=[k,ITEMS[s.item]?ITEMS[s.item].name:s.item]}
+  let r=sp;while(pre[r])r=pre[r][0];const out=[[r,null]];let c=r;for(let i=0;i<5;i++){const e=SP[c].evo,s=SP[c].stone,n=e?e.to:s?s.to:null;if(!n)break;out.push([n,e?(e.trade?'Linden':'Lv '+e.lv):(ITEMS[s.item]?ITEMS[s.item].name:s.item)]);c=n}return out}
 function habitats(sp){const out=[];for(const k in WILD){const sl=WILD[k].slots.filter(s=>s[1]===sp);if(!sl.length)continue;const lv=sl.map(s=>s[0]);out.push(`${(MP[k]&&MP[k].name)||k} (Lv ${Math.min(...lv)}${Math.max(...lv)>Math.min(...lv)?'–'+Math.max(...lv):''})`)}return out}
 const pad3=n=>String(n).padStart(3,'0');
 const GRIM={tab:'fam',filter:'all',sp:null};
@@ -85,7 +85,7 @@ function grimDetail(k){const P=SP[k],seen=S.seen.includes(k),got=S.caught.includ
   const st=['HP','Attack','Defence','Special','Speed'].map((n,i)=>`<div class="gstat"><span>${n}</span><span>${got?P.base[i]:'?'}</span><b><i style="width:${got?Math.min(100,P.base[i]/1.6):0}%"></i></b></div>`).join('');
   const ch=chainOf(k).map(([s,how],i)=>(i?`<div class="ar">${how}<br>→</div>`:'')+`<div class="st" data-g="sp:${s}"><img data-sp="${s}" data-k="${S.seen.includes(s)?1:0}" alt="">${S.seen.includes(s)?SP[s].name:'?????'}</div>`).join('');
   const hab=habitats(k);const learn=got?(P.learn||[]).map(([l,m])=>MOVES[m]?`<tr><td>${l<=1?'Start':'Lv '+l}</td><td>${MOVES[m].name}</td><td>${elChip(MOVES[m].el)}</td></tr>`:'').join(''):'';
-  const tr=P.evo&&P.evo.trade?' <i>Evolves when traded.</i>':'';
+  const tr=P.evo&&P.evo.trade?' <i>Evolves when it crosses a linden gate.</i>':'';
   return `<button class="gback" data-g="back">‹ All familiars</button><div class="gdet"><div class="gart"><img data-sp="${k}" data-k="1" alt=""></div><div>
     <div class="gname">${pad3(P.dex)} · ${P.name}</div><div>${P.types.map(elChip).join(' ')} ${got?'<span class="tag" style="background:#7a3f1c">Befriended</span>':'<span class="tag" style="background:#a0886a">Seen</span>'}</div>
     <p>${got?P.lore+tr:'Befriend one to learn its story.'}</p>
