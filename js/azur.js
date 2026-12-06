@@ -235,7 +235,7 @@ talk(azGuard1,sayLine('Police','The people here were robbed. It\'s obvious the N
 talk(azGuard2,sayLine('Police','We\'re guarding the front. They must have got in some other way…'));
 talk(azCoolM,sayLine('Keeper','You\'re a keeper too? Collecting, battling… it\'s a tough life.'));
 talk(azNerd1,sayLine('Man','That bush in front of the shop is in the way. There might be a way around.'));
-talk(azNerd2,sayLine('Man','You\'re filling in a Codex? That sounds amusing.'));
+talk(azNerd2,sayLine('Man','You\'re filling in a Grimoire? That sounds amusing.'));
 talk(azCoolF2,sayLine('Girl','I want a bright red Bicycle! I\'ll keep it at home so it won\'t get dirty!'));
 talk(azCaveGuard,sayLine('Man','This is Azurmere Cave! Horribly strong familiars live in there! Only the champion of the Keeper Summit is allowed in!'));
 // the girl and her Shellslumber that won't listen
@@ -289,7 +289,7 @@ async function azRivalEvent(){HV.x=HV.z=0;const top=tp('azur',20,2);setHidden(co
   await say('Corwin','Here, let me see what you\'ve got, Ika!');
   const r=await battle({trainer:{name:'Corwin',npc:corwin,party:[mkMon('wrenwarden',18),mkMon('oraclet',15),mkMon('tessling',15),mkMon(S.rival,17)],base:35,win:'Hey! Take it easy! You won already!',lose:'Heh! You\'re no match for my genius!'}});
   S.azrival=true;
-  if(r==='win'){await say('Corwin','Hey, guess what? I went to Tobin\'s and got him to show me his rare familiars! That added a lot of pages to my Codex!');
+  if(r==='win'){await say('Corwin','Hey, guess what? I went to Tobin\'s and got him to show me his rare familiars! That added a lot of pages to my Grimoire!');
     await say('Corwin','Tobin is world famous as a familiar collector. He invented the Sanctum vault you use to store familiars! Go and thank him!');
     await say('Corwin','Well, I better get rolling! Smell ya later!');await walkTo(corwin,hero.position.x+1.4,hero.position.z,4);const s=tp('azur',21,30);await walkTo(corwin,s.x,s.z,5);setHidden(corwin,true);moveNPC(corwin,'lab',LB.cx+2.4,LB.cz-0.4,-0.6);setHidden(corwin,true);saveGame()}
   else{setHidden(corwin,true);moveNPC(corwin,'lab',LB.cx+2.4,LB.cz-0.4,-0.6);setHidden(corwin,true);await blackout()}}

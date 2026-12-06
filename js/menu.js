@@ -46,7 +46,7 @@ const CRYSTAL_SLOTS=[['crag','Crag',0x7fb0e8],['tide','Tide',0x4fc3e8],['storm',
 const cnt=x=>Array.isArray(x)?x.length:Object.keys(x||{}).length;
 function keeperCardHTML(){if(!S.kid){S.kid=String(10000+Math.floor(Math.random()*89999))}const own=S.badges||[];
   return `<div class="kc"><h2>Keeper Card</h2>
-  <div class="kcrow"><div><p><b>Name</b> Ika</p><p><b>ID No.</b> ${S.kid}</p><p><b>Coins</b> ${S.money}</p><p><b>Codex</b> ${cnt(S.caught)} befriended · ${cnt(S.seen)} seen</p><p><b>Time</b> ${fmtT(S.playT)}</p></div></div>
+  <div class="kcrow"><div><p><b>Name</b> Ika</p><p><b>ID No.</b> ${S.kid}</p><p><b>Coins</b> ${S.money}</p><p><b>Grimoire</b> ${cnt(S.caught)} befriended · ${cnt(S.seen)} seen</p><p><b>Time</b> ${fmtT(S.playT)}</p></div></div>
   <h3>Guild Crystals</h3><div class="crys">${CRYSTAL_SLOTS.map(([id,n,c])=>{const h='#'+c.toString(16).padStart(6,'0'),got=own.includes(id);
     return `<div class="cs${got?' got':''}"><i style="${got?`background:${h};box-shadow:0 0 12px ${h}`:''}"></i><span>${got?n:'?'}</span></div>`}).join('')}</div></div>`}
 // ---------- options ----------
@@ -87,13 +87,13 @@ function openBackup(){showCard(`<h2>Backup</h2><p class="meta">Your progress is 
   <button class="mi big" id="bkImp">Load save file<small>Restore progress from a backup</small></button>`);
   byId('bkExp').onclick=exportSave;byId('bkImp').onclick=pickSaveFile;menuNav()}
 // title screen: add "Load save file"
-{const _th=titleHTML;titleHTML=function(){return _th().replace('<button class="tb" data-a="style">','<button class="tb" data-a="load">Load save file<small>Restore a backup</small></button><button class="tb" data-a="style">')+'<div style="position:absolute;right:10px;bottom:8px;font:11px sans-serif;color:#fff;opacity:.55">v0.14 · 6 Dec</div>'};
+{const _th=titleHTML;titleHTML=function(){return _th().replace('<button class="tb" data-a="style">','<button class="tb" data-a="load">Load save file<small>Restore a backup</small></button><button class="tb" data-a="style">')+'<div style="position:absolute;right:10px;bottom:8px;font:11px sans-serif;color:#fff;opacity:.55">v0.15 · 6 Dec</div>'};
  const _ta=titleAct;titleAct=function(a){if(a==='load'){pickSaveFile();return}if(a==='doLoad'){doLoad();return}return _ta(a)};
  if(titleOpen){titleEl.innerHTML=titleHTML();bindTitle()}}
 // ---------- Start menu ----------
 const menuBtn=document.createElement('button');menuBtn.id='menuBtn';menuBtn.textContent='Menu';byId('topbtns').prepend(menuBtn);
 byId('newGame').textContent='Title screen';
-function menuHTML(){const it=[S.codex&&['codex','Codex','Familiars seen and befriended'],S.hasFam&&['team','Team','Your familiars'],['bag','Bag',`${bagSlots()}/${BAG_MAX} items`],['card','Keeper Card','Ika · '+(S.badges||[]).length+' crystals'],
+function menuHTML(){const it=[S.codex&&['codex','Grimoire','Familiars, elements, spells, crystals'],S.hasFam&&['team','Team','Your familiars'],['bag','Bag',`${bagSlots()}/${BAG_MAX} items`],['card','Keeper Card','Ika · '+(S.badges||[]).length+' crystals'],
   S.map&&['map','Map','The valley'],['save','Save',placeName()],['backup','Backup','Export or load a save file'],['opts','Options','Text, battles, sound, art style'],['title','Title screen','']].filter(Boolean);
   return `<h2>Menu</h2><div class="mlist">${it.map(([a,n,d])=>`<button class="mi big" data-a="${a}">${n}<small>${d}</small></button>`).join('')}</div>`}
 function openMenu(){if(storyFrozen()||titleOpen)return;sfx('tick');showCard(menuHTML());cardBody.querySelectorAll('.mlist .mi').forEach(b=>b.onclick=()=>menuAct(b.dataset.a));menuNav()}

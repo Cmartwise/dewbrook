@@ -936,7 +936,7 @@ addInter('h1',P(H1.cx-0.6,H1.cz-H1.d/2),'Check',sayLine('','Twenty past eight. P
 talk(R1.maren,async()=>{
   if(!S.hasFam)await say('Maren','Hi Ika! Corwin ran off to the Sanctum this morning. Grandad promised him something and he won\'t stop talking about it.');
   else if(!S.codex)await say('Maren','Corwin is out with his new familiar. Grandad\'s got you running errands too, hasn\'t he?');
-  else if(!S.map){await say('Maren','Grandad gave you a Codex? Then you\'ll be travelling far. Here, take this map, you\'ll need it!');S.map=true;refreshButtons();
+  else if(!S.map){await say('Maren','Grandad gave you a Grimoire? Then you\'ll be travelling far. Here, take this map, you\'ll need it!');S.map=true;refreshButtons();
     await say('','Ika received a Map of the Valley!');await say('Maren',isDeskS?'Press M or tap the Map button to look at it.':'Tap the Map button to look at it.')}
   else await say('Maren','Corwin is a terrible loser. Be nice to him, okay?')});
 addInter('r1',P(R1.cx-3.8,R1.cz-R1.d/2+0.3),'Read',sayLine('','A Bestiary of Old Tales. Kitsune, kelpies, domovoi, will-o\'-the-wisps… so many stories.'),1.3);
@@ -946,7 +946,7 @@ addInter('r1',P(R1.cx+3.0,R1.cz-R1.d/2),'Check',sayLine('','A map of the valley:
 talk(LB.hollin,async()=>{if(S.parcel&&!S.delivered){await deliverParcel();return}if(!S.hasFam)await say('Master Hollin','Go on, Ika. Choose one of the three orbs on the table!');
   else if(!S.battled)await say('Master Hollin',`A fine choice. ${SP[S.party[0].sp].name} already seems to trust you.`);
   else if(!S.delivered)await say('Master Hollin',S.parcel?'Is that a parcel for me?':'Off you go, Ika. The Mistwood Path leads north to Juniper Vale.');
-  else await say('Master Hollin',`Fill that Codex with every familiar you can find, Ika! So far you have seen ${S.seen.length} and befriended ${S.caught.length}.`)},1.9);
+  else await say('Master Hollin',`Fill that Grimoire with every familiar you can find, Ika! So far you have seen ${S.seen.length} and befriended ${S.caught.length}.`)},1.9);
 talk(corwin,async()=>{if(!S.met)await say('Corwin',"Yo, Ika! Grandad's out. He promised me a familiar today!");
   else if(!S.hasFam)await say('Corwin','Hurry up and pick, Ika! I want mine!');
   else await say('Corwin',`My ${SP[S.rival].name} is way better than yours. Just watch!`)});
@@ -993,9 +993,9 @@ async function deliverParcel(){faceHero(LB.hollin);
   await say('Master Hollin','My custom orb from the Juniper Vale shop! I ordered it ages ago. Thank you, Ika!');
   setHidden(corwin,false);moveNPC(corwin,'lab',LB.mat.x,LB.mat.z,Math.PI);await walkTo(corwin,LB.cx+1.4,hero.position.z+0.2,4);faceHero(corwin);
   await say('Corwin','Grandad! You called? What did you want?');
-  await say('Master Hollin','Oh, right! I have a job for you both. On the desk there are my newest inventions: the Familiar Codex!');
+  await say('Master Hollin','Oh, right! I have a job for you both. On the desk there are my newest work: the Familiar Grimoire! A book that writes itself as you meet familiars.');
   await say('Master Hollin','It records every familiar you see, and everything about the ones you befriend. Take one each.');
-  S.codex=true;S.delivered=true;codexBooks.forEach(b=>b.visible=false);refreshButtons();await say('','Ika received the Familiar Codex!');
+  S.codex=true;S.delivered=true;codexBooks.forEach(b=>b.visible=false);refreshButtons();await say('','Ika received the Familiar Grimoire!');
   await say('Master Hollin','To make a complete record of every familiar in the land… that was my dream. But I\'m too old now. So I\'m asking the two of you.');
   await say('Corwin','Leave it to me, Grandad! I\'ll fill the whole thing before Ika gets past page one. And don\'t bother asking Maren for her map — I\'ll borrow mine!');
   await walkTo(corwin,LB.mat.x,LB.mat.z,4);setHidden(corwin,true);
@@ -1028,14 +1028,14 @@ function setOldMan(up){const a=tp('viridian',17,5),b=tp('viridian',18,9);if(up){
   else{oldMan.hold=true;oldMan.p.rotation.set(0,0,Math.PI/2);oldMan.p.position.set(b.x,0.42,b.z);oldMan.c.room='none';roadBlock.room='out'}}
 async function oldManTalk(){if(!S.oldManUp){
   if(!S.codex){await say('Old man','Zzz… Mmph. This is MY road… nobody passes… until I\'ve had my morning tea… zzz…');return}
-  await say('Old man','Hm? Ahh, I\'ve had my tea now, I feel much better! You there, is that a Familiar Codex?');S.oldManUp=true;await fadeTo(1);setOldMan(true);await wait(200);await fadeTo(0);faceHero(oldMan)}
+  await say('Old man','Hm? Ahh, I\'ve had my tea now, I feel much better! You there, is that a Familiar Grimoire?');S.oldManUp=true;await fadeTo(1);setOldMan(true);await wait(200);await fadeTo(0);faceHero(oldMan)}
   await say('Old man','Let me tell you how to befriend a wild familiar. First, wear it down in battle, but don\'t knock it out!');
   await say('Old man','Then throw an empty Spirit Orb. A sleeping familiar is easiest to befriend; poisoned, burned or paralysed ones are easier too.');
   await say('Old man','And when it\'s in your orb, it will circle you like an old friend. Ha! Off you go.')}
 // ---------- interactions in Juniper Vale ----------
 addInter('out',SIGN_VALE.position,'Read',sayLine('','JUNIPER VALE — Evergreen, ever kind.'),1.7);
 addInter('out',SIGN_GUILD.position,'Read',sayLine('','JUNIPER VALE KEEPER GUILD — Leader: away on a journey.'),1.7);
-addInter('out',SIGN_TIPS1.position,'Read',sayLine('','KEEPER TIPS — The Codex fills in every familiar you meet. Befriend one to learn all about it!'),1.6);
+addInter('out',SIGN_TIPS1.position,'Read',sayLine('','KEEPER TIPS — The Grimoire fills in every familiar you meet. Befriend one to learn all about it!'),1.6);
 addInter('out',SIGN_TIPS2.position,'Read',sayLine('','KEEPER TIPS — Spirit Orbs work best on weakened or sleeping familiars.'),1.6);
 addInter('out',P(GD.x,GD.z),'Check',sayLine('','The Guild\'s doors are locked tight…'),1.2);
 talk(valeKid2,sayLine('Boy','Familiars from far-off lands come from old stories nobody here has heard. I want to meet them all!'));
