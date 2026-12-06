@@ -59,7 +59,7 @@ const TEX_STONE=canvasTex(512,(x,n)=>{x.fillStyle='#5d6672';x.fillRect(0,0,n,n);
     wrapDraw(x,n,()=>{x.fillStyle=`rgb(${g-6},${g},${b})`;x.beginPath();x.roundRect?x.roundRect(X+2,Y+2,w-4,h-4,8):x.rect(X+2,Y+2,w-4,h-4);x.fill();x.fillStyle='rgba(255,255,255,.12)';x.fillRect(X+5,Y+4,w-12,3)});px+=w}}});
 const TEX_NOISE=canvasTex(256,(x,n)=>{const d=x.createImageData(n,n);let s=5;for(let i=0;i<n*n;i++){s=(s*16807)%2147483647;const v=s%256;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}x.putImageData(d,0,0);x.filter='blur(6px)';x.drawImage(x.canvas,0,0)});
 // splat map over the whole valley: R = dirt/sand, G = forest floor / tall grass, B = cobbles
-const SPL={x0:-100,z0:-300,w:290,h:360,ppu:4};
+const SPL={x0:-100,z0:-410,w:500,h:470,ppu:3};
 const TEX_SPLAT=(()=>{const W=SPL.w*SPL.ppu,H=SPL.h*SPL.ppu,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);
   const P=(wx,wz)=>[(wx-SPL.x0)*SPL.ppu,(wz-SPL.z0)*SPL.ppu],ts=T*SPL.ppu;let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;
   MAPS.forEach(m=>{const stony=m.id==='crag';for(let ty=0;ty<m.h;ty++)for(let tx=0;tx<m.w;tx++){const ch=m.rows[ty][tx];let col=null;
@@ -80,9 +80,10 @@ groundStd.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uSplat:{value:TEX_SPLA
     float dm=smoothstep(0.25,0.62,sp.r+(nz2-0.5)*0.35),sm=smoothstep(0.3,0.6,sp.b+(nz2-0.5)*0.3);
     vec3 col=mix(g,d,dm);col=mix(col,s,sm);col=mix(col,col*0.86,smoothstep(0.55,0.95,sp.r)*(1.-sm)*0.4);
     vec4 diffuseColor=vec4(col,1.);`)};
-let groundMesh=null;const pathMeshes=[];
+let groundMesh=null,groundMesh2=null;const pathMeshes=[];
 scene.traverse(o=>{if(!o.isMesh||!o.geometry||!o.geometry.parameters)return;const p=o.geometry.parameters;
   if(o.geometry.type==='PlaneGeometry'&&p.width===520&&p.height===420)groundMesh=o;
+  else if(o.userData.ground2)groundMesh2=o;
   else if(o.geometry.type==='PlaneGeometry'&&Math.abs(o.position.y-0.025)<0.001&&o.material&&o.material.color&&o.material.color.getHex()===0xd9b878)pathMeshes.push(o)});
 // ---------- irregular rocks (all styles) ----------
 function roughen(geo,amt){const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const h=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;const k=1+((h-Math.floor(h))-0.5)*amt;p.setXYZ(i,x*k,y*k*0.92,z*k)}p.needsUpdate=true;geo.computeVertexNormals()}
@@ -181,7 +182,7 @@ CHUNKS.forEach(c=>{if(IG.crown&&c.im.geometry===IG.crown.geo&&(c.im.material===I
 function swapFoliage(on){CHUNKS.forEach(c=>{if(!c.foliage)return;c.im.geometry=on?LUMPY:IG.crown.geo;if(c.om)c.om.geometry=c.im.geometry})}
 // ---------- switching ----------
 function setLush(on){if(on===lushOn)return;lushOn=on;if(on&&!propsBuilt){buildProps();propsBuilt=true}
-  convertScene(on);setLights(on);swapFoliage(on);if(groundMesh){if(on){groundMesh.userData.toonMat=groundMesh.userData.toonMat||groundMesh.material;groundMesh.material=groundStd}else if(groundMesh.userData.toonMat)groundMesh.material=groundMesh.userData.toonMat}
+  convertScene(on);setLights(on);swapFoliage(on);[groundMesh,groundMesh2].forEach(gm2=>{if(!gm2)return;if(on){gm2.userData.toonMat=gm2.userData.toonMat||gm2.material;gm2.material=groundStd}else if(gm2.userData.toonMat)gm2.material=gm2.userData.toonMat})
   pathMeshes.forEach(p=>p.visible=!on);CHUNKS.forEach(c=>{if(c.om&&on&&!animeOn)c.om.visible=false});updateChunks();propT=0}
 {const _ss=setStyle;setStyle=function(i){_ss(i);setLush(isLush())}}
 {let convT=0,_cn=0,lastQ=OPT.gfx;const _o=onTick;onTick=function(dt,t){_o(dt,t);if(OPT.gfx!==lastQ){lastQ=OPT.gfx;applyQuality()}

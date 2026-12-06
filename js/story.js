@@ -25,7 +25,7 @@ const fadeTo=async(v,col)=>{if(col)fadeEl.style.background=col;fadeEl.style.opac
 // Element names mirror Gen 1 types: Normal, Fire, Water, Grass, Venom=Poison, Sky=Flying, Storm=Electric, Spirit=Ghost, Mind=Psychic
 const EL={normal:['Normal','#9a8f80'],fire:['Fire','#e8553e'],water:['Water','#3f9fd6'],grass:['Grass','#5aa845'],venom:['Venom','#9b59b6'],
   sky:['Sky','#7fa8e0'],storm:['Storm','#d9a520'],spirit:['Spirit','#6a55a8'],mind:['Mind','#e0609a']};
-const SPECIAL_EL=new Set(['fire','water','grass','storm','mind']);           // Gen 1: these elements use Special
+const SPECIAL_EL=new Set(['fire','water','grass','storm','mind','frost']);           // Gen 1: these elements use Special
 const CHART={normal:{spirit:0},fire:{fire:.5,water:.5,grass:2},water:{fire:2,water:.5,grass:.5},
   grass:{fire:.5,water:2,grass:.5,venom:.5,sky:.5},storm:{water:2,storm:.5,grass:.5,sky:2},venom:{grass:2,venom:.5,spirit:.5},
   sky:{grass:2,storm:.5},spirit:{normal:0,spirit:2,mind:0},mind:{venom:2,mind:.5}};
@@ -638,12 +638,12 @@ async function faintFx(m){typeof sfx==='function'&&sfx('faint');const y=m.positi
 // ---------- battle logic (first-generation rules) ----------
 const stageMul=s=>s>=0?(2+s)/2:2/(2-s);
 const STNAME={atk:'Attack',def:'Defence',spc:'Special',spd:'Speed',acc:'accuracy',eva:'evasiveness'};
-const STTAG={brn:['BRN','#e8553e'],psn:['PSN','#9b59b6'],slp:['SLP','#7a8a9a'],par:['PAR','#d9a520']};
+const STTAG={brn:['BRN','#e8553e'],psn:['PSN','#9b59b6'],slp:['SLP','#7a8a9a'],par:['PAR','#d9a520'],frz:['FRZ','#4ab0e0']};
 const isSpecial=el=>SPECIAL_EL.has(el);
 function effStat(m,k){let v=m[k]*stageMul(m.st[k]);if(k==='atk'&&S.badges&&S.badges.includes('crag')&&S.party.includes(m))v*=1.125;if(k==='spd'&&m.status==='par')v*=0.25;if(k==='atk'&&m.status==='brn')v*=0.5;return Math.max(1,v)}
 function calcDamage(att,def,M){const sp=isSpecial(M.el);
   const critP=Math.min(0.99,SP[att.sp].base[4]/512*(M.hiCrit?8:1)*(att.focus?4:1)),crit=M.pow&&Math.random()<critP;
-  const A=crit?att[sp?'spc':'atk']:effStat(att,sp?'spc':'atk'),D0=crit?def[sp?'spc':'def']:effStat(def,sp?'spc':'def'),D=(M.boom?Math.max(1,Math.floor(D0/2)):D0)*(sp&&def.screen&&!crit?2:1);
+  const A=crit?att[sp?'spc':'atk']:effStat(att,sp?'spc':'atk'),D0=crit?def[sp?'spc':'def']:effStat(def,sp?'spc':'def'),D=(M.boom?Math.max(1,Math.floor(D0/2)):D0)*(sp&&def.screen&&!crit?2:1)*(!sp&&def.reflect&&!crit?2:1);
   const L=crit?att.lv*2:att.lv,e=M.el==='typeless'?1:effOf(M.el,SP[def.sp].types),stab=SP[att.sp].types.includes(M.el)?1.5:1;
   if(e===0)return{dmg:0,e,crit:false};
   let d=Math.floor(Math.floor(Math.floor(2*L/5+2)*M.pow*A/D)/50)+2;d=Math.floor(d*stab*e);d=Math.max(1,Math.floor(d*((217+Math.random()*39)|0)/255));return{dmg:d,e,crit}}
@@ -658,12 +658,15 @@ async function inflict(tgt,st,primary){const T=SP[tgt.sp].types;
   if(st==='flinch'){tgt.flinch=true;return}
   if(st==='spd-'){if(tgt.st.spd>-6){tgt.st.spd--;await bsay(`${nm(tgt)}'s Speed fell!`)}return}
   if(st==='def-'){if(tgt.st.def>-6){tgt.st.def--;await bsay(`${nm(tgt)}'s Defence fell!`)}return}
-  if(tgt.status||(st==='psn'&&T.includes('venom'))||(st==='brn'&&T.includes('fire'))){if(primary)await bsay('But it failed!');return}
+  if(st==='atk-'){if(tgt.st.atk>-6){tgt.st.atk--;await bsay(`${nm(tgt)}'s Attack fell!`)}return}
+  if(st==='spc-'){if(tgt.st.spc>-6){tgt.st.spc--;await bsay(`${nm(tgt)}'s Special fell!`)}return}
+  if(tgt.status||(st==='psn'&&T.includes('venom'))||(st==='brn'&&T.includes('fire'))||(st==='frz'&&T.includes('frost'))){if(primary)await bsay('But it failed!');return}
   tgt.status=st;if(st==='slp')tgt.sleep=1+((Math.random()*7)|0);updBars(B.me,B.foe);
-  await bsay({brn:`${nm(tgt)} was burned!`,psn:`${nm(tgt)} was poisoned!`,slp:`${nm(tgt)} fell asleep!`,par:`${nm(tgt)} is paralysed! It may not be able to move!`}[st])}
+  await bsay({brn:`${nm(tgt)} was burned!`,psn:`${nm(tgt)} was poisoned!`,slp:`${nm(tgt)} fell asleep!`,par:`${nm(tgt)} is paralysed! It may not be able to move!`,frz:`${nm(tgt)} was frozen solid!`}[st])}
 // one action; returns 'end' when a wild foe is blown away
 async function act(att,def,aM,dM,mid,first){
   if(att.hp<=0)return;
+  if(att.status==='frz'){await bsay(`${nm(att)} is frozen solid!`);return}
   if(att.status==='slp'){att.sleep--;if(att.sleep<=0){att.status=null;updBars(B.me,B.foe);await bsay(`${nm(att)} woke up!`)}else await bsay(`${nm(att)} is fast asleep.`);return}
   if(att.recharge){att.recharge=false;await bsay(`${nm(att)} must recharge!`);return}
   if(att.trappedBy){await bsay(`${nm(att)} can't move!`);return}
@@ -693,13 +696,16 @@ async function act(att,def,aM,dM,mid,first){
   if(M.ohko){if(effStat(att,'spd')<effStat(def,'spd')){await bsay('But it failed!');return}if(!hits(att,def,M)){await bsay(`${nm(att)}'s attack missed!`);return}
     if(effOf(M.el,SP[def.sp].types)===0){await bsay(`It doesn't affect ${nm(def)}…`);return}await lunge(aM,dM);def.hp=0;hitFx(dM);updBars(B.me,B.foe);await wait(400);await bsay("It's a one-hit KO!");return}
   if(M.focus){if(att.focus){await bsay('But it failed!');return}att.focus=true;await statFx(aM,true);await bsay(`${nm(att)} is getting pumped!`);return}
+  if(M.teleport){await statFx(aM,true);if(!B.wild){await bsay('But it failed!');return}await bsay(`${nm(att)} teleported away!`);return 'end'}
   if(M.roar){if(!B.wild){await bsay('But it failed!');return}if(!hits(att,def,M)){await bsay(`${nm(att)}'s attack missed!`);return}await lunge(aM,dM);await bsay(`${nm(def)} was blown away!`);return 'end'}
   if(M.drain==='dream'&&def.status!=='slp'){await bsay(`${nm(def)} isn't sleeping! Nothing happened.`);return}
   if(!M.pow&&!M.fixed){ // status move
+    if(M.recover){if(att.hp>=att.mhp){await bsay('But it failed!');return}att.hp=Math.min(att.mhp,att.hp+Math.floor(att.mhp/2));await statFx(aM,true);updBars(B.me,B.foe);await bsay(`${nm(att)} regained health!`);return}
+    if(M.reflect){if(att.reflect){await bsay('But it failed!');return}att.reflect=true;await statFx(aM,true);await bsay(`${nm(att)} gained armour against physical attacks!`);return}
     if(M.splash){await statFx(aM,true);await bsay('But nothing happened!');return}
     if(M.rest){if(att.hp>=att.mhp){await bsay('But it failed!');return}att.hp=att.mhp;att.status='slp';att.sleep=2;await statFx(aM,true);updBars(B.me,B.foe);await bsay(`${nm(att)} started sleeping!`);await bsay(`${nm(att)} regained health!`);return}
     if(M.screen){if(att.screen){await bsay('But it failed!');return}att.screen=true;await statFx(aM,true);await bsay(`${nm(att)} is protected against special attacks!`);return}
-    if(M.haze){[att,def].forEach(x=>{x.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};x.conf=0;x.seeded=false;x.focus=false;x.screen=false;x.disabled=null});if(def.status){def.status=null;delete def.sleep;updBars(B.me,B.foe)}await statFx(aM,true);await bsay('All status changes were eliminated!');return}
+    if(M.haze){[att,def].forEach(x=>{x.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};x.conf=0;x.seeded=false;x.focus=false;x.screen=false;x.reflect=false;x.disabled=null});if(def.status){def.status=null;delete def.sleep;updBars(B.me,B.foe)}await statFx(aM,true);await bsay('All status changes were eliminated!');return}
     if(M.disable){if(def.disabled||!hits(att,def,M)){await bsay('But it failed!');return}const ok=def.moves.filter(x=>x.pp>0);if(!ok.length){await bsay('But it failed!');return}const pk=ok[(Math.random()*ok.length)|0];def.disabled={id:pk.id,n:1+((Math.random()*8)|0)};await projFx(aM,dM,'mind');await bsay(`${nm(def)}'s ${MOVES[pk.id].name} was disabled!`);return}
     if(M.stat&&M.stat.who==='self'){await changeStat(att,aM,M.stat.s,M.stat.n);return}
     if(!hits(att,def,M)){await bsay(`${nm(att)}'s move missed!`);return}
@@ -718,6 +724,7 @@ async function act(att,def,aM,dM,mid,first){
     {const h0=def.hp;def.hp=Math.max(0,def.hp-r.dmg);if(def.bide)def.bide.acc+=h0-def.hp}hitN++;hitFx(dM);updBars(B.me,B.foe);await wait(380);if(M.hits&&M.chance&&def.hp>0&&Math.random()<M.chance.p)await inflict(def,M.chance.st,false)}
   if(nh>1)await bsay(`Hit ${hitN} time${hitN>1?'s':''}!`);
   if(r.crit)await bsay('A critical hit!');if(r.e>1)await bsay("It's super effective!");if(r.e<1)await bsay("It's not very effective…");
+  if(M.el==='fire'&&def.status==='frz'&&def.hp>0){def.status=null;updBars(B.me,B.foe);await bsay(`${nm(def)} thawed out!`)}
   if(def.rageOn&&def.hp>0&&def.st.atk<6){def.st.atk++;await bsay(`${nm(def)}'s rage is building!`)}
   if(M.drain==='dream'){const h=Math.max(1,Math.floor(r.dmg/2));att.hp=Math.min(att.mhp,att.hp+h);updBars(B.me,B.foe);await bsay(`${nm(def)}'s dream was eaten!`)}
   if(M.drain==='half'){const dealt=r.dmg*hitN,h=Math.max(1,Math.floor(dealt/2));att.hp=Math.min(att.mhp,att.hp+h);updBars(B.me,B.foe);await bsay(`Sucked health from ${nm(def)}!`)}
@@ -736,8 +743,8 @@ async function learnMoves(m,mM){for(const [l,id] of SP[m.sp].learn){if(l!==m.lv|
   if(c<4){const old=MOVES[m.moves[c].id].name;m.moves[c]={id,pp:mv.pp};await bsay(`1, 2 and… poof! ${SP[m.sp].name} forgot ${old} and learned ${mv.name}!`)}
   else await bsay(`${SP[m.sp].name} did not learn ${mv.name}.`)}}
 let B=null;
-const BKEYS=['disabled','screen','recharge','bide','under','st','label','seeded','conf','flinch','trapping','trappedBy','charging','rageOn','rageMove','thrashN','thrashMove','focus','last','wild'];
-const freshB=m=>{m.disabled=null;m.screen=false;m.recharge=false;m.bide=null;m.under=false;m.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};m.seeded=false;m.conf=0;m.flinch=false;m.trapping=null;m.trappedBy=false;m.charging=null;m.rageOn=false;m.focus=false;m.last=null};
+const BKEYS=['reflect','disabled','screen','recharge','bide','under','st','label','seeded','conf','flinch','trapping','trappedBy','charging','rageOn','rageMove','thrashN','thrashMove','focus','last','wild'];
+const freshB=m=>{m.reflect=false;m.disabled=null;m.screen=false;m.recharge=false;m.bide=null;m.under=false;m.st={atk:0,def:0,spc:0,spd:0,acc:0,eva:0};m.seeded=false;m.conf=0;m.flinch=false;m.trapping=null;m.trappedBy=false;m.charging=null;m.rageOn=false;m.focus=false;m.last=null};
 const cleanB=m=>{BKEYS.forEach(k=>delete m[k]);if(m.status!=='slp')delete m.sleep};
 // Gen 1 catch formula (plain orb = Poké Ball, ball factor 12)
 function tryCatch(foe){const rate=SP[foe.sp].catch||255,R1=(Math.random()*256)|0,stB=foe.status==='slp'?25:foe.status?12:0;
@@ -890,7 +897,7 @@ async function rivalEvent(){hero.position.z-=0.7;
   await walkTo(corwin,LB.mat.x,LB.mat.z,4);setHidden(corwin,true);S.battled=true;saveGame();
   await say('Master Hollin','Ika, the Mistwood Path is open to you now. It leads north to Juniper Vale. If your familiar gets tired, go home and see your mum.')}
 async function blackout(){const lost=Math.floor(S.money/2);S.money-=lost;await say('',`Ika has no familiars left who can fight! Ika dropped ${lost} coins in the panic and hurried away…`);
-  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH,hall3:typeof HH3!=='undefined'?HH3:HH}[S.lastHeal];
+  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH,hall3:typeof HH3!=='undefined'?HH3:HH,hall4:typeof HH4!=='undefined'?HH4:HH}[S.lastHeal];
   if(HL){await teleport(HL.id,HL.cx,HL.cz+1.2,Math.PI);faceHero(HL.healer);await say('Healer','Oh dear, you all look exhausted. Let me take care of them.');await healFam();await say('Healer','Your familiars are fully rested. Please be careful out there!');return}
   await teleport('h1',H1.mum.p.position.x+0.2,H1.mum.p.position.z+1.4,Math.PI);
   faceHero(H1.mum);await say('Mum','Oh, Ika! You both look exhausted. Sit down for a moment.');await healFam();await say('Mum',"There, all better! Don't push yourselves so hard.")}
@@ -1159,7 +1166,7 @@ async function teachMove(m,id){const mv=ITEMS[id].tm,M=MOVES[mv];
 async function escapeCord(){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);
   if(!m||(m.id!=='forest'&&!m.cave)){await say('',"Ika can't use that here. An Escape Cord only helps in forests and caves.");return}
   S.items.escape--;await say('',m.cave?'Ika followed the Escape Cord back up to the surface!':'Ika tied the Escape Cord to a tree and followed it back out!');
-  const d=S.lastHeal==='hall3'?pcH.door:S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
+  const d=S.lastHeal==='hall4'?azHallH.door:S.lastHeal==='hall3'?pcH.door:S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
 // generic shop and healing hall
 const SHOP_CRAG=[['orb','Spirit Orb',200],['tonic','Healing Tonic',300],['escape','Escape Cord',550],['antidote','Antidote',100],['burnsalve','Burn Salve',250],['wakebell','Wake Bell',200],['stunsalve','Stun Salve',200]];
 async function shopMenu(clerk,list){faceHero(clerk);
