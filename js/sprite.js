@@ -3,7 +3,10 @@
 //  as a camera-facing card of that art (2D-in-3D), with a blob shadow and
 //  simple life: breathing, bobbing when it moves, squash and hop on attack.
 // =====================================================================
-const SPR=typeof SPRITE_HAVE!=='undefined'?SPRITE_HAVE:{};
+const SPR_ALL=typeof SPRITE_HAVE!=='undefined'?SPRITE_HAVE:{};
+// a sprite is only used once its art has loaded and is usable by WebGL (opened as a local file, browsers can block it)
+const SPR={};
+Object.keys(SPR_ALL).forEach(sp=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);x.getImageData(0,0,1,1);SPR[sp]=SPR_ALL[sp]}catch(e){}};im.src='art/'+sp+'_cut.webp'});
 const SPR_SIZE={};            // optional per-familiar card height (world units)
 const SPR_TEX={};
 function sprTex(sp){if(!SPR_TEX[sp]){const t=new THREE.TextureLoader().load('art/'+sp+'_cut.webp');t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());SPR_TEX[sp]=t}return SPR_TEX[sp]}
