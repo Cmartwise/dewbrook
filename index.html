@@ -92,7 +92,7 @@ table.mv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}table.m
 <div id="dlg"><span id="dlgName"></span><p id="dlgText"></p><div id="dlgOpts"></div><span id="dlgMore">▼</span></div>
 <div id="title"></div><div id="fade"></div><div id="toast"></div>
 <div id="err">The 3D engine didn't load. Try reopening the page.</div>
-<script>addEventListener('error',e=>{const d=document.getElementById('err');d.textContent='Error: '+e.message;d.style.display='grid'})</script>
+<script>window._errs=[];addEventListener('error',e=>{const f=(e.filename||'').split('/').pop();window._errs.push(e.message+(f?' ('+f+':'+e.lineno+')':''));const d=document.getElementById('err');d.textContent='Error: '+window._errs.slice(0,3).join(' | ');d.style.display='grid'})</script>
 <script src="js/three.min.js"></script>
 <script src="js/styles.js"></script>
 <script src="js/base.js"></script>
