@@ -116,3 +116,15 @@ codexHTML=function(){setTimeout(fillPortraits,0);return grimoireHTML()};
 cardBody.addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(!t||!cardBody.querySelector('.grim'))return;const [a,v]=t.dataset.g.split(':');typeof sfx==='function'&&sfx('tick');
   if(a==='tab'){GRIM.tab=v;GRIM.sp=null}else if(a==='f'){GRIM.filter=v}else if(a==='sp'){GRIM.tab='fam';GRIM.sp=v}else if(a==='back'){GRIM.sp=null}grimRender()});
 byId('codexBtn').textContent='Grimoire';
+// lines rebased on real creatures (see "Dewbrook Familiar Origins")
+Object.entries({
+  glimmervolt:"Like the Japanese dwarf flying squirrel, it glides between trees on folds of skin. Its tail crackles before a thunderstorm, and Japanese tales say the lightning beast Raijū is its ancestor.",
+  sparkvolt:"It glides on wide skin-wings from treetop to treetop. Its tail ends in a lightning bolt, and when it is angry the fur on its cheeks crackles and glows.",
+  hushpuff:"A hazel dormouse that sleeps for half the year and sings in its sleep. Anyone who hears it drifts off too; in old Europe, a dormouse curled in a teapot was a sign of a peaceful home.",
+  hushmother:"A plump dormouse mother whose lullabies send whole woods to sleep. It is said to hum the songs that grandmothers once sang by the hearth.",
+  brawnling:"A calf of the aurochs, the great wild ox of Europe's ancient forests. It stands on two legs to wrestle, and trains every day by lifting boulders.",
+  brawnox:"A towering aurochs-keeper with horns as long as a man's arm. Its belt holds back its enormous strength, and builders are always happy to have one around.",
+  slumberkin:"A pygmy hippopotamus that dangles its tail in the river to fish and dozes off while it waits. It takes it a whole minute to notice when something bites.",
+  shellslumber:"A hermit crab looking for a new home chose its tail and never let go. Neither of them seems to mind.",
+  sagebrine:"When the shell moved to its head, it grew wise. Like Oannes, the fish-cloaked sage of Mesopotamia who taught people to write, it shares what it knows with fishing villages."
+}).forEach(([k,v])=>{if(SP[k])SP[k].lore=v});
