@@ -128,3 +128,16 @@ Object.entries({
   shellslumber:"A hermit crab looking for a new home chose its tail and never let go. Neither of them seems to mind.",
   sagebrine:"When the shell moved to its head, it grew wise. Like Oannes, the fish-cloaked sage of Mesopotamia who taught people to write, it shares what it knows with fishing villages."
 }).forEach(([k,v])=>{if(SP[k])SP[k].lore=v});
+// ---------- battle: a small Grimoire badge beside the foe's name ----------
+(()=>{const st=document.createElement('style');st.textContent=`
+.gbadge{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px;border-radius:9px;font:700 11px Fredoka,sans-serif;vertical-align:middle;line-height:16px}
+.gbadge.new{background:linear-gradient(90deg,#f6c445,#ffe08a);color:#5a3a00;animation:gpulse 1.2s ease-in-out infinite}
+.gbadge.own{background:#2f8f57;color:#fff}.gbadge.had{background:#c07a2a;color:#fff}.gbadge.seen{background:#9a8a70;color:#fff}
+@keyframes gpulse{50%{transform:scale(1.08);box-shadow:0 0 8px #ffd34d}}
+#foeLv{white-space:nowrap}.gbadge{white-space:nowrap}`;document.head.appendChild(st)})();
+function ownCount(sp){return S.party.filter(m=>m.sp===sp).length+(S.box||[]).filter(m=>m.sp===sp).length}
+function grimBadge(f){if(f.wasSeen===false)return '<span class="gbadge new" title="New Grimoire entry">✦ New</span>';
+  const n=ownCount(f.sp);if(n)return `<span class="gbadge own" title="You have ${n}">◉${n>1?' ×'+n:''}</span>`;
+  if(S.caught.includes(f.sp))return '<span class="gbadge had" title="Befriended before, none with you now">◎</span>';
+  return '<span class="gbadge seen" title="Seen, never befriended">○</span>'}
+{const _ub=updBars;updBars=function(me,foe){_ub(me,foe);if(foe&&foe.sp)foeName.insertAdjacentHTML('beforeend',grimBadge(foe))}}

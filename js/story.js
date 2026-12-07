@@ -779,7 +779,7 @@ async function battleInner(opts){const rival=opts.rival;let tr=opts.trainer||nul
   if(rival&&!tr)tr={name:'Corwin',npc:corwin,party:[opts.foe],base:35,isRival:true,win:"What?! But I picked the strong one! …Fine. I'll get stronger, you'll see.",lose:'Ha! Yes! Am I amazing or what?'};
   const foes=tr?tr.party:[opts.foe];let fi=0,foe=foes[0];
   inBattle=true;cut++;const party=S.party;
-  const prep=f=>{freshB(f);f.label=tr?`${tr.name}'s ${SP[f.sp].name}`:`The wild ${SP[f.sp].name}`;f.wild=!tr;if(!S.seen.includes(f.sp))S.seen.push(f.sp)};prep(foe);
+  const prep=f=>{freshB(f);f.label=tr?`${tr.name}'s ${SP[f.sp].name}`:`The wild ${SP[f.sp].name}`;f.wild=!tr;f.wasSeen=S.seen.includes(f.sp);if(!S.seen.includes(f.sp))S.seen.push(f.sp)};prep(foe);
   B={foe,foes,wild:!tr,me:null,myM:null};
   const back={where,x:hero.position.x,z:hero.position.z,ry:hero.rotation.y};
   if(typeof battleWipe==='function')await battleWipe(!!tr);else await fadeTo(1,'#fff');
