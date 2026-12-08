@@ -12,13 +12,13 @@ Object.assign(ITEMS,{lindenkey:{name:'Linden Key',use:false,key:true,desc:'A key
 
 // ---------- wild familiars per world ----------
 const WORLD_WILD={azure:{},gilded:{}};
-{const AZ_SWAP={nagling:'pangolet',nagaraja:'tarasque',mandrakin:'vinesprite',mandragore:'vinebell',hornhare:'thornhare',thornhare:'hornhare'};
+{const AZ_SWAP={nagling:'pangolet',nagaraja:'tarasque',mandrakin:'vinesprite',mandragore:'vinebell',hornhare:'thornhare',thornhare:'hornhare',rageling:'coinkit',furyape:'manekin'};
   for(const k in WILD){const t=WILD[k];WORLD_WILD.azure[k]={rate:t.rate,slots:t.slots.map(([lv,sp])=>[lv,AZ_SWAP[sp]||sp])}}
   // Blue's forest: more Stingrub than Silkling
   const FS={silkling:'stingrub',silkshell:'waxwrap',stingrub:'silkling',waxwrap:'silkshell'};
   WORLD_WILD.azure.forest={rate:8,slots:WILD.forest.slots.map(([lv,sp])=>[lv,FS[sp]||sp])};
   // Gilded (Yellow): different tables, Glimmervolt more common, both versions' exclusives
-  const G=WORLD_WILD.gilded;for(const k in WILD)G[k]=WILD[k];
+  const G=WORLD_WILD.gilded;for(const k in WILD)G[k]=WILD[k];if(typeof VERM_GILDED!=='undefined')Object.assign(G,VERM_GILDED);
   G.route2={rate:25,slots:[[3,'tessling'],[3,'wrenkin'],[4,'wrenkin'],[4,'tessling'],[5,'wrenkin'],[3,'silkling'],[2,'tessling'],[5,'tessling'],[4,'hornhare'],[4,'thornhare']]};
   G.forest={rate:8,slots:[[4,'silkling'],[5,'silkshell'],[3,'silkling'],[5,'stingrub'],[4,'waxwrap'],[6,'silkshell'],[3,'glimmervolt'],[4,'glimmervolt'],[5,'glimmervolt'],[6,'glimmervolt']]};
   G.route3={rate:20,slots:[[6,'shrikit'],[5,'hushpuff'],[7,'shrikit'],[6,'rageling'],[7,'rageling'],[8,'shrikit'],[6,'hornhare'],[6,'thornhare'],[8,'hushpuff'],[9,'rageling']]};
@@ -52,7 +52,7 @@ function washLook(){const W=WORLD_WASH[S.world];if(!W){worldWash.style.opacity=0
   try{_rf()}finally{saved.forEach(([o,c,g,i])=>{o.color.setHex(c);if(o.groundColor)o.groundColor.setHex(g);o.intensity=i});if(bg!==null)scene.background.setHex(bg);if(fg!==null)scene.fog.color.setHex(fg)}}}
 
 // ---------- the trees ----------
-const LINDEN_SPOTS=[['pallet',5,10],['viridian',33,12],['crag',28,25],['azur',7,26]];
+const LINDEN_SPOTS=[['pallet',5,10],['viridian',33,12],['crag',28,25],['azur',7,26],['verm',29,8]];
 const LINDENS=[];
 function lindenTree(x,z){const g=new THREE.Group();g.position.set(x,0,z);
   const bark=mat(0x6b4a2e),bark2=mat(0x58391f);

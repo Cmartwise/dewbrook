@@ -897,7 +897,7 @@ async function rivalEvent(){hero.position.z-=0.7;
   await walkTo(corwin,LB.mat.x,LB.mat.z,4);setHidden(corwin,true);S.battled=true;saveGame();
   await say('Master Hollin','Ika, the Mistwood Path is open to you now. It leads north to Juniper Vale. If your familiar gets tired, go home and see your mum.')}
 async function blackout(){const lost=Math.floor(S.money/2);S.money-=lost;await say('',`Ika has no familiars left who can fight! Ika dropped ${lost} coins in the panic and hurried away…`);
-  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH,hall3:typeof HH3!=='undefined'?HH3:HH,hall4:typeof HH4!=='undefined'?HH4:HH}[S.lastHeal];
+  const HL={hall:HH,hall2:typeof HH2!=='undefined'?HH2:HH,hall3:typeof HH3!=='undefined'?HH3:HH,hall4:typeof HH4!=='undefined'?HH4:HH,hall5:typeof HH5!=='undefined'?HH5:HH}[S.lastHeal];
   if(HL){await teleport(HL.id,HL.cx,HL.cz+1.2,Math.PI);faceHero(HL.healer);await say('Healer','Oh dear, you all look exhausted. Let me take care of them.');await healFam();await say('Healer','Your familiars are fully rested. Please be careful out there!');return}
   await teleport('h1',H1.mum.p.position.x+0.2,H1.mum.p.position.z+1.4,Math.PI);
   faceHero(H1.mum);await say('Mum','Oh, Ika! You both look exhausted. Sit down for a moment.');await healFam();await say('Mum',"There, all better! Don't push yourselves so hard.")}
@@ -1166,7 +1166,7 @@ async function teachMove(m,id){const mv=ITEMS[id].tm,M=MOVES[mv];
 async function escapeCord(){const m=where==='out'&&mapAt(hero.position.x,hero.position.z);
   if(!m||(m.id!=='forest'&&!m.cave)){await say('',"Ika can't use that here. An Escape Cord only helps in forests and caves.");return}
   S.items.escape--;await say('',m.cave?'Ika followed the Escape Cord back up to the surface!':'Ika tied the Escape Cord to a tree and followed it back out!');
-  const d=S.lastHeal==='hall4'?azHallH.door:S.lastHeal==='hall3'?pcH.door:S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
+  const d=S.lastHeal==='hall5'?vmHallH.door:S.lastHeal==='hall4'?azHallH.door:S.lastHeal==='hall3'?pcH.door:S.lastHeal==='hall2'?challH.door:S.lastHeal==='hall'?hallH.door:myHouse.door;await teleport('out',d.ax,d.az,0)}
 // generic shop and healing hall
 const SHOP_CRAG=[['orb','Spirit Orb',200],['tonic','Healing Tonic',300],['escape','Escape Cord',550],['antidote','Antidote',100],['burnsalve','Burn Salve',250],['wakebell','Wake Bell',200],['stunsalve','Stun Salve',200]];
 async function shopMenu(clerk,list){faceHero(clerk);

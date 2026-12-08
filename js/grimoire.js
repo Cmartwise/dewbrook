@@ -68,8 +68,8 @@ const EL_LORE={normal:['Everyday magic of hearth and field. Common, sturdy and f
   stone:['Rock, crystal and mountain. Crushes fire, frost, sky and swarms.'],frost:['Ice and winter winds. Freezes grass, earth, sky and dragons of old.']};
 const RITES=[['cut','Rite of the Blade','Cuts down small trees that block the way.'],['fly','Rite of Wings','Calls a familiar to carry you to a town you have visited.'],['surf','Rite of Tides','Lets a familiar carry you across water.'],
   ['strength','Rite of Might','Lets a familiar push heavy boulders.'],['flash','Rite of Light','Lights up the darkest caves.']];
-const CRYSTAL_SLOTS8=['crag','tide','c3','c4','c5','c6','c7','c8'];
-const CRY_INFO={crag:['Bluestone Crag','Bram','Familiars hit a little harder. Its light can brighten dark places.'],tide:['Azurmere','Nerissa','Said to calm wilful familiars. One day its power will let you cut down small trees.']};
+const CRYSTAL_SLOTS8=['crag','tide','storm','c4','c5','c6','c7','c8'];
+const CRY_INFO={storm:['Emberquay','Volta','Familiars move faster. One day it will let them carry you through the air to towns you know.'],crag:['Bluestone Crag','Bram','Familiars hit a little harder. Its light can brighten dark places.'],tide:['Azurmere','Nerissa','Said to calm wilful familiars. One day its power will let you cut down small trees.']};
 function elChip(el){const E=EL[el]||[el,'#888'];return `<span class="tag" style="background:${E[1]}">${E[0]}</span>`}
 function chainOf(sp){const pre={};for(const k in SP){const e=SP[k].evo,s=SP[k].stone;if(e)pre[e.to]=[k,e.trade?'Linden':'Lv '+e.lv];if(s)pre[s.to]=[k,ITEMS[s.item]?ITEMS[s.item].name:s.item]}
   let r=sp;while(pre[r])r=pre[r][0];const out=[[r,null]];let c=r;for(let i=0;i<5;i++){const e=SP[c].evo,s=SP[c].stone,n=e?e.to:s?s.to:null;if(!n)break;out.push([n,e?(e.trade?'Linden':'Lv '+e.lv):(ITEMS[s.item]?ITEMS[s.item].name:s.item)]);c=n}return out}

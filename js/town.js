@@ -71,6 +71,8 @@ Object.assign(MAPDATA,{"route3": ["MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
 // Azurmere, Goldspan Bridge, Seacliff Way (Gen 1 Cerulean City, Route 24, Route 25)  N bridge planks · U cut tree
 Object.assign(MAPDATA,{"azur": ["MMMMMMMMMMMMMMWWWWWB..BPPPBWWWWWWWWWWWWW", "MMMMMMMMMMMMMMWWWWWB..BPPPBWWWWWWWWWWWWW", "MMMMMMMMMMMMMMWWWWWB..BPPPBWWWWWWWWWWWWW", "MMMMMMMMMMMMMMWWWWWB..BBLLBWWWWWWWWWWWWW", "MMMMMMWWWWWWWWWWWWWBPPBPPPBWWWWWWWWWWWWW", "MMMMMMWWWWWWWWWWWWWBPPBPPPBWWWWWWWWWWWWW", "MMMMMMWBTTTTTTTTTTTTPPTPPTTTTTTTTTTTTTTP", "MMMMMMWBPPPPPPPPPPPTPPTPPTPPPPPPPPTTTTTP", "MMMMMMWB..........PTPPTPPT........TTTTTP", "MMMMMMWB..........PTPPTPPT........TTTTTP", "MMMMMMWBYYYYYYYYYYYY......YYYYYY..YYYYYY", "LLLLKLWBYYYYYYYYYYYY......YYYYYY..YYYYYY", "......WB..............PP..PPPPPPF.PPPPBP", "......WB..............PP..PPPPPPF.PPPPBP", "WWWWWWWB..PPYYYYYYYYYYPP........F.....BP", "WWWWWWWB.LLLYYYYYYYYYYPP........F.....BB", "WWWWWWWB..PPPPPPPPYYYYPPYYYYYYYF..PP..PP", "BBBBBBBB..PPPPPPPPYYYYLLYYYYYYYY..PP..PP", "........................YYYYYYYY..PP..BB", ".......................SYYYYYYYYLLL..LBP", "BBBBBP..PPPPPPPPPPPPPP.............F..BP", "PPPPBP..PPPPPPPPPPPPPP.....S.......F..BP", "PPPPBP......YYYY........YYYYPPPPPP.F..BP", "PPPPBP......YYYY........YYYYPPPPPP.F..BP", "PPPPBP..PP..YYYY..YYYYYYYYYYYYYYYY.F..BP", "PPPPBP..PPFSYYYY..YYYYYYYYYYYYYYYY.F..BP", "PPPPBP.............................F..BP", "PPPPBP.............................F..BP", "PPPPBBTTTTTTTTTT..TUTTTTTTTTTTTTTTTT..BP", "PPPPBPPPPPPPPPPTFSTPPPPPPPPPPPPPPPPP..BP", "PPPPBP................................BP", "PPPPBP................................BP", "PPPPBPPPPPTP..PTPPPPPPPPBP..PBPPPPPPPPBP", "PPPPBBBBBBTP..PTLLLLLLLLBP..PBBBBBBBBBBP", "PPPPPPPPPPTP..PTPPPPPPPPBP..PBPPPPPPPPPP", "PPPPPPPPPPTP..PTPPPPPPPPBP..PBPPPPPPPPPP"], "route24": ["MMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMM", "MMMMMMMMMMMMMMMMMMMM", "MMMMLLLLLLLLLMLLMLLL", "MMMM.........>..<PPP", "MMMM.........>..<PPP", "MMMM.........>..<PPP", "MMMMLL.LLLLLLL..LLLL", "MMMM................", "MMMM................", "MMMMPPPPPPNNBBBBBBBB", "MMMMPPPPPPNNBPPPPPPP", "MMMMPPPPPPNNBPPPMMMM", "MMMMPPPPPPNNBPPP<MMM", "MMMMPPPPPPNNBPPP<MMM", "MMMMPPPPPPNNBPPP<MMM", "MMMMPPBWWBNNBPPP<MMM", "MMMMPPBWWBNNBPPP<MMM", "MMMMGGBWWBNNBPPP<MMM", "MMMMGGBWWBNNBPPP<MMM", "MMMMGGBWWBNNBPPP<MMM", "MMMMGGBWWBNNBPPPMMMM", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMGGBWWBNNBPPBWWWW", "MMMMWWWWWBNNBPPBWWWW", "MMMMWWWWWBNNBPPBWWWW", "MMMMWWWWWBNNBPPBWWWW", "MMMMWWWWWBNNBPPBWWWW"], "route25": ["MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM....<MMMMMMMMMMM", "MMMMMMMMMMLMLLLMLLLLLMLLLLLMLLLLLLLLLMLLLLLLYYYYLLLLLLLLMMMM", "MMMMMMMMMMPTPPPTPPPPPTPPPPPTPPPPPPPPPB......YYYY......PPWWWW", "LLLLLLLLLLPTPPPTPPPPPTPPPPUTPPPPPPPPPBFFFFFSYYYYFFFFFFBBWWWW", "PPGGGGGGPPPPPPPPPPPPPTTTPTPPPPPTPPPPPPPPPP........PPPPPBWWWW", "PPGGGGGGPPPPTPTPTPPPPTPPPTPPPPPTPPPPPPPPPP........PPPPPBWWWW", "PPPPPPPPPPTTPPPPTPTTPTPPPPPPPPPPPPPPPPPPPP........PPPPPBWWWW", "LLLLLLLLTPPPTPPPTPPPPTPPPPPPTTPPPPPPPPPPPP........PPPPPBWWWW", "..........TPTTPPTPPPPPPPPPPPTPPPPPPPPPBWWWWW....WWWWWWPBWWWW", "..........TPPPPPTPTPPPPPPPPPTPPPPPPPPPBWWWWW....WWWWWWPBWWWW", "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBWWWWW....WWWWWWPBWWWW", "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPBWWWWW....WWWWWWPBWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMPPPPPPPPPPPPPPPPPPPBWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMBBBBBBBBBBBBBBBBBBBBWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWWWWWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWWWWWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWWWWWWWW", "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMWWWWWWWWWWWWWWWWWWWWWWWW"]});
 const T=1.5;
+// Willow Walk, Saltmarsh Road, Emberquay (Gen 1 Route 5, Route 6, Vermilion City)
+Object.assign(MAPDATA,{"route5": ["TP..PTPPPPPPPPBP..PB", "TP..PTPPPPPPPPBP..PB", "TP..PTPPPPPPPPBP..PB", "TP..PTLLLLLLLLBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTPPPPPPPPBP..PB", "TP..PTLLLLLLLLBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTPPPPPPPPBP..PB", "TP..PTLLLLLLLLBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTGGGGGGGGBP..PB", "TP..PTPPPPPPPPBP..PB", "TP..PTLLLLLLLLBP..PB", "TP...F........F...PB", "TP...F........F...PB", "TP...F..YYYF..F...PB", "TP...F..YYYY..F...PB", "TP...F..YYYY..F...PB", "TP...F..YYYY..F...PB", "TP...F........F...PB", "TP...FLLLLLLLLF...PB", "TP..............YYYY", "TP..............YYYY", "TP..............YYYY", "TP..............YYYY", "TP......F..F......PB", "TP......F..F.....SPB", "TP....YYYYYYYY....PB", "TP....YYYYYYYY....PB", "PT....YYYYYYYY....TP", "PTFFFFYYYYYYYYFFFFTP", "PTPPPPPPPPPPPPPPPPTP", "PTPPPPPPPPPPPPPPPPTP"], "route6": ["PPPPPPPPPBPBPPPPPPPP", "PPPPPPPPPBPBPPPPPPPP", "BBBBBBBBYYYYYYBBBBBB", "PPPPPPPPYYYYYYPPPPPP", "PPPPPPPPYYYYYYPPPPPP", "PPPPPPPPYYYYYYPPPPPP", "PPPPPPPPYYYYYYPPPPPP", "LLL.LLLLYYYYYYLLL.LL", "PPPPPPPPPPPPPPPPPPPP", "PPPPPPPPPPPPPPPPPPPP", "PPPPPPPPPPPPPPPPYYYY", "LLLLLLL.LLLLLLLLYYYY", "................YYYY", "................YYYY", "GGGG..GGGGGGGG......", "GGGG..GGGGGGGG.....S", "GGGG..GGGGGGGGGGGGGG", "GGGG..GGGGGGGGGGGGGG", "GGGG..GGGGGGGGGGGGGG", "GGGG..GGGGGGGGGGGGGG", "GGGG..............GG", "GGGG..............GG", "GGGGGGGGGGGGGGGG..GG", "GGGGGGGGGGGGGGGG..GG", "BWWWWWWWWWWWWWGG..GG", "BWWWWWWWWWWWWWGG..GG", "BWWWWWWWWWWWWWGG..GG", "BWWWWWWWWWWWWWGG..GG", "BBBBPPPP..........GG", "PPPBPPPP..........GG", "PPPBPPPP..PPGGGGGGGG", "PPPBBBBB..PPGGGGGGGG", "WWWWWWWB..BBBBBBBBBB", "WWWWWWWB..BPPPPPPPPP", "WWWWWWWB..BPPPPPPPPP", "WWWWWWWB..BPPPPPPPPP"], "verm": ["WWWWWWYYYYYYYYYYYY..YYYY................", "WWWWWWYYYYYYYYYYYY..YYYY................", "WWWWWWYYYYYYYYYYYY..YYYY................", "WWBBBBYYYYYYYYYYYY..YYYYFFFSFFFFFF......", "WBWWWW............................F.....", "WBWWWW............................F.....", "WBWWWWWWWW........................F.....", "WBWWWWWWWW........................F.....", "WBWWWWWWWWWWWWWW..................F.....", "WBWWWWWWWWWWWWWW..................F.....", "WBWWWWWWYYYYWWYYYY....YYYY........F.....", "WBWWWWWWYYYYWWYYYY....YYYY........F.....", "WBWWWW..YYYY..YYYY....YYYY........BB....", "WBWWWW.SYYYY..YYYY....YYYYFFFFFFFFBBFSFF", "WBWWWW..................................", "WBWWWW.......................S..........", "WBWWWW..YYYYYF........YYYYBWWW..BWWWWWWW", "WBWWWW..YYYYYY........YYYYBWWW..BWWWWWWW", "WBWWWW..YYYYYYPUBWWW..YYYYBWWW..BWWWWWWW", "WBWWWWFSYYYYYYTPBWWW..YYYYBWWW..BWWWWWWW", "WBWWWW..........BWWW......BWWW..WWWWWWWW", "WBWWWW..........BWWW......BWWW..WWWWWWWW", "WBWWWW..........BWWWWWWWWWWWWW..WWWWTTTT", "WBWWWW..........BWWWWWWWWWWWWW..WWWWTTTT", "WBWWWWWWWWWWWWWWWWWWWWWWWWWWWW..WWWWTTTT", "WBWWWWWWWWWWWWWWWWWWWWWWWWWWWW..WWWWTTTT", "WBWWWWWWWWWWWWWWWW..............WWWWBWWW", "WBWWWWWWWWWWWWWWWW..............WWWWBWWW", "WBWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWBWWW", "WBWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWBWWW", "WBWWWWWWWWWWWWWWBB..BBWWWWWWWWWWWWWWBWWW", "WBBBBBBBBBBBBBBBBB..BBBBBBBBBBBBBBBBBWWW", "WWWWWWWWWWWWWWWWWWYYWWWWWWWWWWWWWWWWWWWW", "WWWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWWWWW", "WWWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWWWWW", "WWWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWWWWW"]});
 const MAPS=[{id:'pallet',name:'Dewbrook',x0:-15,z0:-19.5,w:20,h:18,rows:MAPDATA.pallet},
             {id:'route',name:'Mistwood Path',x0:-15,z0:-73.5,w:20,h:36,rows:MAPDATA.route},
             {id:'viridian',name:'Juniper Vale',x0:-30,z0:-127.5,w:40,h:36,rows:MAPDATA.viridian},
@@ -83,6 +85,9 @@ const MAPS=[{id:'pallet',name:'Dewbrook',x0:-15,z0:-19.5,w:20,h:18,rows:MAPDATA.
             {id:'azur',name:'Azurmere',x0:240,z0:-316.5,w:40,h:36,rows:MAPDATA.azur},
             {id:'route24',name:'Goldspan Bridge',x0:255,z0:-370.5,w:20,h:36,rows:MAPDATA.route24},
             {id:'route25',name:'Seacliff Way',x0:285,z0:-370.5,w:60,h:18,rows:MAPDATA.route25},
+            {id:'route5',name:'Willow Walk',x0:255,z0:-262.5,w:20,h:36,rows:MAPDATA.route5},
+            {id:'route6',name:'Saltmarsh Road',x0:255,z0:-154.5,w:20,h:36,rows:MAPDATA.route6},
+            {id:'verm',name:'Emberquay',x0:240,z0:-100.5,w:40,h:36,rows:MAPDATA.verm},
             {id:'moon1',name:'Moonfall Mountain 1F',x0:330,z0:-220,w:40,h:36,rows:MAPDATA.moon1,cave:true},
             {id:'moonb1',name:'Moonfall Mountain B1F',x0:400,z0:-220,w:28,h:28,rows:MAPDATA.moonb1,cave:true},
             {id:'moonb2',name:'Moonfall Mountain B2F',x0:450,z0:-220,w:40,h:36,rows:MAPDATA.moonb2,cave:true}];
@@ -227,7 +232,7 @@ eachTile((c,x,z)=>{
   else if(c==='.'&&rnd()<0.18){for(let k=0;k<3;k++)inst('tuft',x+rr(-0.5,0.5),0,z+rr(-0.5,0.5),rr(0,6),1,rr(0.7,1.3),1,LEAF[(rnd()*4)|0],rr(-0.25,0.25),rr(-0.25,0.25))}});
 // forest beyond the map edges (the sea continues south of Dewbrook)
 {const done=new Set();MAPS.forEach(m=>{if(m.cave)return;for(let tx=-6;tx<m.w+6;tx++)for(let ty=-6;ty<m.h+6;ty++){const x=m.x0+(tx+0.5)*T,z=m.z0+(ty+0.5)*T;
-  if(z>6.75&&m.id==='pallet')continue;const k=Math.round(x/T)+','+Math.round(z/T);if(done.has(k)||mapAt(x,z))continue;done.add(k);tileTree(x+rr(-0.2,0.2),z+rr(-0.2,0.2))}})}
+  if(z>6.75&&m.id==='pallet')continue;if(x>195&&x<335&&z>-46.5&&z<25)continue;if(x>195&&x<240&&z>-101&&z<25)continue;const k=Math.round(x/T)+','+Math.round(z/T);if(done.has(k)||mapAt(x,z))continue;done.add(k);tileTree(x+rr(-0.2,0.2),z+rr(-0.2,0.2))}})}
 stripTiles('G',(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mc(0x4c8a3a),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,0.02,(z0+z1)/2);scene.add(o)});
 
 // ---------- Route 1 tall grass (rustles when you walk through) ----------
@@ -772,7 +777,7 @@ pouch('b2_hpup','moonb2',25,21,'hpup');pouch('b2_tm01','moonb2',29,5,'tm01');
 //  Azurmere (Cerulean City), Goldspan Bridge (Route 24), Seacliff Way (Route 25)
 // =====================================================================
 // cut trees (a Cut skill comes later) and bridge planks
-eachTile((c,x,z)=>{if(c==='U'){cyl(0.08,0.1,0.5,0x7a5232,x,0.25,z);ell(0x3f8a3a,0.42,0.38,0.42,x,0.72,z);ell(0x4d9a42,0.26,0.24,0.26,x+0.12,0.98,z-0.05)}});
+const CUT_TREES={};eachTile((c,x,z,m,tx,ty)=>{if(c==='U'){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(0.08,0.1,0.5,0x7a5232,0,0.25,0,g);ell(0x3f8a3a,0.42,0.38,0.42,0,0.72,0,g);ell(0x4d9a42,0.26,0.24,0.26,0.12,0.98,-0.05,g);CUT_TREES[m.id+':'+tx+':'+ty]={g,m,tx,ty}}});
 stripTiles('N',(x0,x1,z0,z1)=>{const o=mesh(new THREE.PlaneGeometry(x1-x0,z1-z0+0.02),mc(0xa8794a),false);o.rotation.x=-Math.PI/2;o.position.set((x0+x1)/2,0.05,(z0+z1)/2);scene.add(o);
   for(let z=z0+0.25;z<z1;z+=0.5){const l=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.01,0.04),plankM);l.position.set((x0+x1)/2,0.065,z);scene.add(l)}});
 // a second stretch of ground for the far north-east
@@ -907,6 +912,165 @@ addTrainer('r25h','route25',23,9,'up','Hiker',35,[['stonetoad',13],['stonetoad',
 addTrainer('r25i','route25',13,7,'right','Hiker',35,[['cragwyrm',17]],TLOOK.hiker(),["You're going to see Tobin? First, let's fight!","You're something.","The trail below is a shortcut to Azurmere."]);
 // items
 pouch('r24_tm45','route24',10,5,'tm45');pouch('r25_tm19','route25',22,2,'tm19');
+// =====================================================================
+//  Willow Walk (Route 5), Saltmarsh Road (Route 6), Emberquay (Vermilion City),
+//  the Deepway Tunnel (Underground Path) and the Sea Swan (S.S. Anne)
+// =====================================================================
+// the open sea south and west of Emberquay
+{const a=mesh(new THREE.PlaneGeometry(140,60),waterM,false);a.rotation.x=-Math.PI/2;a.position.set(265,0.04,-16.5);scene.add(a);
+  const b=mesh(new THREE.PlaneGeometry(45,55),waterM,false);b.rotation.x=-Math.PI/2;b.position.set(217.5,0.04,-73.5);scene.add(b)}
+// ----- buildings -----
+const r5Nursery=bld('route5',8,18,4,4,10,{wall:0xf3e2c4,roof:0xe8a33d,ridge:0xb07a2a,wins:[1.3]});wallSign(r5Nursery,'NURSERY','#b07a2a',1.8);
+const r5Tunnel=bld('route5',16,24,4,4,17,{wall:0xe9e4da,roof:0x8a7a6a,ridge:0x6a5a4a,wins:[1.4],chimney:false});wallSign(r5Tunnel,'DEEPWAY TUNNEL','#6a5a4a',2.4);
+const r5Gate=bld('route5',6,30,8,4,10,{h:3.0,wall:0xe7dccb,roof:0x7a6a5a,ridge:0x5a4a3a,wins:[-2.4,2.4],chimney:false,backTx:10});
+const r6Gate=bld('route6',8,2,6,6,10,{h:3.0,wall:0xe7dccb,roof:0x7a6a5a,ridge:0x5a4a3a,wins:[-1.8,1.8],chimney:false});wallSign(r6Gate,'CITY GATE','#5a4a3a',1.9);
+const r6Tunnel=bld('route6',16,10,4,4,17,{wall:0xe9e4da,roof:0x8a7a6a,ridge:0x6a5a4a,wins:[1.4],chimney:false});wallSign(r6Tunnel,'DEEPWAY TUNNEL','#6a5a4a',2.4);
+const VMW={wall:0xf6ead8,roof:0xd8743a,ridge:0xa8522a};
+const vmFishH=bld('verm',6,0,4,4,7,Object.assign({},VMW,{wins:[1.4]}));
+const vmHallH=bld('verm',10,0,4,4,11,{wall:0xfbf6ee,roof:0xd96a86,ridge:0xb04f6a,doorW:1.5,wins:[1.6],chimney:false,door:0xd96a86});wallSign(vmHallH,'HEALING HALL','#b04f6a',2.2);
+const vmSailorH=bld('verm',14,0,4,4,15,{wall:0xe9eef2,roof:0x3f7cc4,ridge:0x2c5a92,wins:[1.4]});
+const vmHouseTR=bld('verm',20,0,4,4,21,Object.assign({},VMW,{wins:[1.4]}));
+const vmHouse1=bld('verm',8,10,4,4,9,{wall:0xf3e2c4,roof:0x5aa845,ridge:0x3f7a3a,wins:[1.4]});
+const vmHouse2=bld('verm',14,10,4,4,15,Object.assign({},VMW,{wins:[1.4]}));
+const vmShopH=bld('verm',22,10,4,4,23,{wall:0xfbf6ee,roof:0x3f7cc4,ridge:0x2c5a92,doorW:1.4,wins:[1.5],chimney:false,door:0x3f7cc4});wallSign(vmShopH,'SHOP','#2c5a92',1.6);
+const vmGuildH=bld('verm',8,16,6,4,12,{h:3.2,roofH:1.0,wall:0xf3ead0,roof:0xe8b830,ridge:0xb08a20,doorW:1.6,wins:[-2.4,-0.8],chimney:false,door:0xe8b830});wallSign(vmGuildH,'EMBERQUAY GUILD','#8a6a10',3.0);
+const vmClubH=bld('verm',22,16,4,4,23,{wall:0xfbf0f4,roof:0xe07aa8,ridge:0xb05a88,wins:[1.4],chimney:false,door:0xe07aa8});wallSign(vmClubH,'FAN CLUB','#b05a88',1.8);
+// a lighthouse on the breakwater and bollards along the quay
+{const p=tp('verm',37,25),g=new THREE.Group();g.position.set(p.x,0,p.z);scene.add(g);
+  cyl(0.9,1.1,0.6,0x9a9488,0,0.3,0,g);for(let i=0;i<5;i++)cyl(0.62-i*0.04,0.66-i*0.04,1.0,i%2?0xd0383a:0xf4f4f4,0,1.1+i*1.0,0,g,18);
+  cyl(0.5,0.5,0.7,0x3a3f48,0,6.0,0,g,12);const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.32,14,10),glowM(0xffe08a));lamp.position.y=6.0;g.add(lamp);const cap=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.6,12),mc(0xd0383a));cap.position.y=6.65;g.add(cap);
+  circs.push({room:'out',x:p.x,z:p.z,r:1.1})}
+// ----- the Sea Swan, moored at the end of the quay -----
+const SWAN=(()=>{const q=tp('verm',18,35),g=new THREE.Group();g.position.set(q.x+T/2,0,q.z+T/2+5.2);scene.add(g);
+  const hull=mesh(rbox(30,3.2,8,0.6),mc(0xf4f2ee));hull.position.y=0.9;g.add(hull);
+  bx(30.2,0.5,8.2,0x2f4a7a,0,-0.4,0,g,0,false);bx(30.1,0.35,8.1,0xd0383a,0,1.6,0,g,0,false);
+  const bow=mesh(new THREE.ConeGeometry(4,5,4),mc(0xf4f2ee));bow.rotation.z=-Math.PI/2;bow.rotation.x=Math.PI/4;bow.scale.set(1,1,0.92);bow.position.set(17,0.9,0);g.add(bow);
+  bx(18,2.4,5.6,0xfbf8f2,-1,3.7,0,g);bx(10,1.9,4.6,0xfbf8f2,-2,5.85,0,g);bx(5,1.4,3.6,0xf4efe6,-3,7.5,0,g);
+  for(let i=0;i<8;i++)ell(0x2b3a50,0.22,0.22,0.06,-9+i*2.2,3.8,2.82,g,false);for(let i=0;i<5;i++)ell(0x2b3a50,0.2,0.2,0.06,-6+i*2,5.9,2.32,g,false);
+  [[-5,0xd0383a],[1,0xd0383a]].forEach(([x,c])=>{cyl(0.9,1.0,3.2,c,x,8.6,0,g,16);cyl(0.92,0.92,0.5,0x2b2b33,x,10.3,0,g,16)});
+  cyl(0.08,0.08,6,0x8a6a4a,9,6,0,g,8);cyl(0.06,0.06,4,0x8a6a4a,-12,5,0,g,8);
+  // the gangway up from the quay
+  const gw=bx(1.6,0.12,4.2,0xa8794a,-0.0,0.9,-5.6,g,0,false);gw.rotation.x=-0.28;
+  const sg=mesh(new THREE.PlaneGeometry(4.2,0.9),new THREE.MeshToonMaterial({map:ctex(420,90,(x,w,h)=>{x.fillStyle='#2f4a7a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`700 56px ${FONT}`;x.fillText('SEA SWAN',w/2,h/2+3)}),gradientMap:gm}),false);
+  sg.position.set(-12,2.0,-4.06);sg.rotation.y=Math.PI;g.add(sg);return g})();
+// ----- the Deepway Tunnel and its two entrance houses -----
+function stairsDown(id,x,z){bx(1.6,0.05,1.4,0x2b241e,x,0.03,z,scene,0,false);for(let i=0;i<4;i++)bx(1.5,0.06,0.25,0x6a5a4a,x,0.05,z-0.5+i*0.32,scene,0,false);
+  bx(0.08,0.9,1.4,0x8a7a6a,x-0.85,0.45,z);bx(0.08,0.9,1.4,0x8a7a6a,x+0.85,0.45,z);solid(id,x-0.85,z,0.1,1.4);solid(id,x+0.85,z,0.1,1.4)}
+function tunnelHouse(id,cx,name){const R=mkRoom(id,cx,7,6,0x9a8a7a,0xe9e4da,name),c=R.cx,bz=R.cz-R.d/2;stairsDown(id,c,bz+1.1);
+  R.down={room:id,x:c,z:bz+1.0,r:0.7,need:Math.PI,ax:c,az:bz+2.3,face:0};portals.push(R.down);plant(id,c-2.9,R.cz+2.2,0.9);wallWin(R,c+2.2);return R}
+const UGN=tunnelHouse('ugn',1920,'Deepway Tunnel (north)');UGN.girl=addNPC('ugn',UGN.cx+2.0,UGN.cz+0.6,-Math.PI/2,{shirt:0xd96f8a,hair:0x8b5a2b,style:'long',pants:0x4a5a7a});
+const UGS=tunnelHouse('ugs',2020,'Deepway Tunnel (south)');UGS.man=addNPC('ugs',UGS.cx-2.0,UGS.cz+0.6,Math.PI/2,{shirt:0x6a5a4a,hair:0x8a8a8a,style:'short',pants:0x4a4a55});
+const UG=mkRoom('ug',1970,4,40,0x5a5048,0x7a6e62,'Deepway Tunnel');
+{const c=UG.cx,bz=UG.cz-UG.d/2;stairsDown('ug',c,bz+1.1);UG.up={room:'ug',x:c,z:bz+1.0,r:0.7,need:Math.PI,ax:c,az:bz+2.4,face:0};portals.push(UG.up);
+  for(let z=bz+4;z<UG.cz+UG.d/2-2;z+=4){[-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8),glowM(0xffd27a));l.position.set(c+s*1.9,2.0,z);scene.add(l);bx(0.12,0.5,0.12,0x3a3028,c+s*1.95,1.7,z,scene,0,false)})}
+  for(let i=0;i<14;i++)ell(0x6a5e52,rr(0.15,0.35),rr(0.1,0.2),rr(0.15,0.3),c+(rnd()<0.5?-1.6:1.6),0.08,bz+rr(3,38),scene,false)}
+link(r5Tunnel.door,UGN.mat);link(UGN.down,UG.up);link(UG.mat,UGS.down);link(r6Tunnel.door,UGS.mat);
+// ----- gates, closed for now -----
+function cityGateRoom(id,cx){const R=mkRoom(id,cx,9,6,0xc9b89a,0xe7dccb,'City Gate'),c=R.cx,z=R.cz,bz=z-R.d/2;
+  bx(3.2,1.0,0.7,0x7a6a5a,c,0.5,bz+1.4);solid(id,c,bz+1.4,3.2,0.7);bx(3.0,2.0,0.1,0x5a4a3a,c,1.0,bz+0.06);
+  R.guard=addNPC(id,c-2.4,bz+1.4,0,{shirt:0x2f4f8f,hair:0x2b1d14,style:'short',pants:0x2b3b5a});plant(id,c+3.6,z+2.2,0.9);return R}
+const G5=cityGateRoom('g5',2070),G6=cityGateRoom('g6',2120);link(r5Gate.back,G5.mat);link(r6Gate.door,G6.mat);
+// ----- the Nursery (Day-Care) -----
+const DC=mkRoom('dc',1870,9,7,0xc9a77c,0xf3e2c4,'Familiar Nursery');
+{const c=DC.cx,z=DC.cz,bz=z-DC.d/2;table('dc',c-1.8,z-0.6,1.8,1.1);chair(c-1.8,z+0.3,Math.PI,0xe8a33d);shelf('dc',c+2.4,bz+0.3,1.6);rug(c,z+1.2,3.4,2.0,0xe8a33d);plant('dc',c-3.9,z+2.6,1);plant('dc',c+3.9,z+2.6,1);wallWin(DC,c-0.2);
+  bx(2.6,0.35,1.6,0xd9c49a,c+2.6,0.18,z+0.6);solid('dc',c+2.6,z+0.6,2.6,1.6);for(let i=0;i<5;i++)ell([0xe8d8b8,0xf4e4c4,0xd8c8a8][i%3],0.28,0.12,0.22,c+1.6+i*0.5,0.4,z+0.6+(i%2?0.3:-0.3));
+  DC.man=addNPC('dc',c-1.8,bz+0.9,0,{shirt:0x7a8a5a,hair:0xdcdcdc,style:'short',pants:0x4a4a55,skin:0xe8b48e})}
+link(r5Nursery.door,DC.mat);
+// ----- Emberquay interiors -----
+const HH5=hallRoom('hh5',1770,'Healing Hall');
+HH5.sailor=addNPC('hh5',HH5.cx-1.8,HH5.cz+0.4,Math.PI/2,{shirt:0xf4f4f4,hair:0x2b1d14,style:'short',pants:0x2f4a7a});
+HH5.girl=addNPC('hh5',HH5.cx+2.6,HH5.cz-0.6,-Math.PI/2,{shirt:0xe8a33d,hair:0x6b4226,style:'bun',pants:0x4a5a7a});
+link(vmHallH.door,HH5.mat);
+const SH4=mkRoom('sh4',1820,9,7,0xd9c4a0,0xeef3f8,'Shop');
+{const c=SH4.cx,z=SH4.cz,bz=z-SH4.d/2;bx(0.8,1.0,3.0,0x3f7cc4,c-3.2,0.5,bz+2.2);bx(0.9,0.08,3.1,0xfaf3e6,c-3.2,1.04,bz+2.2);solid('sh4',c-3.2,bz+2.2,0.9,3.0);
+  SH4.clerk=addNPC('sh4',c-3.95,bz+2.2,Math.PI/2,{shirt:0x3f7cc4,hair:0x6b4226,style:'short',pants:0x3b3b48});
+  [[0.4],[2.6]].forEach(([x])=>shelf('sh4',c+x,bz+0.3,1.8));
+  for(let i=0;i<2;i++){const x=c+0.4+i*2.2,zz=z+0.8;bx(1.6,1.1,0.6,0xa86b3c,x,0.55,zz);for(let k=0;k<5;k++)ell([0xb48cff,0xa3a8b0,0x6fd0f5,0xff8a3d,0x7cd65a][k],0.1,0.1,0.1,x-0.6+k*0.3,1.2,zz);solid('sh4',x,zz,1.6,0.6)}
+  wallWin(SH4,c-1.4);plant('sh4',c+4.0,z+2.8,1);
+  SH4.man=addNPC('sh4',c+1.4,z+2.2,Math.PI,{shirt:0x5a6a4a,hair:0x3a2418,style:'short',pants:0x3b3b48});
+  SH4.woman=addNPC('sh4',c-1.0,z+0.6,-Math.PI/2,{shirt:0xd96f8a,hair:0x2b1d14,style:'bob',pants:0x4a5a7a})}
+link(vmShopH.door,SH4.mat);
+function plainHouse(id,cx,roofCol,people){const R=mkRoom(id,cx,9,7,0xb98a5e,0xf3e2c4,'House'),c=R.cx,z=R.cz,bz=z-R.d/2;
+  table(id,c+1.0,z-0.4,1.8,1.1);chair(c+0.4,z+0.4,Math.PI,roofCol);shelf(id,c-3.0,bz+0.3,1.6);rug(c-1.2,z+1.2,3.0,1.8,roofCol);plant(id,c+3.8,z+2.6,1.0);wallWin(R,c+2.0);
+  R.p=people.map(([x,zz,ry,look])=>addNPC(id,c+x,z+zz,ry,look));return R}
+const VH1=plainHouse('vh1',2220,0xd8743a,[[-1.6,0.2,Math.PI/2,{shirt:0x5a6a7a,hair:0xdcdcdc,style:'short',pants:0x4a4a55,skin:0xe8b48e}]]);
+{const c=VH1.cx,bz=VH1.cz-VH1.d/2;for(let i=0;i<3;i++){const r=cyl(0.03,0.03,2.2,0x8a6a4a,c-2.4+i*0.5,1.1,bz+0.25,scene,6);r.rotation.z=0.2}}
+link(vmFishH.door,VH1.mat);
+const VH2=plainHouse('vh2',2270,0x3f7cc4,[[-1.4,0.4,Math.PI/2,{shirt:0xf4f4f4,hair:0x2b1d14,style:'short',pants:0x2f4a7a}],[2.4,1.4,-Math.PI/2,{shirt:0x8a5ab0,hair:0x8b5a2b,style:'long',pants:0x4a5a7a}]]);link(vmSailorH.door,VH2.mat);
+const VH3=plainHouse('vh3',2320,0x5aa845,[[-1.6,0.4,Math.PI/2,{shirt:0x9a6a8a,hair:0xdcdcdc,style:'bun',pants:0x5a4a5a,skin:0xf0c8a8}]]);link(vmHouse1.door,VH3.mat);
+const VH4=plainHouse('vh4',2520,0xd8743a,[[-1.4,0.6,Math.PI/2,{shirt:0x6fb4ea,hair:0x6b4226,style:'spiky',pants:0x3b3b48}]]);link(vmHouseTR.door,VH4.mat);
+const VH5=plainHouse('vh5',2570,0xe8a33d,[[-1.2,0.2,Math.PI/2,{shirt:0x7a8a5a,hair:0x2b1d14,style:'short',pants:0x4a4a55}],[2.2,1.2,-Math.PI/2,{shirt:0xe8c33d,hair:0x3a2418,style:'bob',pants:0x4a5a7a}]]);link(vmHouse2.door,VH5.mat);
+const FC=mkRoom('fc',2170,10,8,0xe8c8d8,0xfbf0f4,'Familiar Fan Club');
+{const c=FC.cx,z=FC.cz,bz=z-FC.d/2;table('fc',c,z-0.6,2.6,1.2,0xe07aa8);[[-1.6,0],[1.6,0]].forEach(([x])=>chair(c+x,z-0.6,x<0?Math.PI/2:-Math.PI/2,0xb05a88));
+  rug(c,z+1.6,4.4,2.2,0xe07aa8);plant('fc',c-4.4,z+3.2,1);plant('fc',c+4.4,z+3.2,1);wallWin(FC,c-2.6);wallWin(FC,c+2.6);
+  const frame=(x,col)=>{bx(1.0,0.8,0.06,0xa86b3c,x,1.8,bz+0.05);bx(0.8,0.6,0.07,col,x,1.8,bz+0.06)};frame(c-1.0,0xf0cf86);frame(c+0.4,0x8ad0f0);frame(c+1.8,0xd96a86);
+  FC.chair=addNPC('fc',c,bz+0.9,0,{shirt:0x6a4a8a,hair:0xdcdcdc,style:'short',pants:0x3b3b48,skin:0xe8b48e});
+  FC.m1=addNPC('fc',c-2.6,z-0.6,Math.PI/2,{shirt:0xe8a33d,hair:0x3a2418,style:'short',pants:0x3b3b48});
+  FC.m2=addNPC('fc',c+2.6,z-0.6,-Math.PI/2,{shirt:0x5aa845,hair:0x8b5a2b,style:'long',pants:0x4a5a7a})}
+link(vmClubH.door,FC.mat);
+// the Guild: fifteen bins, an electric gate, Volta at the back
+const GY3=mkRoom('gy3',2370,11,14,0xd9d2b8,0xf0e6c8,'Emberquay Keeper Guild');
+{const c=GY3.cx,z=GY3.cz,bz=z-GY3.d/2;GY3.bins=[];
+  for(let r=0;r<3;r++)for(let k=0;k<5;k++){const x=c-4+k*2,zz=z+3.6-r*2.5;cyl(0.32,0.28,0.8,0x8a929a,x,0.4,zz,scene,14);cyl(0.36,0.36,0.08,0x6a7078,x,0.84,zz,scene,14);solid('gy3',x,zz,0.7,0.7);GY3.bins.push({x,z:zz,i:GY3.bins.length})}
+  // planters either side of the gate
+  [-1,1].forEach(s=>{bx(4.2,0.7,0.8,0x8a7a5a,c+s*3.4,0.35,bz+4.2);for(let i=0;i<4;i++)ell(0x4d9a42,0.35,0.35,0.35,c+s*(1.9+i*1.0),0.9,bz+4.2);solid('gy3',c+s*3.4,bz+4.2,4.2,0.8)});
+  const gate=new THREE.Group();gate.position.set(c,0,bz+4.2);scene.add(gate);[-0.8,0.8].forEach(x=>cyl(0.1,0.12,1.6,0x3a3f48,x,0.8,0,gate,10));
+  GY3.beams=[0.4,0.8,1.2].map(y=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.6,8),glowM(0xffe24a));b.rotation.z=Math.PI/2;b.position.y=y;gate.add(b);return b});
+  solid('gy3',c,bz+4.2,1.6,0.4);GY3.gateSolid=solids[solids.length-1];GY3.gate=gate;
+  [-1,1].forEach(s=>{const x=c+s*1.7,zz=z+6.0;bx(0.8,0.5,0.8,0x9a9488,x,0.25,zz);ell(0xffd84a,0.3,0.42,0.3,x,0.92,zz);ell(0xffd84a,0.2,0.2,0.2,x,1.45,zz);solid('gy3',x,zz,0.8,0.8)});GY3.statue=[{x:c-1.7,z:z+6.0},{x:c+1.7,z:z+6.0}];
+  GY3.leader=addNPC('gy3',c,bz+1.4,0,{shirt:0x5a6a3a,hair:0xe8c33d,style:'spiky',pants:0x3a4a2a,skin:0xe0a880});
+  GY3.t1=addNPC('gy3',c-3.6,bz+2.8,Math.PI/2,{shirt:0x2f363d,hair:0x9a9a9a,style:'short',pants:0x2b2b33});
+  GY3.t2=addNPC('gy3',c+3.6,z+0.0,-Math.PI/2,{shirt:0xf4f4f4,hair:0x2b1d14,style:'short',pants:0x2f4a7a});
+  GY3.t3=addNPC('gy3',c-4.6,z+5.2,Math.PI/2,{shirt:0x2b2b33,hair:0x5a3a8a,style:'spiky',pants:0x2b2b33});
+  GY3.guide=addNPC('gy3',c+3.4,z+6.0,-0.4,{shirt:0xf7f7f2,hair:0x3a2418,style:'short',pants:0x3b3b48,glasses:0x444444})}
+link(vmGuildH.door,GY3.mat);
+// ----- the Sea Swan: the lower deck and the captain's cabin -----
+const SS1=mkRoom('ss1',2420,12,16,0x9a6a40,0xf4efe6,'Sea Swan');
+{const c=SS1.cx,z=SS1.cz,bz=z-SS1.d/2;
+  for(let i=0;i<4;i++){const x=c-3.6+(i%2)*7.2,zz=z-3+Math.floor(i/2)*4;table('ss1',x,zz,1.4,1.4,0xf4f4f4);chair(x-0.9,zz,Math.PI/2,0x2f4a7a);chair(x+0.9,zz,-Math.PI/2,0x2f4a7a)}
+  for(let i=0;i<5;i++){const x=c-5.97,zz=bz+2+i*3;const ring=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.09,8,20),mc(i%2?0xd0383a:0xf4f4f4));ring.position.set(x,1.6,zz);ring.rotation.y=Math.PI/2;scene.add(ring)}
+  for(let i=0;i<4;i++){const p=new THREE.Mesh(new THREE.CircleGeometry(0.32,16),glowM(0x9ad8f0));p.position.set(c+5.98,1.8,bz+2.5+i*3.4);p.rotation.y=-Math.PI/2;scene.add(p)}
+  rug(c,z+0.5,2.2,12,0xd0383a);
+  // the captain's door at the back
+  bx(1.5,2.3,0.12,0xfaf6ec,c,1.15,bz+0.06);bx(1.2,2.1,0.14,0x2f4a7a,c,1.05,bz+0.09);
+  SS1.cap={room:'ss1',x:c,z:bz+0.6,r:0.75,need:Math.PI,ax:c,az:bz+1.7,face:0};portals.push(SS1.cap);
+  SS1.t1=addNPC('ss1',c-3.6,z+4.2,Math.PI/2,{shirt:0xf4f4f4,hair:0x2b1d14,style:'short',pants:0x2f4a7a});
+  SS1.t2=addNPC('ss1',c+3.6,z+1.8,-Math.PI/2,{shirt:0x2f363d,hair:0x9a9a9a,style:'short',pants:0x2b2b33});
+  SS1.t3=addNPC('ss1',c-2.0,bz+3.4,Math.PI/2,{shirt:0xd96f8a,hair:0x8b5a2b,style:'long',pants:0x4a5a7a});
+  SS1.waiter=addNPC('ss1',c+4.4,z+5.4,Math.PI,{shirt:0xf4f4f4,hair:0x3a2418,style:'short',pants:0x2b2b33});
+  SS1.gent=addNPC('ss1',c+4.6,z-3.0,-Math.PI/2,{shirt:0x6a4a3a,hair:0xdcdcdc,style:'short',pants:0x2b2b33,skin:0xe8b48e})}
+const SS2=mkRoom('ss2',2470,8,7,0x8a5a34,0xe9dcc4,"Captain's Cabin");
+{const c=SS2.cx,z=SS2.cz,bz=z-SS2.d/2;table('ss2',c+1.8,bz+1.4,2.0,1.0,0x6b4a33);bx(1.2,1.4,0.5,0x6b4a33,c-2.6,0.7,bz+0.4);solid('ss2',c-2.6,bz+0.4,1.2,0.5);
+  cyl(0.3,0.26,0.6,0x8a929a,c-0.6,0.3,bz+0.9,scene,12);solid('ss2',c-0.6,bz+0.9,0.6,0.6);
+  const wheel=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.06,8,20),mc(0x8a5a34));wheel.position.set(c+3.2,1.6,bz+0.2);scene.add(wheel);
+  for(let i=0;i<8;i++){const s=bx(0.05,1.3,0.05,0x8a5a34,c+3.2,1.6,bz+0.2);s.rotation.z=i*Math.PI/8}
+  rug(c,z+1.0,3.0,2.0,0x2f4a7a);wallWin(SS2,c+0.8);
+  SS2.captain=addNPC('ss2',c-0.6,bz+1.6,Math.PI,{shirt:0xf4f4f4,hair:0xdcdcdc,style:'short',pants:0x2f4a7a,skin:0xe8b48e})}
+link(SS1.cap,SS2.mat);
+// the gangway: from the end of the quay onto the ship
+const SWAN_IN=(()=>{const q=tp('verm',18,35);const p={room:'out',x:q.x+T/2,z:q.z+0.2,r:1.1,need:0,ax:q.x+T/2,az:q.z-1.3,face:Math.PI,any:true};portals.push(p);return p})();
+link(SWAN_IN,SS1.mat);
+// ----- signs -----
+const SIGN_R5=(()=>{const p=tp('route5',17,29);return signBoard(p.x,p.z,['WILLOW WALK','Azurmere ↕ Amberfell'],{w:1.7,h:0.9})})();
+const SIGN_R6=(()=>{const p=tp('route6',19,15);return signBoard(p.x,p.z,['SALTMARSH ROAD','Amberfell ↕ Emberquay'],{w:1.7,h:0.9})})();
+const SIGN_VM=(()=>{const p=tp('verm',27,3);return signBoard(p.x,p.z,['EMBERQUAY','The port of glowing sunsets'],{w:1.8,h:0.9})})();
+const SIGN_VMTIPS=(()=>{const p=tp('verm',7,13);return signBoard(p.x,p.z,['KEEPER TIPS'],{w:1.4,h:0.7})})();
+const SIGN_VMTIPS2=(()=>{const p=tp('verm',37,13);return signBoard(p.x,p.z,['KEEPER TIPS'],{w:1.4,h:0.7})})();
+const SIGN_VMPORT=(()=>{const p=tp('verm',29,15);return signBoard(p.x,p.z,['EMBERQUAY HARBOUR'],{w:1.6,h:0.7})})();
+const SIGN_VMGUILD=(()=>{const p=tp('verm',7,19);return signBoard(p.x,p.z,['EMBERQUAY GUILD','Leader: Volta'],{w:1.6,h:0.9})})();
+// ----- people outside -----
+const vmDockSailor=NPCAT('verm',19,31,0,{shirt:0xf4f4f4,hair:0x2b1d14,style:'short',pants:0x2f4a7a});
+const vmWorker=NPCAT('verm',30,9,-Math.PI/2,{shirt:0xe8a33d,hair:0x3a2418,style:'short',pants:0x5a4a3a});
+const vmGirl=NPCAT('verm',17,6,0,{shirt:0xd96f8a,hair:0x8b5a2b,style:'long',pants:0x4a5a7a},'walk',{R:1.2,ang:0});
+const vmOld=NPCAT('verm',12,14,Math.PI/2,{shirt:0x6a5a4a,hair:0xdcdcdc,style:'short',pants:0x4a4a55,skin:0xe8b48e});
+const vmSailor2=NPCAT('verm',24,15,Math.PI,{shirt:0xf4f4f4,hair:0x6b4226,style:'short',pants:0x2f4a7a},'walk',{R:1.0,ang:1});
+const r5Girl=NPCAT('route5',4,12,Math.PI/2,{shirt:0xe8c33d,hair:0x3a2418,style:'bob',pants:0x4a5a7a},'walk',{R:1.2,ang:0});
+// trainers on Saltmarsh Road
+addTrainer('r6a','route6',13,12,'left','Camper',20,[['tessling',14],['hornhare',14]],TLOOK.young(0x5a8a4a),["Who's there? Quit listening in on us!","I just can't win!","Whisper… whisper…"]);
+addTrainer('r6b','route6',13,13,'left','Picnicker',20,[['mandrakin',16]],{shirt:0xe8a33d,hair:0x8b5a2b,style:'long',pants:0x4a5a7a},["Excuse me! He's my friend!","Oh no! Tell him I lost!","We're just talking… about you!"]);
+addTrainer('r6c','route6',5,16,'down','Bug keeper',15,[['stingrub',16],['silkshell',16],['waxwrap',16]],TLOOK.bug(0x5a8a3a),["There aren't many bugs here, but I keep looking!","No! You're kidding!","I'll go find stronger bugs in the forest."]);
+addTrainer('r6d','route6',17,23,'down','Bug keeper',15,[['silkling',20]],TLOOK.bug(0xc06a3a),["Ooh, you look like you'd be fun to battle!","Ooh! My poor Silkling!","I guess I need better bugs."]);
+
 buildInst();
 const outlined=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&(o.castShadow||o.userData.ol))outlined.push(o)});
 outlined.forEach(o=>o.add(new THREE.Mesh(o.geometry,outlineMat)));
@@ -988,7 +1152,7 @@ function loop(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
   {const gy=gY(hero.position.x,hero.position.z);if(hero.position.y<=gy){if(!grounded){sq=-0.35*Math.min(1,-vy/8);sqv=0}hero.position.y=gy;vy=0;grounded=true}else if(grounded&&hero.position.y-gy<0.3)hero.position.y=gy}}
   // zone toasts outdoors
   if(where==='out'&&!frozen){const mz=mapAt(hero.position.x,hero.position.z),z=mz?mz.name:zone;if(zone&&z!==zone)showToast(z);zone=z;
-    {const az=MP.azur,inAz=mz&&mz.id==='azur',S5=inAz&&hero.position.z>az.z0+34.3*T,E9=inAz&&hero.position.x>az.x0+38.3*T,top=S5||E9;if(top&&!loop.endT){loop.endT=1;showToast(S5?"The road south isn't open yet…":"The road east isn't open yet…")}if(!top)loop.endT=0}}
+    {const az=MP.azur,inAz=mz&&mz.id==='azur',vm=MP.verm,inVm=mz&&mz.id==='verm',S5=inVm&&hero.position.x>vm.x0+38.3*T,E9=inAz&&hero.position.x>az.x0+38.3*T,top=S5||E9;if(top&&!loop.endT){loop.endT=1;showToast("The road east isn't open yet…")}if(!top)loop.endT=0}}
   if(where==='bat'&&typeof battleCam==='function')battleCam(dt);else{camPos.copy(hero.position).add(camOff());camPos.x+=HV.x*0.3;camPos.z+=HV.z*0.3;
   if(camera.position.distanceTo(camPos)>12)camera.position.copy(camPos);else camera.position.lerp(camPos,1-Math.exp(-dt*4.5));
   const lt=new THREE.Vector3(hero.position.x+HV.x*0.22,hero.position.y+1,hero.position.z+HV.z*0.22);if(look.distanceTo(lt)>8)look.copy(lt);else look.lerp(lt,1-Math.exp(-dt*7));camera.lookAt(look);WIND.value=t;}
